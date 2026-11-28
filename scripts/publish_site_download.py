@@ -28,6 +28,22 @@ def slug_from_mod_dir(mod_dir: str) -> str:
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", slug).strip("-").lower()
     return slug
 
+
+def site_slug(mod_dir: str, root: Path = Path(".")) -> str:
+    """The slug the website uses for this mod: mod.json's "slug", else one built from the folder name.
+
+    The site keys downloads.json by mod.json's slug, so a folder name that does not
+    split the same way (NanoHiveReforged is nanohive-reforged, not nano-hive-reforged)
+    must not decide it.
+    """
+    try:
+        slug = json.loads((root / mod_dir / "mod.json").read_text(encoding="utf-8-sig")).get("slug")
+    except (OSError, ValueError, AttributeError):
+        slug = None
+    if isinstance(slug, str) and slug.strip():
+        return slug.strip()
+    return slug_from_mod_dir(mod_dir)
+
 BUCKET = "azraels-mods"
 MANIFEST_KEY = "downloads.json"
 MANIFEST_ATTEMPTS = 5
@@ -119,12 +135,12 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--game", required=True)
     parser.add_argument("--slug", default="")
-    parser.add_argument("--mod-dir", default="", help="Mod folder name. Used when --slug is omitted.")
+    parser.add_argument("--mod-dir", default="", help="Mod folder name. Used when --slug is omitted: its mod.json slug, else one built from the name.")
     parser.add_argument("--version", required=True)
     parser.add_argument("--zip", required=True, dest="zip_path")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    slug = args.slug or slug_from_mod_dir(args.mod_dir)
+    slug = args.slug or (site_slug(args.mod_dir) if args.mod_dir else "")
     if not slug:
         print("Pass --slug or --mod-dir", file=sys.stderr)
         return 1
