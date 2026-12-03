@@ -17,7 +17,7 @@ inputs:
     description: Name shown on the Files tab
     required: true
   description:
-    description: File description (Steam BBCode changelog)
+    description: Short file description (Nexus rejects long ones; the changelog goes to the Changelog tab)
     required: true
 outputs:
   version_id:

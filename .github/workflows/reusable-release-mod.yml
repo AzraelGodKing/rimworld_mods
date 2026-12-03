@@ -225,9 +225,12 @@ jobs:
           filename: ${{ steps.nexus_preflight.outputs.zip_path }}
           version: ${{ steps.meta.outputs.version }}
           display_name: ${{ steps.meta.outputs.display_name }} ${{ steps.meta.outputs.version }}.zip
-          description: |
-            ${{ steps.meta.outputs.changelog_bbcode }}
-
+          # Nexus caps file descriptions at a few hundred characters (a 560-char
+          # changelog got 422 "longer than max length"), so keep this short. The
+          # full notes go to the Changelog tab in the next step.
+          description: >-
+            ${{ steps.meta.outputs.display_name }} ${{ steps.meta.outputs.version }}.
+            See the Changelog tab for what changed.
             Extract into RimWorld Mods. Requires Harmony.
 
       - name: Nexus Changelog tab (only after a successful file upload)
