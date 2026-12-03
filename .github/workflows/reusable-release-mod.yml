@@ -225,10 +225,8 @@ jobs:
           filename: ${{ steps.nexus_preflight.outputs.zip_path }}
           version: ${{ steps.meta.outputs.version }}
           display_name: ${{ steps.meta.outputs.display_name }} ${{ steps.meta.outputs.version }}.zip
-          description: |
-            ${{ steps.meta.outputs.changelog_bbcode }}
-
-            Extract into RimWorld Mods. Requires Harmony.
+          # Capped length; full notes go to the Changelog tab in the next step.
+          description: ${{ steps.meta.outputs.nexus_file_description }}
 
       - name: Nexus Changelog tab (only after a successful file upload)
         id: nexus_changelog

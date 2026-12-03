@@ -11,6 +11,13 @@ from pathlib import Path
 VERSION_LINE = re.compile(r"^\d+\.\d+\.\d+\s*$")
 MODVERSION = re.compile(r"<modVersion[^>]*>([^<]+)</modVersion>", re.I)
 MODNAME = re.compile(r"<name>([^<]+)</name>", re.I)
+H1 = re.compile(r"\[h1\].*?\[/h1\]", re.I | re.S)
+
+# Nexus rejects a file-version description that is too long (422 "longer than
+# max length"). The limit is not documented: 546 bytes went through, 573 did not.
+# Stay well under it. The full changelog still goes to the Nexus Changelog tab.
+NEXUS_FILE_DESCRIPTION_MAX_BYTES = 500
+NEXUS_FILE_FOOTER = "Extract into RimWorld Mods. Requires Harmony."
 
 
 def parse_version(about: str) -> str:
@@ -56,6 +63,20 @@ def bbcode_to_markdown(s: str) -> str:
     return s.strip()
 
 
+def nexus_file_description(changelog_bb: str, name: str, version: str) -> str:
+    """Changelog + install footer for the Nexus Files tab, or a short pointer when too long."""
+    body = changelog_bb or f"{name} {version}"
+    full = f"{body}\n\n{NEXUS_FILE_FOOTER}"
+    if len(full.encode("utf-8")) <= NEXUS_FILE_DESCRIPTION_MAX_BYTES:
+        return full
+    m = H1.search(changelog_bb)
+    heading = m.group(0) if m else f"[h1]{name} {version}[/h1]"
+    short = f"{heading}\nSee the Changelog tab for what changed in {version}.\n\n{NEXUS_FILE_FOOTER}"
+    if len(short.encode("utf-8")) <= NEXUS_FILE_DESCRIPTION_MAX_BYTES:
+        return short
+    return f"{name} {version}. See the Changelog tab.\n\n{NEXUS_FILE_FOOTER}"
+
+
 def write_github_output(path: Path, values: dict[str, str]) -> None:
     with path.open("a", encoding="utf-8") as fh:
         for key, value in values.items():
@@ -95,6 +116,7 @@ def main() -> int:
         "display_name": name,
         "changelog_bbcode": changelog_bb or f"{name} {version}",
         "changelog_md": changelog_md,
+        "nexus_file_description": nexus_file_description(changelog_bb, name, version),
     }
 
     if args.github_output:
