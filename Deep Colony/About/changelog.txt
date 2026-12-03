@@ -1,3 +1,13 @@
+2.0.1
+[h1]Deep Colony — 2.0.1[/h1]
+[b]Fixed[/b]
+[list]
+[*] [b]Deep Colony tab[/b] — clicking the Deep Colony button no longer says the main tab window is missing. The 2.0.0 Workshop upload shipped Deep Colony's old 1.10 DLLs alongside the new 2.0.0 files, so none of the 2.0.0 code was running. This release ships freshly built 1.6 and 1.7 DLLs.
+[/list]
+
+[i]Build stamp (Player.log): deepcolony2-net10-tabfix[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/deep-colony.md[/i]
+
 2.0.0
 [h1]Deep Colony — 2.0.0[/h1]
 Deep Colony 2 ships for both RimWorld 1.6 and 1.7. Your 1.6 colony keeps getting every update, and the same save carries over to 1.7.
