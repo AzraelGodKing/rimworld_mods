@@ -4,6 +4,16 @@ Detailed notes for Deep Colony only.
 
 ## [Unreleased]
 
+## [2.0.1]
+
+Player-facing version **2.0.1**. Stamp `deepcolony2-net10-tabfix`.
+
+### Fixed
+- **Deep Colony tab** — the 2.0.0 Workshop upload had the new Defs but the 1.10.0 DLLs (dated 2026-10-18, the same file in `1.6` and `1.7`). `DC_Hub` names `DeepColony.MainTabWindow_DeepColony`, which those DLLs do not contain, so the button could not open its window and none of the 2.0.0 code ran. 2.0.1 changes no gameplay code (only the build stamp); it exists so the Workshop gets freshly built 1.6 and 1.7 DLLs.
+
+### Added (repo)
+- `scripts/check_built_mod.py <mod folder>` fails when a `MainButtonDef` names a `tabWindowClass` that a shipped DLL does not contain, and warns when the 1.6 and 1.7 DLLs are identical. `pack_mod.sh` runs it before packing. Run it on the folder you upload to the Workshop.
+
 ## [2.0.0]
 
 Player-facing version **2.0.0** (`About.xml` `modVersion`). Stamp `deepcolony2-net10`. Ships for RimWorld **1.6** and **1.7** from the same source; 1.6 is not frozen. The Linear tickets call this release "Deep Colony 3 / 3.0.0"; it ships as 2.0.0, the next major after 1.10.0.

@@ -6,6 +6,8 @@ folder="$1"
 zip_name="$2"
 dll_name="$3"
 dest_dir="${4:-docs/downloads}"
+# Refuse to pack DLLs that do not match the Defs (stale build).
+python3 "$(dirname "$0")/check_built_mod.py" "$folder"
 mkdir -p "$dest_dir"
 zip_path="${dest_dir}/${zip_name}.zip"
 git archive --format=zip -o "$zip_path" HEAD "$folder"
