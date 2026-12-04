@@ -1,3 +1,13 @@
+2.1.0
+[h1]Wave Survival Reforged — 2.1.0[/h1]
+[b]Added[/b]
+[list]
+[*] [b]Storyteller Chorus[/b] — Wave Survival now runs from slot 2 or 3 of Storyteller Chorus, not only slot 1. Waves, supply drops, the HUD, the alerts and the "still alive" mood all follow it. No patch mod needed.
+[/list]
+
+[i]Build stamp (Player.log): wsr2-chorus[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/wave-survival-reforged.md[/i]
+
 2.0.0
 [h1]Wave Survival Reforged — 2.0.0[/h1]
 Wave Survival Reforged 2 ships for both RimWorld 1.6 and 1.7 from the same source. Your 1.6 run keeps getting every update, and the same save carries over to 1.7.

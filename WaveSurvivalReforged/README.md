@@ -6,6 +6,7 @@ A RimWorld 1.6 and 1.7 rebuild of [Wave Survival [Game Mode]](https://steamcommu
 
 - **1.0.0**: first release, RimWorld 1.6 (Workshop 3821001515).
 - **2.0.0**: ships for RimWorld 1.6 and 1.7 from one source. There is no frozen 1.6 build: both folders get every update (decided 2026-11-07, AZR-592). Saves from 1.0 load into 2.0.
+- **2.1.0**: runs from any Storyteller Chorus slot.
 
 Multiplayer is not supported.
 
@@ -67,9 +68,10 @@ Game defs are named by string and resolved quietly: a type whose incident, strat
 | `Source/RimWorld17/WaveVignette.cs` | 1.7-only screen effect; GLSL in `1.7/Shaders`, ShaderDef in `1.7/Defs`. |
 | `Source/ScenPart_WaveSurvivalStoryteller.cs` | Locks the scenario to the Wave Survival storyteller. |
 | `Source/Thought_StillAlive.cs`, `Source/ThoughtWorker_StillAlive.cs` | The mood buff. |
+| `Source/StorytellerChorusCompat.cs` | Reads Storyteller Chorus slots 2 and 3 by reflection (no dependency). |
 | `Source/WaveSurvivalReforgedBuildInfo.cs` | Build stamp for the Azrael hub. |
 
-Everything only runs while the Wave Survival storyteller is selected, so switching storyteller mid-game pauses the waves. No Harmony.
+Everything only runs while the Wave Survival storyteller is selected (the game's storyteller, or slot 2 or 3 of Storyteller Chorus), so switching storyteller mid-game pauses the waves. No Harmony.
 
 ## Build
 

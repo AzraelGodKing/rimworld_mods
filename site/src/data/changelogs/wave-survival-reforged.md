@@ -4,6 +4,13 @@ Detailed notes for **Wave Survival Reforged** only.
 
 ## [Unreleased]
 
+## [2.1.0]
+
+Player-facing version **2.1.0**. Stamp `wsr2-chorus`.
+
+### Added
+- **Storyteller Chorus slots** — `WaveSurvivalComponent.ModeActive` is also true when Wave Survival is in an active slot 2 or 3 of Storyteller Chorus (`aota.storyteller.chorus`). `StorytellerChorusCompat` reads `StorytellerChorusGameComponent.Instance`, `ActiveSlotCount` and `GetSelectedDef(int)` by reflection, cached per tick, so there is no dependency. Slot 1 already worked because Chorus keeps it in `Game.storyteller`. Reported with VFE Insectoids 2 and Winston Waves, which work alongside it.
+
 ## [2.0.0]
 
 Player-facing version **2.0.0** (`About.xml` `modVersion`). Stamp `wsr2-waves`. Ships for RimWorld **1.6** and **1.7** from the same source; 1.6 is not frozen. Multiplayer is not supported.
