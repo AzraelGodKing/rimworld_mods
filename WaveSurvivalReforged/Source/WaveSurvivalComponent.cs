@@ -41,7 +41,9 @@ namespace WaveSurvivalReforged
 
         public static WaveSurvivalComponent Instance => Current.Game?.GetComponent<WaveSurvivalComponent>();
 
-        public static bool ModeActive => Find.Storyteller?.def == WSR_DefOf.WSR_WaveSurvival;
+        // Slot 1 is the game's own storyteller; Storyteller Chorus can also run it in slot 2 or 3.
+        public static bool ModeActive => Find.Storyteller?.def == WSR_DefOf.WSR_WaveSurvival
+            || StorytellerChorusCompat.WaveSurvivalInExtraSlot();
 
         public bool Started => started;
 
