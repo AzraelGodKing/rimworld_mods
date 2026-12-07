@@ -37,6 +37,7 @@ namespace Stormproof
         internal readonly TickMemo climateMemo = new TickMemo();
         internal readonly TickMemo skyMemo = new TickMemo();
         internal readonly TickMemo droughtMemo = new TickMemo();
+        internal readonly TickMemo shieldMemo = new TickMemo();
         // GridForecastUtility's shared sun curve; derived, not saved.
         internal readonly float[] sunCurve = new float[GridForecastUtility.CurveSteps];
         internal long sunCurveStep = -1;
@@ -165,10 +166,6 @@ namespace Stormproof
             TickWear();
             CheckUndefended();
             DrainPendingStorm();
-            if (Find.TickManager.TicksGame % 60 == 0)
-            {
-                RefreshBrownoutCache();
-            }
         }
 
         public float BrownoutFor(PowerNet net)

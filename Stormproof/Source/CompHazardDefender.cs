@@ -11,7 +11,7 @@ namespace Stormproof
     // Shared body of the map-wide hazard buildings (atmospheric barrier, climate
     // stabilizer, sky restorer, drought condenser). Idle nameplate draw until
     // their hazard is on and they are allowed in settings, then full active draw.
-    public abstract class CompHazardDefender : ThingComp, IHazardDefender, IHazardPowerRamp
+    public abstract class CompHazardDefender : ThingComp, IHazardPowerRamp
     {
         private CompPowerTrader powerComp;
         private CompFlickable flickComp;
