@@ -1,3 +1,13 @@
+2.0.1
+[h1]NanoHive Reforged — 2.0.1[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Performance[/b] — placing a hive no longer searches the save for NanoHive's data every frame.
+[/list]
+
+[i]Build stamp (Player.log): nanohive2-cleanup[/i]
+
 2.0.0
 [h1]NanoHive Reforged — 2.0.0[/h1]
 One package for RimWorld 1.6 and 1.7. Saves from 1.x keep working.

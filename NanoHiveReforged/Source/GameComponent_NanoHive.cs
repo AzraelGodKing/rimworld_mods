@@ -15,7 +15,28 @@ namespace NanoHiveReforged
         {
         }
 
-        public static GameComponent_NanoHive Instance => Current.Game?.GetComponent<GameComponent_NanoHive>();
+        private static Game cachedGame;
+        private static GameComponent_NanoHive cached;
+
+        // The range placeworker asks every frame while placing a hive, so the
+        // component is looked up once per game instead of searched for each time.
+        public static GameComponent_NanoHive Instance
+        {
+            get
+            {
+                Game game = Current.Game;
+                if (game == null)
+                {
+                    return null;
+                }
+                if (!ReferenceEquals(game, cachedGame) || cached == null)
+                {
+                    cachedGame = game;
+                    cached = game.GetComponent<GameComponent_NanoHive>();
+                }
+                return cached;
+            }
+        }
 
         public HiveConfig Defaults
         {
