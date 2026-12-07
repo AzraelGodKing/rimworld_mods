@@ -14,7 +14,7 @@ namespace Niceties.Tests
     /// </summary>
     public class SignatureTests
     {
-        public static readonly TheoryData<string> Versions = new TheoryData<string> { "1.6.4871", "1.7.4998-unstable" };
+        public static readonly TheoryData<string> Versions = new TheoryData<string> { "1.6.4871", "1.7.5028" };
 
         private static ModuleDefinition Game(string version)
         {
