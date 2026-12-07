@@ -1,6 +1,13 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.1]
+
+Player-facing version **1.0.1** (`About.xml` `modVersion`). Stamp `series-cleanup-v1`. No save-format change.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Both patch targets still resolve.
+- **Cleanup** — removed the package id copied into each DLC row and each removal report: both were set and never read. No per-tick code changed (Azrael has none).
+
+### Also in this version (was Unreleased)
 
 - Docs: Living World already reads `TrafficFactor`; series ROADMAP no longer says that side is open.
 
