@@ -39,7 +39,28 @@ namespace WaveSurvivalReforged
         {
         }
 
-        public static WaveSurvivalComponent Instance => Current.Game?.GetComponent<WaveSurvivalComponent>();
+        private static Game cachedGame;
+        private static WaveSurvivalComponent cachedInstance;
+
+        // Alerts, the HUD and the mood thoughts ask for this every frame or per
+        // colonist, so the component is found once per game instead of each time.
+        public static WaveSurvivalComponent Instance
+        {
+            get
+            {
+                Game game = Current.Game;
+                if (game == null)
+                {
+                    return null;
+                }
+                if (!ReferenceEquals(game, cachedGame) || cachedInstance == null)
+                {
+                    cachedGame = game;
+                    cachedInstance = game.GetComponent<WaveSurvivalComponent>();
+                }
+                return cachedInstance;
+            }
+        }
 
         // Slot 1 is the game's own storyteller; Storyteller Chorus can also run it in slot 2 or 3.
         public static bool ModeActive => Find.Storyteller?.def == WSR_DefOf.WSR_WaveSurvival
