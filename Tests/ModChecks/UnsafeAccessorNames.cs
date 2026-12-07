@@ -16,7 +16,7 @@ namespace Azrael.ModChecks
     /// </summary>
     public class UnsafeAccessorNames
     {
-        const string Krafs17 = "1.7.4998-unstable";
+        const string Krafs17 = "1.7.5028";
 
         [Fact]
         public void AccessorsNameRealMembers()
