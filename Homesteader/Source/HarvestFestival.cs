@@ -23,10 +23,7 @@ namespace Homesteader
         public override void GameComponentTick()
         {
             int now = Find.TickManager.TicksGame;
-            if (now % GenTicks.TickRareInterval == 0)
-            {
-                RefreshPantries();
-            }
+            RefreshPantries(now);
 
             if (now % CheckIntervalTicks != 0)
             {
@@ -60,7 +57,8 @@ namespace Homesteader
         }
 
         /// <summary>Per-map pantry for the larder mood, only when that mood is on.</summary>
-        private static void RefreshPantries()
+        /// <summary>Each home map every 250 ticks, offset by map id so maps never rescan on the same tick.</summary>
+        private static void RefreshPantries(int now)
         {
             if (!HomesteaderGameplay.Active.larderMood)
             {
@@ -70,7 +68,7 @@ namespace Homesteader
             List<Map> maps = Find.Maps;
             for (int i = 0; i < maps.Count; i++)
             {
-                if (maps[i].IsPlayerHome)
+                if ((now + maps[i].uniqueID) % GenTicks.TickRareInterval == 0 && maps[i].IsPlayerHome)
                 {
                     PantryUtility.RefreshMap(maps[i]);
                 }

@@ -28,9 +28,28 @@ namespace Homesteader
             optimality += rot.RotProgressPct * 32f;
         }
 
+        // Every ingredient search asks this, so the name test runs once per recipe.
+        private static readonly Dictionary<RecipeDef, bool> preserveRecipe = new Dictionary<RecipeDef, bool>();
+
         internal static bool IsPreserveBill(Bill? bill)
         {
-            string? n = bill?.recipe?.defName;
+            RecipeDef? recipe = bill?.recipe;
+            if (recipe == null)
+            {
+                return false;
+            }
+
+            if (!preserveRecipe.TryGetValue(recipe, out bool preserve))
+            {
+                preserve = IsPreserveRecipeName(recipe.defName);
+                preserveRecipe[recipe] = preserve;
+            }
+
+            return preserve;
+        }
+
+        private static bool IsPreserveRecipeName(string? n)
+        {
             if (n == null || !n.StartsWith("Homesteader_", StringComparison.Ordinal))
             {
                 return false;
@@ -61,11 +80,33 @@ namespace Homesteader
                 return;
             }
 
-            availableThings.Sort(delegate (Thing a, Thing b)
+            // Score each stack once (a comp lookup and a distance), then sort by
+            // the keys, instead of scoring both sides of every comparison.
+            int n = availableThings.Count;
+            if (sortKeys.Length < n)
             {
-                return Score(b, rootCell).CompareTo(Score(a, rootCell));
-            });
+                sortKeys = new float[n * 2];
+                sortItems = new Thing[n * 2];
+            }
+
+            for (int i = 0; i < n; i++)
+            {
+                sortItems[i] = availableThings[i];
+                // Negated so ascending Array.Sort puts the most urgent first.
+                sortKeys[i] = -Score(availableThings[i], rootCell);
+            }
+
+            Array.Sort(sortKeys, sortItems, 0, n);
+            for (int i = 0; i < n; i++)
+            {
+                availableThings[i] = sortItems[i];
+                sortItems[i] = null!;
+            }
         }
+
+        // Scratch for SortRotFirst. Bill searches run on the main thread only.
+        private static float[] sortKeys = new float[64];
+        private static Thing[] sortItems = new Thing[64];
 
         private static float Score(Thing? t, IntVec3 rootCell)
         {
