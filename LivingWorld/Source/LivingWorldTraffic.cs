@@ -52,15 +52,15 @@ namespace LivingWorld
         protected override void Tick()
         {
             base.Tick();
+            int now = Find.TickManager.TicksGame;
+            if (now < nextHopTick)
+            {
+                return;
+            }
             LivingWorldSettings settings = LivingWorldMod.Settings;
             if (settings == null || !settings.enabled || !settings.trafficEnabled || route.Count < 2)
             {
                 Destroy();
-                return;
-            }
-            int now = Find.TickManager.TicksGame;
-            if (now < nextHopTick)
-            {
                 return;
             }
             nextHopTick = now + LivingWorldTraffic.TicksPerTile;
