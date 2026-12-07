@@ -369,11 +369,6 @@ namespace Homesteader
             return pawn == null ? new List<string>() : new List<string>(GetAllergyNames(pawn.thingIDNumber));
         }
 
-        public List<string> GetDiscoveredAllergyIds(Pawn? pawn)
-        {
-            return pawn == null ? new List<string>() : GetDiscoveredNames(pawn.thingIDNumber);
-        }
-
         public bool IsFavorite(Pawn pawn, ThingDef foodDef)
         {
             if (pawn == null || foodDef == null)
