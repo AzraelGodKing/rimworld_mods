@@ -1,3 +1,14 @@
+4.4.1
+[h1]Strata — 4.4.1[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Performance[/b] — stair arrivals and hauls no longer search every level's pawns every tick; colonists breaking off work for food or sleep do less hidden work.
+[/list]
+
+[i]Build stamp (Player.log): strata-cleanup-v1[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/strata.md[/i][/i]
+
 4.4.0
 [h1]Strata - 4.4.0[/h1]
 

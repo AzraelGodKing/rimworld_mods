@@ -1,9 +1,18 @@
 # Changelog
 
 Player-facing release notes for Strata (Steam Workshop style).
-**Version:** `4.4.0` in `About.xml` `modVersion`. Player.log: `[Strata] v4.4.0 loaded from ... (modified ...); heat-shimmer-v1.` via `ModVersionLog.Write`.
+**Version:** `4.4.1` in `About.xml` `modVersion`. Player.log: `[Strata] v4.4.1 loaded from ... (modified ...); strata-cleanup-v1.` via `ModVersionLog.Write`.
 
-**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `heat-shimmer-v1` in `StrataBuildInfo.BuildStamp`.
+**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `strata-cleanup-v1` in `StrataBuildInfo.BuildStamp`.
+
+## [4.4.1]
+
+Player-facing version **4.4.1** (`About.xml` `modVersion`). Stamp `strata-cleanup-v1`. No save-format change.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Every patch target still resolves.
+- **Performance: stair arrivals** — each map's relay tick (haul deliveries, relay-chain arrivals, drafted portal routes) looked up every pending pawn id by scanning every pawn on every map, for every map, every tick. It only ever acts on a pawn that is on the ticking map, so it now scans that map only. With several levels open this cuts the scan by the number of maps.
+- **Performance: need-break trace** — the trace line written when a colonist drops work for a need break ran four need checks and built a string even with tracing off. It is now built only while verbose logging is on.
+- **Cleanup** — removed the all-maps pawn lookup the relay tick no longer uses, and unused `using` lines.
 
 ## [4.4.0]
 

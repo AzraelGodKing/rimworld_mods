@@ -407,8 +407,8 @@ namespace Strata
                 for (int i = pendingHaulDeliver.Count - 1; i >= 0; i--)
                 {
                     int id = pendingHaulDeliver[i];
-                    Pawn pawn = FindPawnById(id);
-                    if (pawn == null || pawn.Map != map)
+                    Pawn pawn = FindSpawnedPawnOn(map, id);
+                    if (pawn == null)
                     {
                         continue;
                     }
@@ -902,23 +902,25 @@ namespace Strata
             return null;
         }
 
-        private static Pawn FindPawnById(int thingId)
+        /// <summary>
+        /// The spawned pawn with this id on <paramref name="map"/> only. The relay map
+        /// ticks only act on a pawn that is on the ticking map, so scanning every map
+        /// for each pending id (maps x pending x pawns per tick) was wasted work.
+        /// </summary>
+        internal static Pawn FindSpawnedPawnOn(Map map, int thingId)
         {
-            List<Map> maps = Find.Maps;
-            for (int i = 0; i < maps.Count; i++)
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int j = 0; j < pawns.Count; j++)
             {
-                IReadOnlyList<Pawn> pawns = maps[i].mapPawns.AllPawnsSpawned;
-                for (int j = 0; j < pawns.Count; j++)
+                if (pawns[j].thingIDNumber == thingId)
                 {
-                    if (pawns[j].thingIDNumber == thingId)
-                    {
-                        return pawns[j];
-                    }
+                    return pawns[j];
                 }
             }
 
             return null;
         }
+
 
         private static Thing FindConstructibleNeeding(Pawn pawn, ThingDef material)
         {

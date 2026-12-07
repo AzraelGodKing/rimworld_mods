@@ -114,10 +114,15 @@ namespace Strata
                 WorkTypeDef issued = result.Job?.workGiverDef?.workType;
                 if (issued != WorkTypeDefOf.Firefighter && issued != WorkTypeDefOf.Doctor)
                 {
-                    StrataTrace.Log(pawn, "need break (food " + NeedsBreak.WantsFood(pawn) + ", rest "
-                        + NeedsBreak.WantsRest(pawn) + ", joy " + NeedsBreak.WantsJoy(pawn) + ", chem "
-                        + NeedsBreak.WantsChemical(pawn) + "); work result "
-                        + StrataTrace.DescribeJob(result.Job));
+                    // Built only when tracing: the four need checks and the string
+                    // cost more than the rest of this branch.
+                    if (StrataTrace.On)
+                    {
+                        StrataTrace.Log(pawn, "need break (food " + NeedsBreak.WantsFood(pawn) + ", rest "
+                            + NeedsBreak.WantsRest(pawn) + ", joy " + NeedsBreak.WantsJoy(pawn) + ", chem "
+                            + NeedsBreak.WantsChemical(pawn) + "); work result "
+                            + StrataTrace.DescribeJob(result.Job));
+                    }
                     PortalRelayChain.ReleaseWorkCommute(pawn);
                     // Outside the emergency node vanilla already tried the need
                     // givers before work, so a local job it found stays.
