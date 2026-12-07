@@ -85,7 +85,8 @@ namespace Nemesis
         public override void LordJobTick()
         {
             base.LordJobTick();
-            if (Find.TickManager.TicksGame % 60 != 0) return;
+            // Offset by the lord's id so two nemesis raids never do this on the same tick.
+            if ((Find.TickManager.TicksGame + lord.loadID) % 60 != 0) return;
             if (startTick < 0) startTick = Find.TickManager.TicksGame;
 
             if (awaitingArrival)
@@ -254,7 +255,7 @@ namespace Nemesis
 
         public override void LordToilTick()
         {
-            if (Find.TickManager.TicksGame % 250 == 0)
+            if ((Find.TickManager.TicksGame + lord.loadID) % 250 == 0)
                 UpdateAllDuties();
         }
 

@@ -587,7 +587,7 @@ namespace Nemesis
                 if (stack.Windows[i] is Dialog_NemesisResolution open && open.HuntId == h.huntId)
                     return true;
             }
-            stack.Add(new Dialog_NemesisResolution(h, nemesis));
+            stack.Add(new Dialog_NemesisResolution(h));
             return true;
         }
 
@@ -815,7 +815,7 @@ namespace Nemesis
                 LetterDefOf.ThreatBig);
         }
 
-        private bool HasHuntForFaction(Faction f)
+        internal bool HasHuntForFaction(Faction f)
         {
             for (int i = 0; i < hunts.Count; i++)
             {
