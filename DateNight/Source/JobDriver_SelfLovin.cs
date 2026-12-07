@@ -40,9 +40,11 @@ namespace DateNight
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedNullOrForbidden(BedInd);
-            this.FailOn(() => !DateNightUtility.CanSelfLovin(pawn));
             this.FailOn(() => Bed != null && Bed.Medical);
-            this.FailOn(() => LovePartnerRelationUtility.GetPartnerInMyBed(pawn) != null);
+            // Once a second, like JobDriver_Date: the eligibility check builds an
+            // ideology history event, too much to run every tick for every pawn.
+            this.FailOn(() => pawn.IsHashIntervalTick(60)
+                && (!DateNightUtility.CanSelfLovin(pawn) || LovePartnerRelationUtility.GetPartnerInMyBed(pawn) != null));
             this.KeepLyingDown(BedInd);
 
             yield return Toils_Bed.ClaimBedIfNonMedical(BedInd);

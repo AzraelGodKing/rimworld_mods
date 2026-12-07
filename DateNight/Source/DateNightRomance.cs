@@ -363,7 +363,7 @@ namespace DateNight
                 int opB = b.relations != null ? b.relations.OpinionOf(a) : 0;
                 if (opA < StepDownOpinion || opB < StepDownOpinion)
                 {
-                    StepDown(a, b, bond);
+                    StepDown(bond);
                     bond.lastCoolTick = now;
                 }
             }
@@ -597,7 +597,7 @@ namespace DateNight
                 new LookTargets(a, b));
         }
 
-        private static void StepDown(Pawn a, Pawn b, DateNightRomanceBond bond)
+        private static void StepDown(DateNightRomanceBond bond)
         {
             if (bond.stage <= DateNightRomanceStage.Friends)
             {

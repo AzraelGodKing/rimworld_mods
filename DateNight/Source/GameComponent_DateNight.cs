@@ -1,6 +1,5 @@
 #nullable enable
 using System.Collections.Generic;
-using RimWorld;
 using Verse;
 
 namespace DateNight
@@ -125,7 +124,16 @@ namespace DateNight
 
         public override void GameComponentTick()
         {
-            if (Find.TickManager.TicksGame % 60 != 0)
+            int now = Find.TickManager.TicksGame;
+            // The hourly sweeps used to sit inside the 60-tick pass, so they only ran
+            // when both lined up: every 7500 ticks, not 2500. They now run on their
+            // own tick, halfway through the hour, away from the pulse other mods use.
+            if (now % 2500 == 1250)
+            {
+                TickHourly();
+            }
+
+            if (now % 60 != 0)
             {
                 return;
             }
@@ -144,24 +152,24 @@ namespace DateNight
             DateNightAnniversaries.Tick();
             DateNightDoubleDates.Tick();
             DateNightAskOut.Tick();
+        }
 
-            if (Find.TickManager.TicksGame % 2500 == 0)
-            {
-                DateNightDateUtility.PruneDeadPawns();
-                DateNightVenues.PruneDeadPawns();
-                DateNightVenues.TickDestroyedVenues();
-                DateNightVenues.TickBreakups();
-                DateNightDoubleDates.PruneDeadPawns();
-                DateNightReunions.PruneDeadPawns();
-                DateNightReunions.Tick();
-                DateNightAnniversaries.PruneDeadPawns();
-                DateNightRomance.PruneDeadPawns();
-                DateNightRomance.TickBonds();
-                DateNightHistory.PruneDeadPawns();
-                DateNightHistory.TickBabyPlans();
-                PruneScheduleFlags(wasOnLovin);
-                PruneScheduleFlags(wasOnDate);
-            }
+        private void TickHourly()
+        {
+            DateNightDateUtility.PruneDeadPawns();
+            DateNightVenues.PruneDeadPawns();
+            DateNightVenues.TickDestroyedVenues();
+            DateNightVenues.TickBreakups();
+            DateNightDoubleDates.PruneDeadPawns();
+            DateNightReunions.PruneDeadPawns();
+            DateNightReunions.Tick();
+            DateNightAnniversaries.PruneDeadPawns();
+            DateNightRomance.PruneDeadPawns();
+            DateNightRomance.TickBonds();
+            DateNightHistory.PruneDeadPawns();
+            DateNightHistory.TickBabyPlans();
+            PruneScheduleFlags(wasOnLovin);
+            PruneScheduleFlags(wasOnDate);
         }
 
         private static readonly List<int> pruneScratch = new List<int>();
