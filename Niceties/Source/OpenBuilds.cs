@@ -44,12 +44,22 @@ namespace Niceties
             public readonly List<IntVec3> SafeSpots = new List<IntVec3>();
             public bool SafeSpotsReady;
 
+            // What stands in the enclosed cells, for one tick. Every idle colonist's
+            // work scan asks about the same frame, so the cells are walked once per
+            // tick and each pawn only checks itself against this short list.
+            public int ContentsTick = -1;
+            public bool ContentsHasBuilds;
+            public readonly List<Pawn> ContentsColonists = new List<Pawn>();
+
             public void Reset()
             {
                 Blockers.Clear();
                 Enclosed.Clear();
                 SafeSpots.Clear();
                 SafeSpotsReady = false;
+                ContentsTick = -1;
+                ContentsHasBuilds = false;
+                ContentsColonists.Clear();
             }
         }
 
@@ -425,8 +435,36 @@ namespace Niceties
 
         private static OpenBuildsResult Compute(Thing target, Pawn pawn, Geometry geo)
         {
-            OpenBuildsResult result = new OpenBuildsResult();
-            Map map = target.Map;
+            int tick = Find.TickManager.TicksGame;
+            if (geo.ContentsTick != tick)
+            {
+                ScanContents(target.Map, geo);
+                geo.ContentsTick = tick;
+            }
+
+            OpenBuildsResult result = new OpenBuildsResult { EnclosesThings = geo.ContentsHasBuilds };
+            List<Pawn> colonists = geo.ContentsColonists;
+            for (int i = 0; i < colonists.Count; i++)
+            {
+                Pawn other = colonists[i];
+                if (other == pawn)
+                {
+                    result.EnclosesSelf = true;
+                }
+                else
+                {
+                    result.EnclosesThings = true;
+                    result.Trapped ??= other;
+                }
+            }
+
+            return result;
+        }
+
+        private static void ScanContents(Map map, Geometry geo)
+        {
+            geo.ContentsHasBuilds = false;
+            geo.ContentsColonists.Clear();
             for (int c = 0; c < geo.Enclosed.Count; c++)
             {
                 List<Thing> things = map.thingGrid.ThingsListAtFast(geo.Enclosed[c]);
@@ -435,28 +473,14 @@ namespace Niceties
                     Thing thing = things[i];
                     if (thing is Blueprint || IsConstructionFrame(thing))
                     {
-                        result.EnclosesThings = true;
-                        continue;
+                        geo.ContentsHasBuilds = true;
                     }
-
-                    if (thing is not Pawn other || other.Faction == null || !other.Faction.IsPlayer)
+                    else if (thing is Pawn other && other.Faction != null && other.Faction.IsPlayer)
                     {
-                        continue;
-                    }
-
-                    if (other == pawn)
-                    {
-                        result.EnclosesSelf = true;
-                    }
-                    else
-                    {
-                        result.EnclosesThings = true;
-                        result.Trapped ??= other;
+                        geo.ContentsColonists.Add(other);
                     }
                 }
             }
-
-            return result;
         }
 
         internal static bool WalkableIgnoringFrames(Map map, IntVec3 loc)
