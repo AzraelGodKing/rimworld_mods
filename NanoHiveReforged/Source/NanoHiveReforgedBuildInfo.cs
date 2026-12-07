@@ -7,7 +7,7 @@ namespace NanoHiveReforged
     // The Azrael series hub reads BuildStamp by reflection.
     public static class NanoHiveReforgedBuildInfo
     {
-        public const string BuildStamp = "nanohive2-net10";
+        public const string BuildStamp = "nanohive2-cleanup";
 
         public static void LogStartup(ModContentPack content)
         {
