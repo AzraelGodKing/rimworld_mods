@@ -12,6 +12,9 @@ namespace LivingWorld
     {
         private List<int> roadTiles = new List<int>();
         private bool stretchLetterSent;
+        // New road tiles ever walked. roadTiles is capped at 80, so its count stops
+        // growing and cannot pace the way-camps (every 4th new tile) once full.
+        private int tilesWalked = -1;
         private int lastHazardTick = -999999;
 
         public GameComponent_LivingWorldRoad(Game game)
@@ -23,12 +26,19 @@ namespace LivingWorld
             Scribe_Collections.Look(ref roadTiles, "lwRoadTiles", LookMode.Value);
             Scribe_Values.Look(ref stretchLetterSent, "lwRoadLetterSent", false);
             Scribe_Values.Look(ref lastHazardTick, "lwRoadHazardTick", -999999);
+            Scribe_Values.Look(ref tilesWalked, "lwRoadTilesWalked", -1);
             roadTiles ??= new List<int>();
+            if (tilesWalked < 0)
+            {
+                // Saves from before 1.0.1: the trail so far is the best count there is.
+                tilesWalked = roadTiles.Count;
+            }
         }
 
         public override void GameComponentTick()
         {
-            if (Find.TickManager.TicksGame % 2500 != 0)
+            // Offset half an hour so the road check never shares the world pulse tick.
+            if ((Find.TickManager.TicksGame + 1250) % 2500 != 0)
             {
                 return;
             }
@@ -51,11 +61,12 @@ namespace LivingWorld
                 if (!roadTiles.Contains(tile))
                 {
                     roadTiles.Add(tile);
+                    tilesWalked = System.Math.Max(tilesWalked, 0) + 1;
                     while (roadTiles.Count > 80)
                     {
                         roadTiles.RemoveAt(0);
                     }
-                    if (roadTiles.Count % 4 == 0)
+                    if (tilesWalked % 4 == 0)
                     {
                         LivingWorldWayCamps.TryFoundOn(c.Tile);
                     }

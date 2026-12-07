@@ -59,18 +59,27 @@ namespace LivingWorld
                 builtFor = Current.Game;
             }
 
+            // Rebuild adds a style's segments together (a settlement's ring, a war
+            // line, the trail), so the material is looked up once per run of a style.
             float t = Time.realtimeSinceStartup;
+            int lastStyle = int.MinValue;
+            Material mat = null;
             for (int i = 0; i < segments.Count; i++)
             {
                 Segment s = segments[i];
-                GenDraw.DrawWorldLineBetween(s.a, s.b, MaterialFor(s.style, t), LineWidth);
+                if (s.style != lastStyle)
+                {
+                    mat = MaterialFor(s.style, t);
+                    lastStyle = s.style;
+                }
+                GenDraw.DrawWorldLineBetween(s.a, s.b, mat, LineWidth);
             }
         }
 
         private Material MaterialFor(int style, float time)
         {
             Color c;
-            int alphaStep = AlphaSteps - 1;
+            int alphaStep;
             if (style >= StyleWar1 && style < StyleWar1 + 3)
             {
                 int intensity = style - StyleWar1 + 1;
