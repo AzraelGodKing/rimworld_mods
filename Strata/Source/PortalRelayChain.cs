@@ -301,9 +301,9 @@ namespace Strata
             for (int i = pending.Count - 1; i >= 0; i--)
             {
                 int id = pending[i];
-                Pawn pawn = FindPawn(id);
+                Pawn pawn = StrataPortalUtility.FindSpawnedPawnOn(map, id);
                 // Mid-portal pawns are unspawned; wait for the dest map tick.
-                if (pawn == null || pawn.Map != map)
+                if (pawn == null)
                 {
                     continue;
                 }

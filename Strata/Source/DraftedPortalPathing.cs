@@ -397,8 +397,8 @@ namespace Strata
             for (int i = pendingContinue.Count - 1; i >= 0; i--)
             {
                 int id = pendingContinue[i];
-                Pawn pawn = FindPawn(id);
-                if (pawn == null || pawn.Map != map)
+                Pawn pawn = StrataPortalUtility.FindSpawnedPawnOn(map, id);
+                if (pawn == null)
                 {
                     continue;
                 }
