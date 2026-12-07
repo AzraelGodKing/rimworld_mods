@@ -20,7 +20,7 @@ namespace DeepColony
             int count = comp.RecordTraumaRecovery(def);
             if (comp.trackedTraumaDefNames != null)
                 comp.trackedTraumaDefNames.Remove(def.defName);
-            TryApplyScar(pawn, def);
+            TryApplyScar(pawn);
 
             // B04 — untreated natural expiry can leave chronic stress.
             if (!fromTherapy && DeepColonySettings.Get.enableChronicTrauma)
@@ -55,7 +55,7 @@ namespace DeepColony
             _ = count;
         }
 
-        private static void TryApplyScar(Pawn pawn, TraumaDef def)
+        private static void TryApplyScar(Pawn pawn)
         {
             if (DC_DefOf.DC_Thought_TraumaScar == null) return;
             if (pawn.needs?.mood?.thoughts == null) return;

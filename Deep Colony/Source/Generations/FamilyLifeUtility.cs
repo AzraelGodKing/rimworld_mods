@@ -13,7 +13,6 @@ namespace DeepColony
     {
         private const int TendCooldownTicks = 60000; // 1 day
         private const int TakenDedupeTicks = 2500;
-        private const int LastOfLineInterval = 2500;
 
         private static bool Enabled => DeepColonySettings.Get.enableFamilyJoin;
 

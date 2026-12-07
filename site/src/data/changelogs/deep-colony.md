@@ -2,7 +2,14 @@
 
 Detailed notes for Deep Colony only.
 
-## [Unreleased]
+## [2.0.2]
+
+Player-facing version **2.0.2** (`About.xml` `modVersion`). Stamp `deepcolony2-cleanup`. Adds one save value per colonist (`graduationCheckTick`); older saves load fine.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Every patch target still resolves.
+- **Performance: mentoring** — XP arrives every tick a colonist works, and each gain re-checked whether a mentored apprentice should graduate. Graduation turns on the apprentice's level, so it is now checked when the level changes, plus once an in-game hour for pairs whose lead changed another way. The hour stamp is saved (`graduationCheckTick`) so Multiplayer clients check on the same tick. The skill-lead lookup in that check only runs when no skill is focused.
+- **Performance: untreated trauma alert** — checks the colonist's untreated-since timestamp before looking through their trauma.
+- **Cleanup** — removed six unused interval constants, the unused `TouchAverseUtility.TraitDefName`, four unused private-method parameters, a dead assignment in the family-tree dev tool, and unused `using` lines.
 
 ## [2.0.1]
 

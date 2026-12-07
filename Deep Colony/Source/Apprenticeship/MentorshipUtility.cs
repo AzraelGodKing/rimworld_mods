@@ -164,7 +164,6 @@ namespace DeepColony
             if (apprenticeComp?.mentor != mentor) return;
 
             SkillDef focus = apprenticeComp.GetMentoredSkill();
-            int lead = EffectiveSkillLead(mentor, apprentice);
             if (focus != null)
             {
                 // Graduate when within 1 level of mentor in the taught skill.
@@ -173,7 +172,7 @@ namespace DeepColony
                 if (m == null || a == null) return;
                 if (m.Level > a.Level + 1) return;
             }
-            else if (MentorLeadsInAnySkill(mentor, apprentice, lead))
+            else if (MentorLeadsInAnySkill(mentor, apprentice, EffectiveSkillLead(mentor, apprentice)))
             {
                 return;
             }
