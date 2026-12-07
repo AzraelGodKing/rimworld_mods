@@ -16,6 +16,10 @@ namespace DeepColony
     /// </summary>
     public class Comp_DeepColony : ThingComp
     {
+        // Last tick an XP gain re-checked graduation. Saved so every Multiplayer
+        // client, including one that just joined, checks on the same tick.
+        public int graduationCheckTick = -99999;
+
         public List<string> unlockedPerkDefNames = new List<string>();
         public bool perkGatesBackfilled;
         public int untreatedTraumaSinceTick = -1;
@@ -993,6 +997,7 @@ namespace DeepColony
             int unusedPerkPoints = 0;
             Scribe_Values.Look(ref unusedPerkPoints, "availablePerkPoints", 0);
             Scribe_Values.Look(ref perkGatesBackfilled, "perkGatesBackfilled", false);
+            Scribe_Values.Look(ref graduationCheckTick, "graduationCheckTick", -99999);
             Scribe_Values.Look(ref untreatedTraumaSinceTick, "untreatedTraumaSinceTick", -1);
             Scribe_Values.Look(ref lastCounselorName, "lastCounselorName");
             Scribe_Values.Look(ref lastCounselorId, "lastCounselorId", -1);

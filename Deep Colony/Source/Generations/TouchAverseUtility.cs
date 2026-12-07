@@ -16,7 +16,6 @@ namespace DeepColony
         public const string StarvedDefName = "DC_TouchStarved";
         public const string TactileDefName = "DC_Tactile";
         public const string CuddlyDefName = "DC_Cuddly";
-        public const string TraitDefName = AverseDefName;
 
         public const float ComfortMax = TouchComfortMath.ComfortMax;
         public const int TouchChebyshev = 1;

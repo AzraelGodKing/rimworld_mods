@@ -30,7 +30,7 @@ namespace DeepColony
                 return;
             }
 
-            if (SoftCompat.StrataLoaded && IsStrataGasDamage(info, victim))
+            if (SoftCompat.StrataLoaded && IsStrataGasDamage(info))
             {
                 TraumaDef toxic = DC_DefOf.DC_Trauma_Toxic;
                 if (toxic != null)
@@ -89,7 +89,7 @@ namespace DeepColony
             return false;
         }
 
-        private static bool IsStrataGasDamage(DamageInfo info, Pawn victim)
+        private static bool IsStrataGasDamage(DamageInfo info)
         {
             string n = info.Def?.defName ?? "";
             if (n.IndexOf("Toxic", StringComparison.OrdinalIgnoreCase) >= 0) return true;

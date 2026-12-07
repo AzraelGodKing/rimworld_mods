@@ -1,5 +1,3 @@
-using Verse;
-
 namespace DeepColony
 {
     /// <summary>C03 — Ideology counseling precepts. Fail-open without Ideology.</summary>

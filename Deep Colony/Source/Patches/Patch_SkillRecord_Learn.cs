@@ -96,8 +96,18 @@ namespace DeepColony.Patches
             {
                 comp.RecordPeakSkill(__instance.def, __instance.Level);
 
+                // XP arrives every tick of work. Graduation turns on the apprentice's
+                // level, so check on a level change, plus once an in-game hour for
+                // pairs whose lead changed some other way.
                 if (DeepColonySettings.Get.enableMentoring && comp.mentor != null)
-                    MentorshipUtility.TryGraduate(comp.mentor, pawn);
+                {
+                    int now = Find.TickManager.TicksGame;
+                    if (__instance.levelInt != startLevel || now - comp.graduationCheckTick >= GenDate.TicksPerHour)
+                    {
+                        comp.graduationCheckTick = now;
+                        MentorshipUtility.TryGraduate(comp.mentor, pawn);
+                    }
+                }
             }
 
             if (__instance.levelInt == startLevel) return;

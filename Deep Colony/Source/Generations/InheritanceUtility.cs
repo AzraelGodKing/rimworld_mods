@@ -43,7 +43,7 @@ namespace DeepColony
                 ApplyPassionInheritance(pawn, parents, 1f, inheritanceLog);
                 TryFamilySkillTradition(pawn, parents, inheritanceLog);
 
-                var grandparents = GetColonistGrandparents(pawn, parents);
+                var grandparents = GetColonistGrandparents(parents);
                 if (grandparents.Count > 0)
                 {
                     ApplyTraitInheritance(pawn, grandparents, GrandparentChanceMul, inheritanceLog);
@@ -365,7 +365,7 @@ namespace DeepColony
                 || (GameComp_DeepColony.Instance?.WasEverPlayerColonist(parent) ?? false);
         }
 
-        private static List<Pawn> GetColonistGrandparents(Pawn pawn, List<Pawn> parents)
+        private static List<Pawn> GetColonistGrandparents(List<Pawn> parents)
         {
             var result = new List<Pawn>();
             foreach (Pawn parent in parents)
