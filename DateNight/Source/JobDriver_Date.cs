@@ -290,7 +290,7 @@ namespace DateNight
             Thing? item = null;
             if (activity == DateActivity.Dinner || activity == DateActivity.Picnic)
             {
-                item = DateNightActivities.FindMealFor(pawn, partner);
+                item = DateNightActivities.FindMealFor(pawn);
             }
             else if (activity == DateActivity.Gift)
             {
