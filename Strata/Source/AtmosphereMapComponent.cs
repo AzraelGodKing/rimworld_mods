@@ -45,6 +45,7 @@ namespace Strata
 
         public readonly HashSet<CompExhaust> Emitters = new HashSet<CompExhaust>();
         public readonly HashSet<CompExhaustVent> Vents = new HashSet<CompExhaustVent>();
+        public readonly HashSet<CompStrataAirMover> AirMovers = new HashSet<CompStrataAirMover>();
         public readonly HashSet<CompSmokeUpdraft> Updrafts = new HashSet<CompSmokeUpdraft>();
         public readonly HashSet<CompGasExchanger> GasExchangers = new HashSet<CompGasExchanger>();
         public readonly HashSet<CompGasScrubber> Scrubbers = new HashSet<CompGasScrubber>();

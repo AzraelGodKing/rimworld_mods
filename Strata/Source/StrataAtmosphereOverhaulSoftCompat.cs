@@ -220,6 +220,7 @@ namespace Strata
             }
             ShareOxygenThroughShafts(map);
             FeedOxygen(atmosphere);
+            CompStrataAirMover.RunAll(atmosphere, null);
         }
 
         // Each link is handled from its lower map; air flows only where both

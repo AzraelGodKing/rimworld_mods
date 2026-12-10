@@ -37,7 +37,6 @@ namespace Strata
     // Overhaul runs the air they move Overhaul's oxygen instead.
     public class CompStrataAirMover : ThingComp
     {
-        internal const int IntervalTicks = 60;
         private const float ThroughHeatRate = 4f;
 
         private static readonly List<IntVec3> cells = new List<IntVec3>();
@@ -58,22 +57,36 @@ namespace Strata
             }
         }
 
-        public override void CompTick()
+        public override void PostSpawnSetup(bool respawningAfterLoad)
         {
-            base.CompTick();
-            if (!parent.Spawned || !parent.IsHashIntervalTick(IntervalTicks) || !Running)
+            base.PostSpawnSetup(respawningAfterLoad);
+            parent.Map.GetComponent<AtmosphereMapComponent>()?.AirMovers.Add(this);
+        }
+
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            map.GetComponent<AtmosphereMapComponent>()?.AirMovers.Remove(this);
+            base.PostDeSpawn(map, mode);
+        }
+
+        // Run by the map every 60 ticks, so a building whose own tick skips
+        // its comps (another mod's fan) still moves air.
+        internal static void RunAll(AtmosphereMapComponent atmosphere, StrataAirGrid grid)
+        {
+            foreach (CompStrataAirMover mover in atmosphere.AirMovers)
             {
-                return;
-            }
-            Map map = parent.Map;
-            StrataAirGrid grid = map.GetComponent<AtmosphereMapComponent>()?.ActiveAirGrid;
-            if (grid != null)
-            {
-                RunOnGrid(map, grid);
-            }
-            else if (StrataAtmosphereOverhaulSoftCompat.OwnsAir(map))
-            {
-                RunOnOverhaul(map);
+                if (!mover.parent.Spawned || !mover.Running)
+                {
+                    continue;
+                }
+                if (grid != null)
+                {
+                    mover.RunOnGrid(atmosphere.map, grid);
+                }
+                else
+                {
+                    mover.RunOnOverhaul(atmosphere.map);
+                }
             }
         }
 
@@ -292,8 +305,9 @@ namespace Strata
         public override string CompInspectStringExtra()
         {
             Map map = parent.Map;
-            if (map == null)
+            if (map == null || parent.GetComp<CompExhaustVent>() != null)
             {
+                // The exhaust fan still clears Strata's gases off the grid.
                 return null;
             }
             if (map.GetComponent<AtmosphereMapComponent>()?.ActiveAirGrid == null

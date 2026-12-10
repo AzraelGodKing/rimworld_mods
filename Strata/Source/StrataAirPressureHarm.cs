@@ -160,12 +160,18 @@ namespace Strata
         private const float TinnitusChance = 0.6f;
         private const float GasPerRadiusSquared = 0.2f;
 
+        // Combat Extended may run both its own start and the game's for one
+        // blast; it only counts once.
+        private static int lastExplosionId = -1;
+
         public static void Postfix(Explosion __instance)
         {
-            if (__instance?.Map == null || __instance.damType == null || !__instance.damType.isExplosive)
+            if (__instance?.Map == null || __instance.damType == null || !__instance.damType.isExplosive
+                || __instance.thingIDNumber == lastExplosionId)
             {
                 return;
             }
+            lastExplosionId = __instance.thingIDNumber;
             Map map = __instance.Map;
             StrataAirGrid grid = map.GetComponent<AtmosphereMapComponent>()?.ActiveAirGrid;
             if (grid == null)

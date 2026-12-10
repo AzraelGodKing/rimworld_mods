@@ -142,7 +142,7 @@ namespace Strata
             int sum = grid.DensityAt(cell, GasType.BlindSmoke)
                 + grid.DensityAt(cell, GasType.ToxGas)
                 + grid.DensityAt(cell, GasType.RotStink);
-            return Mathf.Min(sum, 255) / 255f;
+            return Mathf.Clamp01(Mathf.Min(sum, 255) / 255f + StrataAirModSupport.CeSmokeAt(map, cell));
         }
 
         private static float SampleGasFraction(Map map, Room room)
