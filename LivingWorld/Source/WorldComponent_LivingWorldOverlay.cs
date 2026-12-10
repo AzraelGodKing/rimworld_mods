@@ -259,6 +259,7 @@ namespace LivingWorld
 
     /// <summary>World-map toggle next to the vanilla overlay buttons.</summary>
     [HarmonyPatch(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls))]
+    [StaticConstructorOnStartup]
     public static class Patch_LivingWorldOverlayToggle
     {
         private static Texture2D icon;
