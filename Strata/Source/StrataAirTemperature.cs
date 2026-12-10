@@ -116,6 +116,40 @@ namespace Strata
             }
         }
 
+        // Evens out the air of a set of cells by share (a fan stirring a room).
+        internal void Blend(List<IntVec3> cells, float share)
+        {
+            if (!seeded || cells.Count < 2)
+            {
+                return;
+            }
+            CellIndices indices = map.cellIndices;
+            float sum = 0f;
+            for (int i = 0; i < cells.Count; i++)
+            {
+                sum += temp[indices.CellToIndex(cells[i])];
+            }
+            float mean = sum / cells.Count;
+            for (int i = 0; i < cells.Count; i++)
+            {
+                int idx = indices.CellToIndex(cells[i]);
+                temp[idx] += (mean - temp[idx]) * share;
+            }
+        }
+
+        // Moves one cell's air toward another's (a fan blowing from one to the other).
+        internal void Pull(IntVec3 from, IntVec3 to, float share)
+        {
+            if (!seeded || !from.InBounds(map) || !to.InBounds(map))
+            {
+                return;
+            }
+            CellIndices indices = map.cellIndices;
+            int a = indices.CellToIndex(from);
+            int b = indices.CellToIndex(to);
+            temp[b] += (temp[a] - temp[b]) * share;
+        }
+
         // ---------- stepping ----------
 
         internal void Step(StrataAirGrid grid)

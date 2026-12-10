@@ -205,6 +205,13 @@ namespace Strata
         // vacuum taking their share; other gases come from the room.
         public float BreathDensityFor(Pawn pawn, Room room, StrataGasDef gas)
         {
+            float d = AmbientBreathDensityFor(pawn, room, gas);
+            return gas == StrataGasDefOf.Strata_Oxygen ? StrataAirGear.Breath(pawn, d) : d;
+        }
+
+        // The air at the pawn before its mask or bottled oxygen is counted.
+        private float AmbientBreathDensityFor(Pawn pawn, Room room, StrataGasDef gas)
+        {
             StrataAirGrid grid = ActiveAirGrid;
             int idx = GridGasIndex(gas);
             if (grid == null || idx < 0)
@@ -2855,7 +2862,17 @@ namespace Strata
                     {
                         continue;
                     }
-                    float density = BreathDensityFor(pawn, room, gas);
+                    float density;
+                    if (gas == StrataGasDefOf.Strata_Oxygen)
+                    {
+                        float ambient = AmbientBreathDensityFor(pawn, room, gas);
+                        StrataAirGear.Notify_Breathed(pawn, ambient);
+                        density = StrataAirGear.Breath(pawn, ambient);
+                    }
+                    else
+                    {
+                        density = BreathDensityFor(pawn, room, gas);
+                    }
                     float threshold = HarmThreshold(gas);
                     Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(gas.harmHediff);
                     if (gas.harmWhenBelow)

@@ -93,4 +93,6 @@
   <Strata_Tinnitus.stages_0.label>鸣响</Strata_Tinnitus.stages_0.label>
   <Strata_PressureAdaptation.label>气压适应</Strata_PressureAdaptation.label>
   <Strata_PressureAdaptation.description>身体对周围气压的适应程度。</Strata_PressureAdaptation.description>
+  <Strata_BottledOxygen.label>瓶装氧气</Strata_BottledOxygen.label>
+  <Strata_BottledOxygen.description>正在吸入罐装氧气。在其持续期间，稀薄空气不会造成伤害。</Strata_BottledOxygen.description>
 </LanguageData>

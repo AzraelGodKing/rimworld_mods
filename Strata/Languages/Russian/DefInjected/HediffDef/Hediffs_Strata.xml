@@ -101,4 +101,6 @@
   <Strata_Tinnitus.stages_0.label>звон</Strata_Tinnitus.stages_0.label>
   <Strata_PressureAdaptation.label>привыкание к давлению</Strata_PressureAdaptation.label>
   <Strata_PressureAdaptation.description>Насколько тело привыкло к давлению воздуха вокруг.</Strata_PressureAdaptation.description>
+  <Strata_BottledOxygen.label>кислород из баллончика</Strata_BottledOxygen.label>
+  <Strata_BottledOxygen.description>Дышит из баллончика с кислородом. Пока его хватает, разреженный воздух не вредит.</Strata_BottledOxygen.description>
 </LanguageData>

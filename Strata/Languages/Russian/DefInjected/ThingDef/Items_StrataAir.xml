@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Strata_OxygenMask.label>кислородная маска</Strata_OxygenMask.label>
+  <Strata_OxygenMask.description>Маска для лица, питаемая от маленького кислородного баллона. Добавляет немного кислорода к каждому вдоху, пока воздух разрежен, примерно на десять часов, и пополняется от кислородного бака в радиусе нескольких клеток. Не защищает от вакуума и плохого давления.</Strata_OxygenMask.description>
+  <Strata_OxygenCan.label>баллончик кислорода</Strata_OxygenCan.label>
+  <Strata_OxygenCan.description>Одноразовый баллончик кислорода. Дыхание из него примерно на три часа делает разреженный воздух безвредным. Пешка с баллончиками в инвентаре сама вдохнёт из одного, когда воздух станет опасно разреженным.</Strata_OxygenCan.description>
+  <Strata_OxygenCan.ingestible.ingestCommandString>Вдохнуть: {0}</Strata_OxygenCan.ingestible.ingestCommandString>
+  <Strata_OxygenCan.ingestible.ingestReportString>Дышит: {0}.</Strata_OxygenCan.ingestible.ingestReportString>
+</LanguageData>

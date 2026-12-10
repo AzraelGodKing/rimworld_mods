@@ -620,4 +620,15 @@
   <Strata_DeepSurvey_KindLostFloor>sealed old rooms</Strata_DeepSurvey_KindLostFloor>
   <Strata_DeepSurvey_LevelsTabTip>Deep survey of the next level below: {0}</Strata_DeepSurvey_LevelsTabTip>
 
+
+  <!-- Strata 5.0.0: air movers, tanks and gear -->
+  <Strata_AirMoverIdle>Idle: Strata's per-cell air is not running on this map.</Strata_AirMoverIdle>
+  <Strata_AirStoreMode_Auto>Auto</Strata_AirStoreMode_Auto>
+  <Strata_AirStoreMode_Hold>Hold</Strata_AirStoreMode_Hold>
+  <Strata_AirStoreMode_Release>Release</Strata_AirStoreMode_Release>
+  <Strata_AirStoreModeDesc>Auto lets the contents out when the room runs thin. Hold keeps them in. Release empties the tank into the room. Click to switch.</Strata_AirStoreModeDesc>
+  <Strata_AirStoreContents>Stored: {0} / {1} m³ ({2})</Strata_AirStoreContents>
+  <Strata_AirMakerNoAirTank>Idle: no air tank with space on this power net.</Strata_AirMakerNoAirTank>
+  <Strata_AirMakerNoOxygenTank>Idle: no oxygen tank with space on this power net.</Strata_AirMakerNoOxygenTank>
+  <Strata_MaskCharge>Oxygen left: {0}</Strata_MaskCharge>
 </LanguageData>

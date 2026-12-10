@@ -140,6 +140,8 @@ namespace Strata
         public static HediffDef Strata_BlastInjury;
         public static HediffDef Strata_Tinnitus;
         public static HediffDef Strata_PressureAdaptation;
+        public static HediffDef Strata_BottledOxygen;
+        public static ThingDef Strata_OxygenCan;
 
         static StrataPressureDefOf()
         {

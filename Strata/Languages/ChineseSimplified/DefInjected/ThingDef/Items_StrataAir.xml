@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Strata_OxygenMask.label>氧气面罩</Strata_OxygenMask.label>
+  <Strata_OxygenMask.description>由小氧气瓶供气的面罩。空气稀薄时为每次呼吸补充少量氧气，约可维持十小时，并会从几格范围内的氧气罐补充。无法抵御真空或异常气压。</Strata_OxygenMask.description>
+  <Strata_OxygenCan.label>氧气罐头</Strata_OxygenCan.label>
+  <Strata_OxygenCan.description>一次性氧气罐头。吸入后约三小时内稀薄空气不会造成伤害。随身携带罐头的殖民者在空气稀薄到危险时会自动吸入一罐。</Strata_OxygenCan.description>
+  <Strata_OxygenCan.ingestible.ingestCommandString>吸入{0}</Strata_OxygenCan.ingestible.ingestCommandString>
+  <Strata_OxygenCan.ingestible.ingestReportString>正在吸入{0}。</Strata_OxygenCan.ingestible.ingestReportString>
+</LanguageData>

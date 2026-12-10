@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============ Oxygen mask ============ -->
+  <ThingDef ParentName="ApparelBase">
+    <defName>Strata_OxygenMask</defName>
+    <label>oxygen mask</label>
+    <description>A face mask fed from a small oxygen bottle. It adds a little oxygen to every breath while the air is thin, for about ten hours, and tops up from an oxygen tank within a few cells. It does nothing against vacuum or bad pressure.</description>
+    <graphicData>
+      <texPath>Strata/Items/DeepGasCanister</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+      <color>(120,170,235)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>3000</WorkToMake>
+      <Mass>0.8</Mass>
+      <Flammability>0.4</Flammability>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <Cloth>10</Cloth>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>Eyes</li>
+      </bodyPartGroups>
+      <layers>
+        <li>EyeCover</li>
+      </layers>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+    </apparel>
+    <comps>
+      <li Class="Strata.CompProperties_StrataAirMask"/>
+    </comps>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Strata_PassiveLifeSupport</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ============ Oxygen can ============ -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>Strata_OxygenCan</defName>
+    <label>oxygen can</label>
+    <description>A one-use can of oxygen. Breathing from it keeps thin air harmless for about three hours. A pawn carrying cans breathes one by itself when the air gets dangerously thin.</description>
+    <graphicData>
+      <texPath>Strata/Items/DeepGasCanister</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.7,0.7)</drawSize>
+      <color>(170,210,250)</color>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>9</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.6</Flammability>
+      <WorkToMake>600</WorkToMake>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+      <baseIngestTicks>120</baseIngestTicks>
+      <chairSearchRadius>0</chairSearchRadius>
+      <useEatingSpeedStat>false</useEatingSpeedStat>
+      <ingestCommandString>Breathe {0}</ingestCommandString>
+      <ingestReportString>Breathing {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>Strata_BottledOxygen</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <costList>
+      <Steel>4</Steel>
+      <Chemfuel>4</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <productCount>2</productCount>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Strata_PassiveLifeSupport</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>
