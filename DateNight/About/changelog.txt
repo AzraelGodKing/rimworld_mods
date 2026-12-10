@@ -1,3 +1,10 @@
+2.0.2
+[h1]Date Night — 2.0.2[/h1]
+[b]Fixed[/b]
+[list]
+[*] Eating on a dinner date no longer logs "Tried to play sustainer SoundDef Meal_Eat as a one-shot sound". The eating sound now plays for the whole meal, as it does in vanilla.
+[/list]
+
 2.0.1
 [h1]Date Night — 2.0.1[/h1]
 [b]Changed[/b]
