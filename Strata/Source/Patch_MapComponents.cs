@@ -122,6 +122,7 @@ namespace Strata
                     StrataModderApi.NotifyLevelRemoved(map);
                 }
                 AtmosphereMapComponent.RemovePendingSeeds(map.uniqueID);
+                StrataVacuum.Notify_MapRemoved(map);
                 StrataMapUtility.Invalidate(map);
                 StrataLevelCoords.Invalidate();
             }
