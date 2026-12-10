@@ -131,6 +131,20 @@ namespace Strata
             return fraction;
         }
 
+        // The game's gases on one cell, as a share of its air (per-cell air model).
+        internal static float VanillaGasFractionAt(Map map, IntVec3 cell)
+        {
+            if (map == null || !map.gasGrid.CalculateGasEffects || !cell.InBounds(map))
+            {
+                return 0f;
+            }
+            GasGrid grid = map.gasGrid;
+            int sum = grid.DensityAt(cell, GasType.BlindSmoke)
+                + grid.DensityAt(cell, GasType.ToxGas)
+                + grid.DensityAt(cell, GasType.RotStink);
+            return Mathf.Min(sum, 255) / 255f;
+        }
+
         private static float SampleGasFraction(Map map, Room room)
         {
             int cellCount = room.CellCount;
