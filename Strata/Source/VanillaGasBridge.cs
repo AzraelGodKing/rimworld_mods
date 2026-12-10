@@ -55,9 +55,37 @@ namespace Strata
             ProcessFilters(atmosphere);
         }
 
-        // Each link is handled from its lower map, so it runs once.
+        // An open shaft between two levels, seen from its lower map.
+        internal readonly struct ShaftLink
+        {
+            internal readonly IntVec3 lowerCell;
+            internal readonly Map upperMap;
+            internal readonly IntVec3 upperCell;
+
+            internal ShaftLink(IntVec3 lowerCell, Map upperMap, IntVec3 upperCell)
+            {
+                this.lowerCell = lowerCell;
+                this.upperMap = upperMap;
+                this.upperCell = upperCell;
+            }
+        }
+
+        private static readonly List<ShaftLink> linkScratch = new List<ShaftLink>();
+
         private static void ProcessShafts(Map map)
         {
+            CollectOpenLinks(map, linkScratch);
+            for (int i = 0; i < linkScratch.Count; i++)
+            {
+                ShaftLink link = linkScratch[i];
+                Exchange(map, link.lowerCell, link.upperMap, link.upperCell);
+            }
+        }
+
+        // Unsealed links whose lower end is this map, so each is handled once.
+        internal static void CollectOpenLinks(Map map, List<ShaftLink> into)
+        {
+            into.Clear();
             List<Thing> portals = map.listerThings.ThingsInGroup(ThingRequestGroup.MapPortal);
             for (int i = 0; i < portals.Count; i++)
             {
@@ -81,7 +109,7 @@ namespace Strata
                     MapPortal landing = SmokeRiseUtility.FindLinkedLanding(tower, upperMap);
                     if (landing != null && landing.Spawned)
                     {
-                        Exchange(map, tower.Position, upperMap, landing.Position);
+                        into.Add(new ShaftLink(tower.Position, upperMap, landing.Position));
                     }
                     continue;
                 }
@@ -94,7 +122,7 @@ namespace Strata
                     {
                         continue;
                     }
-                    Exchange(map, exit.Position, entrance.Map, entrance.Position);
+                    into.Add(new ShaftLink(exit.Position, entrance.Map, entrance.Position));
                 }
             }
         }

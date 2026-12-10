@@ -75,6 +75,11 @@ namespace Strata
                     ? "Strata_GasScrubberGameGases".Translate(gases)
                     : "Strata_GasScrubberNeedsPower".Translate(gases);
             }
+            if (AtmosphericMix.IsAtmosphericComponent(GasDef) && StrataMod.Settings?.NaturalGasesActive != false
+                && StrataAtmosphereOverhaulSoftCompat.OwnsAir(parent.Map))
+            {
+                return "Strata_AirByAtmosphereOverhaul".Translate();
+            }
             bool simOff = AtmosphericMix.IsAtmosphericComponent(GasDef)
                 ? StrataMod.Settings?.NaturalGasesActive == false
                 : StrataMod.Settings?.PollutantGasesActive == false;

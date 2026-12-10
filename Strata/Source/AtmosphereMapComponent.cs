@@ -519,6 +519,7 @@ namespace Strata
         private void MapComponentTickInner()
         {
             VanillaGasBridge.Tick(this);
+            StrataAtmosphereOverhaulSoftCompat.Tick(this);
             Vacuum.Tick();
 
             bool breathing = BreathingActive();
@@ -653,7 +654,7 @@ namespace Strata
 
         private void ApplyGasToggleZeros()
         {
-            if (StrataMod.Settings != null && !StrataMod.Settings.NaturalGasesActive)
+            if (!NaturalGasesActive())
             {
                 ZeroGasEverywhere(StrataGasDefOf.Strata_Oxygen);
                 ZeroGasEverywhere(StrataGasDefOf.Strata_CarbonDioxide);
@@ -1856,7 +1857,15 @@ namespace Strata
 
         private bool NaturalGasesActive()
         {
-            return StrataMod.Settings == null || StrataMod.Settings.NaturalGasesActive;
+            return NaturalAirActive(map);
+        }
+
+        // Strata's air mix (O₂, CO₂, N₂, Ar) on this map: off with the Natural
+        // gases setting, and on maps where Atmosphere Overhaul runs the air.
+        public static bool NaturalAirActive(Map map)
+        {
+            return (StrataMod.Settings == null || StrataMod.Settings.NaturalGasesActive)
+                && !StrataAtmosphereOverhaulSoftCompat.OwnsAir(map);
         }
 
         private bool PollutantGasesActive()

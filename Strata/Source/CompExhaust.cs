@@ -113,6 +113,12 @@ namespace Strata
             {
                 return "Strata_GasSimOffForBuilding".Translate();
             }
+            if (AtmosphericMix.IsAtmosphericComponent(GasDef) && StrataAtmosphereOverhaulSoftCompat.OwnsAir(parent.Map))
+            {
+                return GasDef == StrataGasDefOf.Strata_Oxygen
+                    ? "Strata_FeedsAtmosphereOverhaul".Translate()
+                    : "Strata_AirByAtmosphereOverhaul".Translate();
+            }
             if (!Active)
             {
                 return "Strata_ExhaustNeedsPower".Translate(GasDef.label);

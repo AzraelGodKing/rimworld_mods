@@ -325,6 +325,8 @@
   <Strata_GasScrubberNone>没有可清除的 {0}。</Strata_GasScrubberNone>
   <Strata_GasScrubberGameGases>正在清除附近空气中的{0}。</Strata_GasScrubberGameGases>
   <Strata_GasSimOffForBuilding>模组设置中关闭了 Strata 对应的气体模拟，所以它不起作用。</Strata_GasSimOffForBuilding>
+  <Strata_FeedsAtmosphereOverhaul>正在向 Atmosphere Overhaul 的空气中补充氧气（最高 21%）。</Strata_FeedsAtmosphereOverhaul>
+  <Strata_AirByAtmosphereOverhaul>此地图的空气由 Atmosphere Overhaul 模拟，Strata 的二氧化碳与空气成分在此关闭，所以它不起作用。</Strata_AirByAtmosphereOverhaul>
   <Strata_TremorOpenedStairwell>震动震开了一座密封楼梯井。</Strata_TremorOpenedStairwell>
 
   <!-- Shaft fluid ties -->

@@ -123,6 +123,7 @@ namespace Strata
                 }
                 AtmosphereMapComponent.RemovePendingSeeds(map.uniqueID);
                 StrataVacuum.Notify_MapRemoved(map);
+                StrataAtmosphereOverhaulSoftCompat.Notify_MapRemoved(map);
                 StrataMapUtility.Invalidate(map);
                 StrataLevelCoords.Invalidate();
             }

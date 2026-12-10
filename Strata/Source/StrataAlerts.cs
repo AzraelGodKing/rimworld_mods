@@ -280,7 +280,7 @@ namespace Strata
                     continue;
                 }
                 AtmosphereMapComponent atmo = map.GetComponent<AtmosphereMapComponent>();
-                if (atmo == null)
+                if (atmo == null || !AtmosphereMapComponent.NaturalAirActive(map))
                 {
                     continue;
                 }
@@ -339,7 +339,7 @@ namespace Strata
                     continue;
                 }
                 AtmosphereMapComponent atmo = map.GetComponent<AtmosphereMapComponent>();
-                if (atmo == null)
+                if (atmo == null || !AtmosphereMapComponent.NaturalAirActive(map))
                 {
                     continue;
                 }
