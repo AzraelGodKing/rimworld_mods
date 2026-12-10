@@ -4,4 +4,20 @@
   <Strata_OxygenCandle.description>Химический генератор кислорода. Сжигает хлоратные патроны, пропитанные химтопливом, и даёт пригодный для дыхания кислород и немного тепла, без электричества. Хватит, чтобы герметичная комната или убежище дышали во время отключения энергии, и вытесняет вакуум, спустившийся по лестнице. Выключите, чтобы сберечь патроны.</Strata_OxygenCandle.description>
   <Strata_AirPurifier.label>очиститель воздуха</Strata_AirPurifier.label>
   <Strata_AirPurifier.description>Электрический вентилятор гонит воздух через уголь и мелкую сетку. Вытягивает трупный смрад, токсичный газ и ослепляющий дым из воздуха вокруг. Поставьте у морозильника, морга или кухни.</Strata_AirPurifier.description>
+  <Strata_HouseholdFan.label>бытовой вентилятор</Strata_HouseholdFan.label>
+  <Strata_HouseholdFan.description>Небольшой электрический вентилятор. Перемешивает воздух своей комнаты в радиусе нескольких клеток, чтобы спёртый воздух, CO₂ и тепло не скапливались в одном углу.</Strata_HouseholdFan.description>
+  <Strata_WindupFan.label>заводной вентилятор</Strata_WindupFan.label>
+  <Strata_WindupFan.description>Вентилятор с часовым механизмом. Без электричества, но перемешивает воздух только рядом с собой.</Strata_WindupFan.description>
+  <Strata_IndustrialBlower.label>промышленная воздуходувка</Strata_IndustrialBlower.label>
+  <Strata_IndustrialBlower.description>Большая электрическая воздуходувка. Гонит воздух из-за спины вперёд на восемь клеток, пока не упрётся в стену. Направьте её вдоль коридора, чтобы подать свежий воздух или выгнать плохой.</Strata_IndustrialBlower.description>
+  <Strata_VentilationShaft.label>вентиляционная шахта</Strata_VentilationShaft.label>
+  <Strata_VentilationShaft.description>Узкая шахта, пробуренная сквозь породу к свежему воздуху. Клетки вокруг неё получают свежий воздух и давление с поверхности, без электричества. Медленно, но надёжно: хватит для небольшой пещерной комнаты.</Strata_VentilationShaft.description>
+  <Strata_AirTank.label>бак для воздуха</Strata_AirTank.label>
+  <Strata_AirTank.description>Бак со сжатым воздухом. Его наполняет воздушный компрессор в той же электросети. В режиме «Авто» выпускает воздух, когда давление в комнате падает.</Strata_AirTank.description>
+  <Strata_OxygenTank.label>кислородный бак</Strata_OxygenTank.label>
+  <Strata_OxygenTank.description>Бак со сжатым кислородом. Его наполняет кислородный сепаратор в той же электросети. В режиме «Авто» выпускает кислород, когда в комнате его становится мало. Кислородные маски в радиусе нескольких клеток пополняются от него.</Strata_OxygenTank.description>
+  <Strata_AirCompressor.label>воздушный компрессор</Strata_AirCompressor.label>
+  <Strata_AirCompressor.description>Электрический насос, который закачивает воздух комнаты в баки для воздуха своей электросети. Понижает давление в комнате, где стоит.</Strata_AirCompressor.description>
+  <Strata_OxygenSeparator.label>кислородный сепаратор</Strata_OxygenSeparator.label>
+  <Strata_OxygenSeparator.description>Электрическое сито, которое вытягивает кислород из воздуха комнаты в кислородные баки своей электросети. Ставьте его там, где воздух свежий: на поверхности или у вентиляционной шахты.</Strata_OxygenSeparator.description>
 </LanguageData>

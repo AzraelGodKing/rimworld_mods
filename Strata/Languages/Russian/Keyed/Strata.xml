@@ -613,4 +613,15 @@
   <Strata_StairPassage_Allow>Allow going through</Strata_StairPassage_Allow>
   <Strata_StairPassage_AllowDesc>Turn off to stop your colonists, slaves, mechs and animals from stepping in from this side, on their own or when ordered. The other end has its own switch, so you can keep people from going down while those below can still come up. Air, heat and raiders still pass.</Strata_StairPassage_AllowDesc>
   <Strata_StairPassage_Closed>Closed to the colony from this side</Strata_StairPassage_Closed>
+
+  <!-- Strata 5.0.0: air movers, tanks and gear -->
+  <Strata_AirMoverIdle>Простаивает: поклеточный воздух Strata на этой карте не работает.</Strata_AirMoverIdle>
+  <Strata_AirStoreMode_Auto>Авто</Strata_AirStoreMode_Auto>
+  <Strata_AirStoreMode_Hold>Держать</Strata_AirStoreMode_Hold>
+  <Strata_AirStoreMode_Release>Выпустить</Strata_AirStoreMode_Release>
+  <Strata_AirStoreModeDesc>«Авто» выпускает содержимое, когда в комнате становится мало воздуха. «Держать» не выпускает ничего. «Выпустить» опустошает бак в комнату. Нажмите, чтобы переключить.</Strata_AirStoreModeDesc>
+  <Strata_AirStoreContents>Запас: {0} / {1} м³ ({2})</Strata_AirStoreContents>
+  <Strata_AirMakerNoAirTank>Простаивает: в этой электросети нет бака для воздуха со свободным местом.</Strata_AirMakerNoAirTank>
+  <Strata_AirMakerNoOxygenTank>Простаивает: в этой электросети нет кислородного бака со свободным местом.</Strata_AirMakerNoOxygenTank>
+  <Strata_MaskCharge>Осталось кислорода: {0}</Strata_MaskCharge>
 </LanguageData>

@@ -146,6 +146,41 @@ namespace Strata
             return owns;
         }
 
+        // Overhaul's oxygen on one cell, in percent. False when it has none there.
+        internal static bool TryGetOxygen(Map map, IntVec3 cell, out float percent)
+        {
+            percent = 0f;
+            if (!active || !cell.InBounds(map) || !tryGetOxygenPercent(map, cell, out byte value))
+            {
+                return false;
+            }
+            percent = value;
+            return true;
+        }
+
+        // Adds (or takes) oxygen on one cell, in percent of the cell.
+        internal static void AddOxygen(Map map, IntVec3 cell, float deltaPercent)
+        {
+            if (active && deltaPercent != 0f && cell.InBounds(map))
+            {
+                addOxygenPercentDelta(map, cell, deltaPercent);
+            }
+        }
+
+        // Moves share of the oxygen difference from one cell to another.
+        internal static void PullOxygen(Map map, IntVec3 from, IntVec3 to, float share)
+        {
+            if (!TryGetOxygen(map, from, out float source) || !TryGetOxygen(map, to, out float target))
+            {
+                return;
+            }
+            float delta = (source - target) * share;
+            if (Mathf.Abs(delta) >= 1f)
+            {
+                AddOxygen(map, to, delta);
+            }
+        }
+
         internal static void Notify_MapRemoved(Map map)
         {
             if (map == null)

@@ -876,4 +876,19 @@
     <isBad>false</isBad>
   </HediffDef>
 
+  <HediffDef>
+    <defName>Strata_BottledOxygen</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>bottled oxygen</label>
+    <description>Breathing from a can of oxygen. Thin air does no harm while it lasts.</description>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>7500~7500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
 </Defs>

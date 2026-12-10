@@ -472,6 +472,11 @@ Colonists will use the stairwell on their own to work, eat, and sleep across lev
         <ventPower>0.35</ventPower>
         <requiresPower>true</requiresPower>
       </li>
+      <li Class="Strata.CompProperties_StrataAirMover">
+        <mode>Through</mode>
+        <strength>0.35</strength>
+        <airPerRun>0.5</airPerRun>
+      </li>
     </comps>
     <placeWorkers>
       <li>PlaceWorker_Vent</li>

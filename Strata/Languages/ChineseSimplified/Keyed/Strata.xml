@@ -614,4 +614,15 @@
   <Strata_StairPassage_Allow>Allow going through</Strata_StairPassage_Allow>
   <Strata_StairPassage_AllowDesc>Turn off to stop your colonists, slaves, mechs and animals from stepping in from this side, on their own or when ordered. The other end has its own switch, so you can keep people from going down while those below can still come up. Air, heat and raiders still pass.</Strata_StairPassage_AllowDesc>
   <Strata_StairPassage_Closed>Closed to the colony from this side</Strata_StairPassage_Closed>
+
+  <!-- Strata 5.0.0: air movers, tanks and gear -->
+  <Strata_AirMoverIdle>闲置：此地图上没有运行 Strata 的逐格空气。</Strata_AirMoverIdle>
+  <Strata_AirStoreMode_Auto>自动</Strata_AirStoreMode_Auto>
+  <Strata_AirStoreMode_Hold>保持</Strata_AirStoreMode_Hold>
+  <Strata_AirStoreMode_Release>释放</Strata_AirStoreMode_Release>
+  <Strata_AirStoreModeDesc>自动：房间空气稀薄时放出储存的气体。保持：不放出。释放：把罐内气体全部放入房间。点击切换。</Strata_AirStoreModeDesc>
+  <Strata_AirStoreContents>储量：{0} / {1} 立方米（{2}）</Strata_AirStoreContents>
+  <Strata_AirMakerNoAirTank>闲置：此电网上没有还有空间的空气罐。</Strata_AirMakerNoAirTank>
+  <Strata_AirMakerNoOxygenTank>闲置：此电网上没有还有空间的氧气罐。</Strata_AirMakerNoOxygenTank>
+  <Strata_MaskCharge>剩余氧气：{0}</Strata_MaskCharge>
 </LanguageData>
