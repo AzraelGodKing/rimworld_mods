@@ -1,7 +1,9 @@
-5.0.2
-[h1]Strata — 5.0.2[/h1]
+5.0.3
+[h1]Strata — 5.0.3[/h1]
 [b]Fixed[/b]
 [list]
+[*] Colonists no longer ride the stairs back and forth for hours when work is blocked in two sealed-off parts of the same level (for example two walls with no wood). They went hungry because the trip kept pulling them off their meal.
+[*] A colonist who reaches a level and starts eating, sleeping or relaxing is no longer pulled off it to finish an errand route.
 [*] "Need batteries" no longer shows for a level whose solar or wind power is tied by a power shaft to batteries on another level.
 [*] No more "probably needs a StaticConstructorOnStartup attribute" warnings at startup for the support overlay, gas overlay and combined resources toggles.
 [/list]

@@ -67,7 +67,7 @@ namespace Strata
             }
         }
 
-        private static bool IsNeedJob(JobDef def)
+        internal static bool IsNeedJob(JobDef def)
         {
             return def.joyKind != null
                 || def == JobDefOf.Ingest
@@ -248,6 +248,7 @@ namespace Strata
             if (___pawn?.RaceProps != null && ___pawn.RaceProps.Humanlike)
             {
                 NeedsBreak.NoteJobStarted(___pawn, newJob);
+                JobRelay.NoteJobStarted(___pawn, newJob);
             }
         }
     }
