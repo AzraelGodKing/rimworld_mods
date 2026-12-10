@@ -71,9 +71,9 @@ namespace Niceties
         }
     }
 
-    // Frame inherits this from Building; patching the most derived declaration means the
-    // postfix runs whether or not an override in between calls base.
-    [HarmonyPatch(typeof(Frame), nameof(Frame.DrawExtraSelectionOverlays))]
+    // Frame does not declare this (1.6 and 1.7): Building is the most derived declaration,
+    // and Harmony only patches declared methods. The postfix filters to frames.
+    [HarmonyPatch(typeof(Building), nameof(Building.DrawExtraSelectionOverlays))]
     internal static class Patch_Frame_DrawExtraSelectionOverlays
     {
         private static void Postfix(Thing __instance)

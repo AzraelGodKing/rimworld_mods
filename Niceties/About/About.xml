@@ -7,7 +7,7 @@
     <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
-  <modVersion IgnoreIfNoMatchingField="True">2.0.1</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">2.0.2</modVersion>
   <incompatibleWith>
     <li>Jecrell166.JecsHEverlastingHApparel</li>
     <li>z4k97b.altarsinthroneroom</li>
