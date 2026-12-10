@@ -1,7 +1,8 @@
-5.0.1
-[h1]Strata — 5.0.1[/h1]
+5.0.2
+[h1]Strata — 5.0.2[/h1]
 [b]Fixed[/b]
 [list]
+[*] "Need batteries" no longer shows for a level whose solar or wind power is tied by a power shaft to batteries on another level.
 [*] No more "probably needs a StaticConstructorOnStartup attribute" warnings at startup for the support overlay, gas overlay and combined resources toggles.
 [/list]
 
