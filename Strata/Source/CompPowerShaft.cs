@@ -526,7 +526,7 @@ namespace Strata
             return Supply(net, OnBalanceWatts(net, self));
         }
 
-        private CompPowerShaft FindPartner()
+        internal CompPowerShaft FindPartner()
         {
             if (parent is Building_StairsDown down && down.exit != null && !down.exit.Destroyed)
             {
