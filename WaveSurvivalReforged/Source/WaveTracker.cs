@@ -29,7 +29,6 @@ namespace WaveSurvivalReforged
         private int lastKilled;
         private int lastDowned;
         private int lastFled;
-        private int lastLeft;
 
         // Not saved: fast lookup for hostileBefore and pawns while gathering.
         private HashSet<int> beforeSet;
@@ -44,8 +43,6 @@ namespace WaveSurvivalReforged
         public int LastDowned => lastDowned;
 
         public int LastFled => lastFled;
-
-        public int LastLeft => lastLeft;
 
         public int ActiveWave => wave;
 
@@ -155,7 +152,6 @@ namespace WaveSurvivalReforged
             lastKilled = killed;
             lastDowned = downed;
             lastFled = fled;
-            lastLeft = left;
             stats?.Notify_WaveFinished(wave, killed, left == 0);
             if (total > 0 && label != null)
             {
@@ -204,7 +200,6 @@ namespace WaveSurvivalReforged
             Scribe_Values.Look(ref lastKilled, "lastKilled");
             Scribe_Values.Look(ref lastDowned, "lastDowned");
             Scribe_Values.Look(ref lastFled, "lastFled");
-            Scribe_Values.Look(ref lastLeft, "lastLeft");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 hostileBefore ??= new List<int>();

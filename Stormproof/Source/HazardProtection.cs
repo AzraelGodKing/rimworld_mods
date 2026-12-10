@@ -25,6 +25,35 @@ namespace Stormproof
         public static bool DroughtProtecting(Map map) =>
             Memo(map, StormproofRegistry.DroughtCondensers.On(map), m => m.droughtMemo);
 
+        // Vanilla asks ElectricityDisabled for every powered thing every tick
+        // during a solar flare, so the shield answer is memoised the same way.
+        public static bool ShieldProtecting(Map map)
+        {
+            List<CompSolarShield> shields = StormproofRegistry.Shields.On(map);
+            if (shields.Count == 0)
+            {
+                return false;
+            }
+            MapComponent_Stormproof comp = MapComponent_Stormproof.For(map);
+            TickMemo memo = comp?.shieldMemo;
+            int tick = Find.TickManager.TicksGame;
+            if (memo != null && memo.tick == tick)
+            {
+                return memo.value;
+            }
+            bool any = false;
+            for (int i = 0; i < shields.Count && !any; i++)
+            {
+                any = shields[i].Protecting;
+            }
+            if (memo != null)
+            {
+                memo.tick = tick;
+                memo.value = any;
+            }
+            return any;
+        }
+
         private static bool Memo<T>(Map map, List<T> defenders,
             System.Func<MapComponent_Stormproof, TickMemo> pick) where T : CompHazardDefender
         {
@@ -95,11 +124,6 @@ namespace Stormproof
     {
         public int tick = -1;
         public bool value;
-    }
-
-    public interface IHazardDefender
-    {
-        bool Protecting { get; }
     }
 
     // Buildings that jump from idle nameplate draw to activePowerConsumption

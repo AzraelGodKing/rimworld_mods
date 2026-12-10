@@ -1,3 +1,14 @@
+2.1.1
+[h1]Wave Survival Reforged — 2.1.1[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Performance[/b] — the wave timer, HUD and mood no longer search the save for Wave Survival's data every frame.
+[/list]
+
+[i]Build stamp (Player.log): wsr2-cleanup[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/wave-survival-reforged.md[/i][/i]
+
 2.1.0
 [h1]Wave Survival Reforged — 2.1.0[/h1]
 [b]Added[/b]

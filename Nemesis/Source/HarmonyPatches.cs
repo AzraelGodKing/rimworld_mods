@@ -300,15 +300,15 @@ namespace Nemesis
         static void Postfix(Building_CommsConsole __instance, Pawn __0, ref IEnumerable<FloatMenuOption> __result)
         {
             Pawn myPawn = __0;
-            if (__instance == null || myPawn == null || !__instance.CanUseCommsNow)
+            if (__instance == null || myPawn == null)
                 return;
-            if (!myPawn.CanReach(__instance, PathEndMode.InteractionCell, Danger.Some))
+            // Cheapest first: no hunts means nothing to add, so skip the reach check.
+            GameComponent_Nemesis? comp = GameComponent_Nemesis.Instance;
+            if (comp == null || comp.Hunts.Count == 0 || !__instance.CanUseCommsNow)
                 return;
             if (!myPawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking))
                 return;
-
-            GameComponent_Nemesis? comp = GameComponent_Nemesis.Instance;
-            if (comp == null || comp.Hunts.Count == 0)
+            if (!myPawn.CanReach(__instance, PathEndMode.InteractionCell, Danger.Some))
                 return;
 
             var extras = new List<FloatMenuOption>();
