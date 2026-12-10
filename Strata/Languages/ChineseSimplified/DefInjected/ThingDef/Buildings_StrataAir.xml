@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Strata_OxygenCandle.label>氧烛</Strata_OxygenCandle.label>
+  <Strata_OxygenCandle.description>化学制氧器。燃烧浸过化学燃料的氯酸盐药筒，释放可呼吸的氧气和少量热量，无需电力。足以让密封房间或避难所在停电时维持呼吸，也能顶住顺楼梯下来的真空。关掉可以节省药筒。</Strata_OxygenCandle.description>
+  <Strata_AirPurifier.label>空气净化器</Strata_AirPurifier.label>
+  <Strata_AirPurifier.description>通电的风扇让空气穿过木炭和细网，抽走周围空气中的腐臭、毒气和致盲烟雾。放在冷库、停尸间或厨房旁边。</Strata_AirPurifier.description>
+</LanguageData>

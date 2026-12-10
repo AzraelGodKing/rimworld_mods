@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============ Oxygen candle (unpowered O₂ generator) ============ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Strata_OxygenCandle</defName>
+    <label>oxygen candle</label>
+    <description>A chemical oxygen generator. It burns chemfuel-soaked chlorate cartridges and gives off breathable oxygen and a little heat, no power needed. Enough to keep a sealed room or a shelter breathing through a blackout, and it pushes back vacuum that comes down the stairs. Switch it off to save cartridges.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Strata/Buildings/OxygenPump</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(235,170,120)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>3</fuelConsumptionRate>
+        <fuelCapacity>30</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusher</compClass>
+        <heatPerSecond>2</heatPerSecond>
+        <heatPushMaxTemperature>30</heatPushMaxTemperature>
+      </li>
+      <li Class="Strata.CompProperties_Exhaust">
+        <gas>Strata_Oxygen</gas>
+        <emissionPerCycle>0.006</emissionPerCycle>
+        <emitWhileFueled>true</emitWhileFueled>
+      </li>
+    </comps>
+    <designationCategory>Structure</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>Strata_PassiveLifeSupport</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ============ Air purifier (rot stink, tox gas, smoke) ============ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Strata_AirPurifier</defName>
+    <label>air purifier</label>
+    <description>A powered fan pushing air through charcoal and fine mesh. It pulls rot stink, tox gas and blind smoke out of the air around it. Put one by the freezer, the morgue or the kitchen.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Strata/Buildings/CO2Pump</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(150,205,150)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>120</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="Strata.CompProperties_GasScrubber">
+        <scrubPerCycle>0.024</scrubPerCycle>
+        <requiresPower>true</requiresPower>
+        <vanillaGases>
+          <li>RotStink</li>
+          <li>ToxGas</li>
+          <li>BlindSmoke</li>
+        </vanillaGases>
+      </li>
+    </comps>
+    <designationCategory>Power</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>Strata_Ventilation</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

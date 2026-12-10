@@ -347,11 +347,12 @@ namespace Strata
 
         private static bool IsPoweredAirSource(Building b)
         {
-            bool source = b is Building_LifeSupportUnit
-                || b.GetComp<CompOxygenPusher>() != null
-                || (b.GetComp<CompExhaust>() is CompExhaust pump
-                    && pump.Props.emitWhenPowered && pump.GasDef == StrataGasDefOf.Strata_Oxygen);
-            if (!source)
+            if (b.GetComp<CompExhaust>() is CompExhaust pump
+                && pump.Props.LifeSupport && pump.GasDef == StrataGasDefOf.Strata_Oxygen)
+            {
+                return pump.Active;
+            }
+            if (b is not Building_LifeSupportUnit && b.GetComp<CompOxygenPusher>() == null)
             {
                 return false;
             }

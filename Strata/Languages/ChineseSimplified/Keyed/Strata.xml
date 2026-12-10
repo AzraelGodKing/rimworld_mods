@@ -323,6 +323,8 @@
   <Strata_SumpPumping>正在抽取 {0} 格范围内的积水。</Strata_SumpPumping>
   <Strata_GasScrubberScrubbing>正在从房间清除 {0}。</Strata_GasScrubberScrubbing>
   <Strata_GasScrubberNone>没有可清除的 {0}。</Strata_GasScrubberNone>
+  <Strata_GasScrubberGameGases>正在清除附近空气中的{0}。</Strata_GasScrubberGameGases>
+  <Strata_GasSimOffForBuilding>模组设置中关闭了 Strata 对应的气体模拟，所以它不起作用。</Strata_GasSimOffForBuilding>
   <Strata_TremorOpenedStairwell>震动震开了一座密封楼梯井。</Strata_TremorOpenedStairwell>
 
   <!-- Shaft fluid ties -->

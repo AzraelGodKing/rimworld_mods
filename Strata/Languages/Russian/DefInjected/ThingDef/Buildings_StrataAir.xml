@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Strata_OxygenCandle.label>кислородная свеча</Strata_OxygenCandle.label>
+  <Strata_OxygenCandle.description>Химический генератор кислорода. Сжигает хлоратные патроны, пропитанные химтопливом, и даёт пригодный для дыхания кислород и немного тепла, без электричества. Хватит, чтобы герметичная комната или убежище дышали во время отключения энергии, и вытесняет вакуум, спустившийся по лестнице. Выключите, чтобы сберечь патроны.</Strata_OxygenCandle.description>
+  <Strata_AirPurifier.label>очиститель воздуха</Strata_AirPurifier.label>
+  <Strata_AirPurifier.description>Электрический вентилятор гонит воздух через уголь и мелкую сетку. Вытягивает трупный смрад, токсичный газ и ослепляющий дым из воздуха вокруг. Поставьте у морозильника, морга или кухни.</Strata_AirPurifier.description>
+</LanguageData>

@@ -32,7 +32,9 @@ namespace Strata
     {
         public CompProperties_GasScrubber Props => (CompProperties_GasScrubber)props;
 
-        public StrataGasDef GasDef => Props.gas ?? StrataGasDefOf.Strata_CarbonDioxide;
+        // Null for a filter that only works on the game's gases (air purifier).
+        public StrataGasDef GasDef => Props.gas
+            ?? (Props.vanillaGases != null && Props.vanillaGases.Count > 0 ? null : StrataGasDefOf.Strata_CarbonDioxide);
 
         public bool Active
         {
@@ -66,6 +68,20 @@ namespace Strata
 
         public override string CompInspectStringExtra()
         {
+            if (GasDef == null)
+            {
+                string gases = GameGasLabels();
+                return Active
+                    ? "Strata_GasScrubberGameGases".Translate(gases)
+                    : "Strata_GasScrubberNeedsPower".Translate(gases);
+            }
+            bool simOff = AtmosphericMix.IsAtmosphericComponent(GasDef)
+                ? StrataMod.Settings?.NaturalGasesActive == false
+                : StrataMod.Settings?.PollutantGasesActive == false;
+            if (simOff && (Props.vanillaGases == null || Props.vanillaGases.Count == 0))
+            {
+                return "Strata_GasSimOffForBuilding".Translate();
+            }
             if (!Active)
             {
                 return "Strata_GasScrubberNeedsPower".Translate(GasDef.label);
@@ -80,6 +96,16 @@ namespace Strata
             return density > 0.01f
                 ? "Strata_GasScrubberScrubbing".Translate(GasDef.label)
                 : "Strata_GasScrubberNone".Translate(GasDef.label);
+        }
+
+        private string GameGasLabels()
+        {
+            var labels = new List<string>();
+            foreach (GasType gas in Props.vanillaGases)
+            {
+                labels.Add(GasUtility.GetLabel(gas));
+            }
+            return labels.ToCommaList(useAnd: true);
         }
     }
 }
