@@ -53,6 +53,7 @@ namespace Strata
             BurnFires(map, grid);
             BurnHeaters(map, grid);
             ShareThroughLinks(map, grid);
+            StrataAirPressureHarm.Tick(map, grid, IntervalTicks);
             if ((tick + map.uniqueID) % PlantIntervalTicks < IntervalTicks)
             {
                 Plants(map, grid);

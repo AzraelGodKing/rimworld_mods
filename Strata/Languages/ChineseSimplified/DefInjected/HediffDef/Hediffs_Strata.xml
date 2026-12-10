@@ -58,4 +58,39 @@
   <Strata_ShortOfBreath.stages_0.label>略感缺气</Strata_ShortOfBreath.stages_0.label>
   <Strata_ShortOfBreath.stages_1.label>缺气</Strata_ShortOfBreath.stages_1.label>
   <Strata_ShortOfBreath.stages_2.label>严重缺气</Strata_ShortOfBreath.stages_2.label>
+  <Strata_Ebullism.label>体液沸腾</Strata_Ebullism.label>
+  <Strata_Ebullism.description>气压低到体液开始沸腾。没有真空服的话几分钟内致命。</Strata_Ebullism.description>
+  <Strata_Ebullism.stages_0.label>刺痛</Strata_Ebullism.stages_0.label>
+  <Strata_Ebullism.stages_1.label>肿胀</Strata_Ebullism.stages_1.label>
+  <Strata_Ebullism.stages_2.label>沸腾</Strata_Ebullism.stages_2.label>
+  <Strata_HighPressureSickness.label>高压病</Strata_HighPressureSickness.label>
+  <Strata_HighPressureSickness.description>呼吸远高于正常气压的空气。会使头脑昏沉、关节酸痛。</Strata_HighPressureSickness.description>
+  <Strata_HighPressureSickness.stages_0.label>轻微</Strata_HighPressureSickness.stages_0.label>
+  <Strata_HighPressureSickness.stages_1.label>中度</Strata_HighPressureSickness.stages_1.label>
+  <Strata_HighPressureSickness.stages_2.label>严重</Strata_HighPressureSickness.stages_2.label>
+  <Strata_DecompressionSickness.label>减压病</Strata_DecompressionSickness.label>
+  <Strata_DecompressionSickness.description>气压下降得比身体适应得快。血液中的气泡引起疼痛和虚弱。</Strata_DecompressionSickness.description>
+  <Strata_DecompressionSickness.stages_0.label>轻微</Strata_DecompressionSickness.stages_0.label>
+  <Strata_DecompressionSickness.stages_1.label>潜水病</Strata_DecompressionSickness.stages_1.label>
+  <Strata_DecompressionSickness.stages_2.label>严重</Strata_DecompressionSickness.stages_2.label>
+  <Strata_Barotrauma.label>气压伤</Strata_Barotrauma.label>
+  <Strata_Barotrauma.description>气压上升得比身体适应得快。耳朵和肺部受伤。</Strata_Barotrauma.description>
+  <Strata_Barotrauma.stages_0.label>轻微</Strata_Barotrauma.stages_0.label>
+  <Strata_Barotrauma.stages_1.label>中度</Strata_Barotrauma.stages_1.label>
+  <Strata_Barotrauma.stages_2.label>严重</Strata_Barotrauma.stages_2.label>
+  <Strata_OxygenToxicity.label>氧中毒</Strata_OxygenToxicity.label>
+  <Strata_OxygenToxicity.description>长时间吸入过多氧气。会损伤肺部和神经。</Strata_OxygenToxicity.description>
+  <Strata_OxygenToxicity.stages_0.label>轻微</Strata_OxygenToxicity.stages_0.label>
+  <Strata_OxygenToxicity.stages_1.label>中度</Strata_OxygenToxicity.stages_1.label>
+  <Strata_OxygenToxicity.stages_2.label>严重</Strata_OxygenToxicity.stages_2.label>
+  <Strata_BlastInjury.label>冲击伤</Strata_BlastInjury.label>
+  <Strata_BlastInjury.description>被爆炸的冲击波波及。肺部和内脏受到挫伤。</Strata_BlastInjury.description>
+  <Strata_BlastInjury.stages_0.label>轻微</Strata_BlastInjury.stages_0.label>
+  <Strata_BlastInjury.stages_1.label>中度</Strata_BlastInjury.stages_1.label>
+  <Strata_BlastInjury.stages_2.label>严重</Strata_BlastInjury.stages_2.label>
+  <Strata_Tinnitus.label>耳鸣</Strata_Tinnitus.label>
+  <Strata_Tinnitus.description>巨大爆炸后耳中鸣响。几天内会消退。</Strata_Tinnitus.description>
+  <Strata_Tinnitus.stages_0.label>鸣响</Strata_Tinnitus.stages_0.label>
+  <Strata_PressureAdaptation.label>气压适应</Strata_PressureAdaptation.label>
+  <Strata_PressureAdaptation.description>身体对周围气压的适应程度。</Strata_PressureAdaptation.description>
 </LanguageData>

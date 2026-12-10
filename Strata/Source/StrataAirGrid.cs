@@ -59,6 +59,8 @@ namespace Strata
         private float[] blockChange;
 
         private bool seeded;
+
+        public readonly StrataAirPressure Pressure;
         private bool staleSeedPending;
         private int lastMaskRebuildTick = -99999;
         private const int FullMaskRebuildTicks = 250;
@@ -92,6 +94,7 @@ namespace Strata
             blockAwake = new bool[blocks];
             blockProcess = new bool[blocks];
             blockChange = new float[blocks];
+            Pressure = new StrataAirPressure(map, size);
         }
 
         public bool Seeded => seeded;
@@ -322,6 +325,7 @@ namespace Strata
             }
             Refresh(target);
             SettleBlocks();
+            Pressure.Step();
         }
 
         private void PickBlocksToProcess()
@@ -601,6 +605,13 @@ namespace Strata
                     field[i] = sum / n;
                 }
             }
+            float pSum = 0f;
+            int pN = 0;
+            if (x > 0 && pass[i - 1] > 0f) { pSum += Pressure.CellValue(i - 1); pN++; }
+            if (x < width - 1 && pass[i + 1] > 0f) { pSum += Pressure.CellValue(i + 1); pN++; }
+            if (z > 0 && pass[i - width] > 0f) { pSum += Pressure.CellValue(i - width); pN++; }
+            if (z < height - 1 && pass[i + width] > 0f) { pSum += Pressure.CellValue(i + width); pN++; }
+            Pressure.OpenCell(i, pN > 0 ? pSum / pN : 1f);
         }
 
         // ---------- seeding ----------
@@ -647,6 +658,7 @@ namespace Strata
                     SeedStaleAir(target);
                 }
             }
+            Pressure.Seed();
             staleSeedPending = false;
             loadedO2 = null;
             loadedCo2 = null;
@@ -767,6 +779,7 @@ namespace Strata
             DataExposeUtility.LookByteArray(ref o2, "strataAirO2");
             DataExposeUtility.LookByteArray(ref co2, "strataAirCO2");
             Scribe_Values.Look(ref staleSeedPending, "strataAirStaleSeedPending", defaultValue: false);
+            Pressure.ExposeData(seeded);
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
                 loadedO2 = o2;
