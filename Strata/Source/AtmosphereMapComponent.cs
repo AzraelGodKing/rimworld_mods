@@ -283,7 +283,15 @@ namespace Strata
             }
             if (clouds.TryGetValue(room.ID, out Cloud c))
             {
-                return c.density[gas.index];
+                float d = c.density[gas.index];
+                if (gas == StrataGasDefOf.Strata_Oxygen && BreathingActive()
+                    && AtmosphereVolumeUtility.AllowsBreathMetabolism(map, room))
+                {
+                    // The game's tox gas, rot stink and smoke take up room the
+                    // air would fill: a room thick with them is short of O₂.
+                    d *= 1f - StrataAirHooks.VanillaGasFraction(map, room);
+                }
+                return d;
             }
             if (!BreathingActive() || !AtmosphericMix.IsAtmosphericComponent(gas)
                 || room.UsesOutdoorTemperature)
@@ -695,6 +703,10 @@ namespace Strata
             }
             RunEmitters();
             ProcessRoomBreathingAndPlants();
+            if (BreathingActive())
+            {
+                StrataAirHooks.RunCycle(this, MetabolismReferenceRoomCells);
+            }
             ProcessAnimalMethane();
             CheckIgnition();
             ProcessOxygenDisplacement();
@@ -2642,10 +2654,11 @@ namespace Strata
                     Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(gas.harmHediff);
                     if (gas.harmWhenBelow)
                     {
-                        if (density < gas.harmThreshold)
+                        float exposure = density < gas.harmThreshold ? StrataAirHooks.Exposure(pawn, gas) : 0f;
+                        if (exposure > 0f)
                         {
                             hediff ??= pawn.health.GetOrAddHediff(gas.harmHediff);
-                            hediff.Severity += (gas.harmThreshold - density) * gas.severityGain;
+                            hediff.Severity += (gas.harmThreshold - density) * gas.severityGain * exposure;
                         }
                         else if (hediff != null)
                         {
@@ -2666,8 +2679,18 @@ namespace Strata
                         float scale = gas == StrataGasDefOf.Strata_Smoke
                             ? StrataMod.Settings?.smokeSeverityScale ?? 1f
                             : 1f;
+                        // Gas mask for foul gases, vac suit for CO₂.
+                        scale *= StrataAirHooks.Exposure(pawn, gas);
                         if (scale <= 0f)
                         {
+                            if (hediff != null)
+                            {
+                                hediff.Severity -= gas.severityDecay;
+                                if (hediff.Severity <= 0f)
+                                {
+                                    pawn.health.RemoveHediff(hediff);
+                                }
+                            }
                             continue;
                         }
                         hediff ??= pawn.health.GetOrAddHediff(gas.harmHediff);

@@ -5,6 +5,7 @@
 [*] [b]Game gases between levels[/b] — the game's own blind smoke and rot stink now drift up open stairs and shafts to the level above, and tox gas sinks to the level below. A rotting freezer downstairs will reach the colony above unless you seal the stairs.
 [*] [b]Fans and filters work on game gases[/b] — exhaust fans blow nearby tox gas, rot stink and blind smoke out through their exhaust side. The spore filter also takes rot stink out of the air near it, and the black-damp scrubber clears tox gas.
 [*] Turn it off in Mod options > Strata > Atmosphere ("Game gases between levels"). It works even with Strata's own gas simulation off.
+[*] [b]Oxygen and CO₂ meet the game[/b] (with Natural gases on, sealed levels below ground) — fires burn a room's oxygen and fill it with CO₂, and choke out below 12% oxygen. A room thick with tox gas, rot stink or smoke has that much less air to breathe. The Odyssey life support unit pumps oxygen and clears CO₂. Gas masks now protect from Strata's foul gases, and vac suits from bad air and CO₂.
 [/list]
 [b]Fixed[/b]
 [list]
