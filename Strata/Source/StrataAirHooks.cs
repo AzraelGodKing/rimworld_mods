@@ -35,11 +35,15 @@ namespace Strata
         private static readonly Dictionary<int, float> gasFractionByRoom = new Dictionary<int, float>();
         private static int gasFractionTick = -1;
 
-        internal static void RunCycle(AtmosphereMapComponent atmosphere, float volumeReferenceCells)
+        internal static void RunCycle(AtmosphereMapComponent atmosphere, float volumeReferenceCells, bool perCellAir)
         {
             Map map = atmosphere.map;
-            ProcessFires(atmosphere, map, volumeReferenceCells);
-            ProcessLifeSupport(atmosphere, map);
+            if (!perCellAir)
+            {
+                // The per-cell grid burns fires on their own cells.
+                ProcessFires(atmosphere, map, volumeReferenceCells);
+            }
+            ProcessLifeSupport(atmosphere, map, perCellAir);
         }
 
         private static void ProcessFires(AtmosphereMapComponent atmosphere, Map map, float volumeReferenceCells)
@@ -79,7 +83,7 @@ namespace Strata
             }
         }
 
-        private static void ProcessLifeSupport(AtmosphereMapComponent atmosphere, Map map)
+        private static void ProcessLifeSupport(AtmosphereMapComponent atmosphere, Map map, bool perCellAir)
         {
             List<Building> buildings = map.listerBuildings.allBuildingsColonist;
             for (int i = 0; i < buildings.Count; i++)
@@ -94,7 +98,7 @@ namespace Strata
                     continue;
                 }
                 Room room = unit.GetRoom();
-                if (!AtmosphereVolumeUtility.AllowsBreathMetabolism(map, room))
+                if (!perCellAir && !AtmosphereVolumeUtility.AllowsBreathMetabolism(map, room))
                 {
                     continue;
                 }

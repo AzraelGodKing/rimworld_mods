@@ -65,26 +65,24 @@ namespace Strata
             {
                 return ThoughtState.Inactive;
             }
-            if (!StrataMapUtility.IsUnderground(pawn.Map) || StrataMapUtility.IsUpperLevel(pawn.Map))
-            {
-                return ThoughtState.Inactive;
-            }
-            Room room = pawn.GetRoom();
-            if (!AtmosphereVolumeUtility.AllowsBreathMetabolism(pawn.Map, room))
-            {
-                return ThoughtState.Inactive;
-            }
             AtmosphereMapComponent atmo = pawn.Map.GetComponent<AtmosphereMapComponent>();
             if (atmo == null)
             {
                 return ThoughtState.Inactive;
             }
-            float o2 = atmo.EffectiveBreathDensity(room, StrataGasDefOf.Strata_Oxygen);
-            if (o2 >= AtmosphereVolumeUtility.OxygenWorryThreshold)
+            Room room = pawn.GetRoom();
+            bool perCell = atmo.ActiveAirGrid != null;
+            if (perCell ? room == null || room.UsesOutdoorTemperature
+                : !AtmosphereVolumeUtility.AllowsBreathMetabolism(pawn.Map, room))
             {
                 return ThoughtState.Inactive;
             }
-            return ThoughtState.ActiveAtStage(o2 < 0.10f ? 1 : 0);
+            float o2 = atmo.BreathDensityFor(pawn, room, StrataGasDefOf.Strata_Oxygen);
+            if (o2 >= atmo.OxygenWorryThreshold)
+            {
+                return ThoughtState.Inactive;
+            }
+            return ThoughtState.ActiveAtStage(o2 < (perCell ? AtmosphereMapComponent.GridHypoxiaOxygen : 0.10f) ? 1 : 0);
         }
     }
 
@@ -97,26 +95,24 @@ namespace Strata
             {
                 return ThoughtState.Inactive;
             }
-            if (!StrataMapUtility.IsUnderground(pawn.Map) || StrataMapUtility.IsUpperLevel(pawn.Map))
-            {
-                return ThoughtState.Inactive;
-            }
-            Room room = pawn.GetRoom();
-            if (!AtmosphereVolumeUtility.AllowsBreathMetabolism(pawn.Map, room))
-            {
-                return ThoughtState.Inactive;
-            }
             AtmosphereMapComponent atmo = pawn.Map.GetComponent<AtmosphereMapComponent>();
             if (atmo == null)
             {
                 return ThoughtState.Inactive;
             }
-            float co2 = atmo.EffectiveBreathDensity(room, StrataGasDefOf.Strata_CarbonDioxide);
-            if (co2 < AtmosphereVolumeUtility.CarbonDioxideWorryThreshold)
+            Room room = pawn.GetRoom();
+            bool perCell = atmo.ActiveAirGrid != null;
+            if (perCell ? room == null || room.UsesOutdoorTemperature
+                : !AtmosphereVolumeUtility.AllowsBreathMetabolism(pawn.Map, room))
             {
                 return ThoughtState.Inactive;
             }
-            return ThoughtState.ActiveAtStage(co2 >= 0.20f ? 1 : 0);
+            float co2 = atmo.BreathDensityFor(pawn, room, StrataGasDefOf.Strata_CarbonDioxide);
+            if (co2 < atmo.CarbonDioxideWorryThreshold)
+            {
+                return ThoughtState.Inactive;
+            }
+            return ThoughtState.ActiveAtStage(co2 >= (perCell ? AtmosphereMapComponent.GridCo2Harm : 0.20f) ? 1 : 0);
         }
     }
 }

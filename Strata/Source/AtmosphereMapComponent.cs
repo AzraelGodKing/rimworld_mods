@@ -183,6 +183,115 @@ namespace Strata
         {
             BorderOpenings = new RoomBorderOpenings(map);
             Vacuum = new StrataVacuum(map);
+            AirGrid = new StrataAirGrid(map);
+        }
+
+        // Strata 5 per-cell O₂ and CO₂.
+        public readonly StrataAirGrid AirGrid;
+
+        // The grid when it runs this map's O₂ and CO₂, else null (per-room air).
+        public StrataAirGrid ActiveAirGrid => AirGrid.Seeded && StrataAirGrid.ActiveOn(map) ? AirGrid : null;
+
+        private static int GridGasIndex(StrataGasDef gas)
+        {
+            if (gas == StrataGasDefOf.Strata_Oxygen)
+            {
+                return StrataAirGrid.O2;
+            }
+            return gas == StrataGasDefOf.Strata_CarbonDioxide ? StrataAirGrid.CO2 : -1;
+        }
+
+        // The O₂ or CO₂ a pawn breathes on its own cell, with foul gases and
+        // vacuum taking their share; other gases come from the room.
+        public float BreathDensityFor(Pawn pawn, Room room, StrataGasDef gas)
+        {
+            StrataAirGrid grid = ActiveAirGrid;
+            int idx = GridGasIndex(gas);
+            if (grid == null || idx < 0)
+            {
+                return EffectiveBreathDensity(room, gas);
+            }
+            float d = grid.At(pawn.Position, idx);
+            if (idx == StrataAirGrid.O2)
+            {
+                d *= 1f - StrataAirHooks.VanillaGasFraction(map, room);
+                d *= 1f - FoulGasShare(room);
+                d *= 1f - StrataVacuum.For(room);
+            }
+            return d;
+        }
+
+        // On the per-cell grid, harm follows Atmosphere Overhaul's lines:
+        // hypoxia below 100 hPa of O₂ (about 10%), CO₂ trouble from 4%.
+        internal const float GridHypoxiaOxygen = 0.10f;
+        internal const float GridCo2Harm = 0.04f;
+
+        // Mild breathlessness below about 190 hPa of O₂ (about 19%).
+        internal const float ShortOfBreathOxygen = 0.19f;
+        private const float ShortOfBreathRange = 0.09f;
+        private const float ShortOfBreathStep = 0.12f;
+
+        private float HarmThreshold(StrataGasDef gas)
+        {
+            if (ActiveAirGrid == null)
+            {
+                return gas.harmThreshold;
+            }
+            if (gas == StrataGasDefOf.Strata_Oxygen)
+            {
+                return GridHypoxiaOxygen;
+            }
+            return gas == StrataGasDefOf.Strata_CarbonDioxide ? GridCo2Harm : gas.harmThreshold;
+        }
+
+        // Alert lines: just above the harm lines of whichever air model runs.
+        public float OxygenWorryThreshold => ActiveAirGrid != null ? 0.12f : AtmosphereVolumeUtility.OxygenWorryThreshold;
+        public float CarbonDioxideWorryThreshold => ActiveAirGrid != null ? 0.03f : AtmosphereVolumeUtility.CarbonDioxideWorryThreshold;
+
+        // Eases toward (19% − O₂) / 9%, only on the per-cell grid.
+        private void UpdateShortOfBreath(Pawn pawn, float oxygen)
+        {
+            HediffDef def = StrataHediffDefOf.Strata_ShortOfBreath;
+            if (def == null)
+            {
+                return;
+            }
+            Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+            float target = ActiveAirGrid == null ? 0f
+                : Mathf.Clamp01((ShortOfBreathOxygen - oxygen) / ShortOfBreathRange)
+                    * StrataAirHooks.Exposure(pawn, StrataGasDefOf.Strata_Oxygen);
+            if (hediff == null)
+            {
+                if (target >= 0.05f)
+                {
+                    hediff = pawn.health.AddHediff(def);
+                    hediff.Severity = Mathf.Min(target, ShortOfBreathStep);
+                }
+                return;
+            }
+            float next = Mathf.MoveTowards(hediff.Severity, target, ShortOfBreathStep);
+            if (next <= 0.01f)
+            {
+                pawn.health.RemoveHediff(hediff);
+                return;
+            }
+            hediff.Severity = next;
+        }
+
+        // Share of the room Strata's pollutant gases fill.
+        private float FoulGasShare(Room room)
+        {
+            if (room == null || !clouds.TryGetValue(room.ID, out Cloud c))
+            {
+                return 0f;
+            }
+            return Mathf.Clamp01(AtmosphericMix.PollutantFraction(c.density, map));
+        }
+
+        public override void MapGenerated()
+        {
+            base.MapGenerated();
+            AirGrid.Notify_MapGenerated();
         }
 
         public override void FinalizeInit()
@@ -270,6 +379,12 @@ namespace Strata
 
         public float DensityInRoom(Room room, StrataGasDef gas)
         {
+            StrataAirGrid grid = ActiveAirGrid;
+            int idx = GridGasIndex(gas);
+            if (grid != null && idx >= 0 && room != null)
+            {
+                return grid.RoomAverage(room, idx);
+            }
             return room != null && gas != null && clouds.TryGetValue(room.ID, out Cloud c)
                 ? c.density[gas.index]
                 : 0f;
@@ -282,6 +397,19 @@ namespace Strata
             if (room == null || gas == null)
             {
                 return 0f;
+            }
+            StrataAirGrid grid = ActiveAirGrid;
+            int gridIdx = GridGasIndex(gas);
+            if (grid != null && gridIdx >= 0)
+            {
+                float avg = grid.RoomAverage(room, gridIdx);
+                if (gridIdx == StrataAirGrid.O2)
+                {
+                    avg *= 1f - StrataAirHooks.VanillaGasFraction(map, room);
+                    avg *= 1f - FoulGasShare(room);
+                    avg *= 1f - StrataVacuum.For(room);
+                }
+                return avg;
             }
             if (clouds.TryGetValue(room.ID, out Cloud c))
             {
@@ -491,6 +619,7 @@ namespace Strata
             }
             Scribe_Values.Look(ref breathableAirSeeded, "strataBreathableAirSeeded", defaultValue: false);
             Vacuum.ExposeData();
+            AirGrid.ExposeData();
         }
 
         public override void MapComponentTick()
@@ -521,6 +650,14 @@ namespace Strata
             VanillaGasBridge.Tick(this);
             StrataAtmosphereOverhaulSoftCompat.Tick(this);
             Vacuum.Tick();
+            if (StrataAirGrid.ActiveOn(map))
+            {
+                AirGrid.Tick(this);
+                if (AirGrid.Seeded)
+                {
+                    StrataAirGridLife.Tick(this, AirGrid);
+                }
+            }
 
             bool breathing = BreathingActive();
             if (breathing && !wasBreathingActive)
@@ -712,7 +849,7 @@ namespace Strata
             ProcessRoomBreathingAndPlants();
             if (BreathingActive())
             {
-                StrataAirHooks.RunCycle(this, MetabolismReferenceRoomCells);
+                StrataAirHooks.RunCycle(this, MetabolismReferenceRoomCells, ActiveAirGrid != null);
             }
             ProcessAnimalMethane();
             CheckIgnition();
@@ -1938,8 +2075,9 @@ namespace Strata
         // Room-volume breathing: B1+ sealed rooms only (surface/A+ ambient-locked).
         private void ProcessRoomBreathingAndPlants()
         {
-            if (!BreathingActive())
+            if (!BreathingActive() || ActiveAirGrid != null)
             {
+                // The per-cell grid does breathing and plants itself.
                 return;
             }
             if (AtmosphericMix.ForcesAmbientInEnclosedRooms(map))
@@ -2102,6 +2240,7 @@ namespace Strata
         private void ProcessOxygenDisplacement()
         {
             if (!NaturalGasesActive() || !PollutantGasesActive() || clouds.Count == 0
+                || ActiveAirGrid != null
                 || StrataGasDefOf.Strata_Oxygen == null
                 || AtmosphericMix.ForcesAmbientInEnclosedRooms(map))
             {
@@ -2195,6 +2334,16 @@ namespace Strata
 
         private void ConsumeGasFromRoom(Room room, StrataGasDef gas, float amount)
         {
+            StrataAirGrid grid = ActiveAirGrid;
+            int gridIdx = GridGasIndex(gas);
+            if (grid != null && gridIdx >= 0)
+            {
+                if (room != null && amount > 0f)
+                {
+                    grid.AddRoom(room, gridIdx, -amount);
+                }
+                return;
+            }
             if (room == null || gas == null || amount <= 0f || !clouds.TryGetValue(room.ID, out Cloud cloud))
             {
                 return;
@@ -2237,6 +2386,19 @@ namespace Strata
             }
             if (AtmosphericMix.IsPollutantGas(gas) && !PollutantGasesActive())
             {
+                return;
+            }
+            StrataAirGrid grid = ActiveAirGrid;
+            int gridIdx = GridGasIndex(gas);
+            if (grid != null && gridIdx >= 0)
+            {
+                // Room-model rates are a share of a reference room: put the
+                // same amount of air into the cells around the source.
+                IntVec3 at = sample.IsValid && sample.InBounds(map) ? sample : (TryGetSampleCell(room, out IntVec3 s) ? s : IntVec3.Invalid);
+                if (at.IsValid)
+                {
+                    grid.AddSpread(at, gridIdx, amount * MetabolismReferenceRoomCells);
+                }
                 return;
             }
             // The sample cell must sit INSIDE the room: it is how the cloud
@@ -2497,13 +2659,18 @@ namespace Strata
             ClearCellDensity();
             int cellCount = map.cellIndices.NumGridCells;
 
-            if (StrataOffThreadDensity.OffThreadEnabled)
+            StrataAirGrid grid = ActiveAirGrid;
+            if (StrataOffThreadDensity.OffThreadEnabled && grid == null)
             {
                 RebuildCellDensityOffThread(cellCount);
             }
             else
             {
                 RebuildCellDensitySync();
+                if (grid != null)
+                {
+                    FillGridPlanes(grid);
+                }
                 overlayColorCache = null;
             }
             drawer?.SetDirty();
@@ -2538,6 +2705,25 @@ namespace Strata
                         }
                     }
                 }
+            }
+        }
+
+        // Per-cell O₂ and CO₂ straight from the grid, over the room values.
+        private void FillGridPlanes(StrataAirGrid grid)
+        {
+            int count = map.cellIndices.NumGridCells;
+            float[] o2 = cellDensity[StrataGasDefOf.Strata_Oxygen.index] ??= new float[count];
+            float[] co2 = cellDensity[StrataGasDefOf.Strata_CarbonDioxide.index] ??= new float[count];
+            for (int i = 0; i < count; i++)
+            {
+                if (grid.PassAt(i) <= 0f || map.fogGrid.IsFogged(i))
+                {
+                    o2[i] = 0f;
+                    co2[i] = 0f;
+                    continue;
+                }
+                o2[i] = grid.At(i, StrataAirGrid.O2);
+                co2[i] = grid.At(i, StrataAirGrid.CO2);
             }
         }
 
@@ -2665,15 +2851,20 @@ namespace Strata
                     {
                         continue;
                     }
-                    float density = EffectiveBreathDensity(room, gas);
+                    float density = BreathDensityFor(pawn, room, gas);
+                    float threshold = HarmThreshold(gas);
                     Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(gas.harmHediff);
                     if (gas.harmWhenBelow)
                     {
-                        float exposure = density < gas.harmThreshold ? StrataAirHooks.Exposure(pawn, gas) : 0f;
+                        if (gas == StrataGasDefOf.Strata_Oxygen)
+                        {
+                            UpdateShortOfBreath(pawn, density);
+                        }
+                        float exposure = density < threshold ? StrataAirHooks.Exposure(pawn, gas) : 0f;
                         if (exposure > 0f)
                         {
                             hediff ??= pawn.health.GetOrAddHediff(gas.harmHediff);
-                            hediff.Severity += (gas.harmThreshold - density) * gas.severityGain * exposure;
+                            hediff.Severity += (threshold - density) * gas.severityGain * exposure;
                         }
                         else if (hediff != null)
                         {
@@ -2685,7 +2876,7 @@ namespace Strata
                         }
                         continue;
                     }
-                    if (density > gas.harmThreshold)
+                    if (density > threshold)
                     {
                         if (!PollutantGasesActive())
                         {

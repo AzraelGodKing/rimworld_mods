@@ -271,7 +271,13 @@ namespace Strata
             for (int i = 0; i < maps.Count; i++)
             {
                 Map map = maps[i];
-                if (!StrataMapUtility.IsUnderground(map))
+                AtmosphereMapComponent atmo = map.GetComponent<AtmosphereMapComponent>();
+                if (atmo == null || !AtmosphereMapComponent.NaturalAirActive(map))
+                {
+                    continue;
+                }
+                bool perCell = atmo.ActiveAirGrid != null;
+                if (!perCell && !StrataMapUtility.IsUnderground(map))
                 {
                     continue;
                 }
@@ -279,23 +285,25 @@ namespace Strata
                 {
                     continue;
                 }
-                AtmosphereMapComponent atmo = map.GetComponent<AtmosphereMapComponent>();
-                if (atmo == null || !AtmosphereMapComponent.NaturalAirActive(map))
-                {
-                    continue;
-                }
-                // Only rooms a colonist stands in, each once.
+                // Per room: only rooms a colonist stands in, each once. Per
+                // cell: each colonist's own cell.
                 checkedRooms.Clear();
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                 {
                     Room room = p.GetRoom();
-                    if (room == null || room.UsesOutdoorTemperature || room.IsDoorway || !checkedRooms.Add(room.ID))
+                    if (room == null || room.UsesOutdoorTemperature || room.IsDoorway
+                        || (!perCell && !checkedRooms.Add(room.ID)))
                     {
                         continue;
                     }
-                    float o2 = atmo.EffectiveBreathDensity(room, StrataGasDefOf.Strata_Oxygen);
-                    if (o2 < AtmosphereVolumeUtility.OxygenWorryThreshold)
+                    float o2 = atmo.BreathDensityFor(p, room, StrataGasDefOf.Strata_Oxygen);
+                    if (o2 < atmo.OxygenWorryThreshold)
                     {
+                        if (perCell)
+                        {
+                            targets.Add(p);
+                            continue;
+                        }
                         IntVec3 cell = room.Cells.Any() ? room.Cells.RandomElement() : map.Center;
                         targets.Add(new GlobalTargetInfo(cell, map));
                     }
@@ -334,12 +342,12 @@ namespace Strata
             for (int i = 0; i < maps.Count; i++)
             {
                 Map map = maps[i];
-                if (!StrataMapUtility.IsUnderground(map))
+                AtmosphereMapComponent atmo = map.GetComponent<AtmosphereMapComponent>();
+                if (atmo == null || !AtmosphereMapComponent.NaturalAirActive(map))
                 {
                     continue;
                 }
-                AtmosphereMapComponent atmo = map.GetComponent<AtmosphereMapComponent>();
-                if (atmo == null || !AtmosphereMapComponent.NaturalAirActive(map))
+                if (atmo.ActiveAirGrid == null && !StrataMapUtility.IsUnderground(map))
                 {
                     continue;
                 }
@@ -350,8 +358,8 @@ namespace Strata
                     {
                         continue;
                     }
-                    float co2 = atmo.EffectiveBreathDensity(room, StrataGasDefOf.Strata_CarbonDioxide);
-                    if (co2 >= AtmosphereVolumeUtility.CarbonDioxideWorryThreshold)
+                    float co2 = atmo.BreathDensityFor(p, room, StrataGasDefOf.Strata_CarbonDioxide);
+                    if (co2 >= atmo.CarbonDioxideWorryThreshold)
                     {
                         targets.Add(p);
                     }

@@ -61,4 +61,9 @@
   <Strata_Drowning.stages_0.label>кашель</Strata_Drowning.stages_0.label>
   <Strata_Drowning.stages_1.label>утопление</Strata_Drowning.stages_1.label>
 
+  <Strata_ShortOfBreath.label>разреженный воздух</Strata_ShortOfBreath.label>
+  <Strata_ShortOfBreath.description>В воздухе немного не хватает кислорода. Пока не опасно, но разум и тело работают чуть медленнее, пока воздух не станет свежим.</Strata_ShortOfBreath.description>
+  <Strata_ShortOfBreath.stages_0.label>слегка не хватает воздуха</Strata_ShortOfBreath.stages_0.label>
+  <Strata_ShortOfBreath.stages_1.label>не хватает воздуха</Strata_ShortOfBreath.stages_1.label>
+  <Strata_ShortOfBreath.stages_2.label>сильно не хватает воздуха</Strata_ShortOfBreath.stages_2.label>
 </LanguageData>

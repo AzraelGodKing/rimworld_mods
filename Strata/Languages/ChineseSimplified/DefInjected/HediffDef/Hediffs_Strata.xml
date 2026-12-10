@@ -53,4 +53,9 @@
   <Strata_Drowning.stages_0.label>咳嗽</Strata_Drowning.stages_0.label>
   <Strata_Drowning.stages_1.label>溺水</Strata_Drowning.stages_1.label>
 
+  <Strata_ShortOfBreath.label>稀薄空气</Strata_ShortOfBreath.label>
+  <Strata_ShortOfBreath.description>这里的空气略微缺氧。暂时没有危险，但在空气恢复新鲜之前，头脑和身体都会稍慢一些。</Strata_ShortOfBreath.description>
+  <Strata_ShortOfBreath.stages_0.label>略感缺气</Strata_ShortOfBreath.stages_0.label>
+  <Strata_ShortOfBreath.stages_1.label>缺气</Strata_ShortOfBreath.stages_1.label>
+  <Strata_ShortOfBreath.stages_2.label>严重缺气</Strata_ShortOfBreath.stages_2.label>
 </LanguageData>
