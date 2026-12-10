@@ -28,6 +28,7 @@ namespace DateNight
         private int ticksLeft;
         private int totalTicks;
         private int eatTicksLeft = -1;
+        private Sustainer? eatSustainer;
         private int walkTicksLeft;
         private DateActivity activity = DateActivity.Unresolved;
         private DateActivity coupleActivity = DateActivity.Unresolved;
@@ -538,6 +539,29 @@ namespace DateNight
             // else leave giftDelivered false and retry next tick
         }
 
+        // Meal sounds (Meal_Eat) are sustainers: keep one going while eating, like
+        // vanilla's PlaySustainerOrSound. A one-shot def plays once halfway through.
+        private void PlayEatSound(SoundDef? sound)
+        {
+            if (sound == null || pawn.Map == null)
+            {
+                return;
+            }
+            if (!sound.sustain)
+            {
+                if (eatTicksLeft == EatDurationTicks / 2)
+                {
+                    sound.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
+                }
+                return;
+            }
+            if (eatSustainer == null || eatSustainer.Ended)
+            {
+                eatSustainer = sound.TrySpawnSustainer(SoundInfo.InMap(pawn, MaintenanceType.PerTick));
+            }
+            eatSustainer?.Maintain();
+        }
+
         private void EatTick()
         {
             Thing? meal = pawn.carryTracker?.CarriedThing;
@@ -548,17 +572,15 @@ namespace DateNight
             }
 
             eatTicksLeft--;
-            if (eatTicksLeft == EatDurationTicks / 2
-                && meal.def.ingestible?.ingestSound != null && pawn.Map != null)
-            {
-                meal.def.ingestible.ingestSound.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
-            }
+            PlayEatSound(meal.def.ingestible?.ingestSound);
             if (eatTicksLeft > 0)
             {
                 return;
             }
 
             eatTicksLeft = -1;
+            eatSustainer?.End();
+            eatSustainer = null;
             float wanted = pawn.needs?.food?.NutritionWanted ?? 1f;
             if (wanted < 0.3f)
             {
