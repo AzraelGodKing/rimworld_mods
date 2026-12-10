@@ -61,6 +61,7 @@ namespace Strata
         private bool seeded;
 
         public readonly StrataAirPressure Pressure;
+        public readonly StrataAirTemperature Temperature;
         private bool staleSeedPending;
         private int lastMaskRebuildTick = -99999;
         private const int FullMaskRebuildTicks = 250;
@@ -95,6 +96,7 @@ namespace Strata
             blockProcess = new bool[blocks];
             blockChange = new float[blocks];
             Pressure = new StrataAirPressure(map, size);
+            Temperature = new StrataAirTemperature(map, size);
         }
 
         public bool Seeded => seeded;
@@ -326,6 +328,8 @@ namespace Strata
             Refresh(target);
             SettleBlocks();
             Pressure.Step();
+            Temperature.Step(this);
+            StrataAirTemperature.SetActive(map, Temperature);
         }
 
         private void PickBlocksToProcess()
