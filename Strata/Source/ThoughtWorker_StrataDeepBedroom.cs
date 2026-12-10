@@ -61,7 +61,7 @@ namespace Strata
         protected override ThoughtState CurrentStateInternal(Pawn pawn)
         {
             if (pawn?.Map == null || !pawn.RaceProps.Humanlike
-                || StrataMod.Settings?.NaturalGasesActive != true)
+                || !AtmosphereMapComponent.NaturalAirActive(pawn.Map))
             {
                 return ThoughtState.Inactive;
             }
@@ -93,7 +93,7 @@ namespace Strata
         protected override ThoughtState CurrentStateInternal(Pawn pawn)
         {
             if (pawn?.Map == null || !pawn.RaceProps.Humanlike
-                || StrataMod.Settings?.NaturalGasesActive != true)
+                || !AtmosphereMapComponent.NaturalAirActive(pawn.Map))
             {
                 return ThoughtState.Inactive;
             }

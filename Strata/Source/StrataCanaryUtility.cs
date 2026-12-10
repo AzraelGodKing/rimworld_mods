@@ -20,9 +20,6 @@ namespace Strata
             Lethal = 2,
         }
 
-        public static bool NaturalGasesActive =>
-            StrataMod.Settings == null || StrataMod.Settings.NaturalGasesActive;
-
         public static bool PollutantGasesActive =>
             StrataMod.Settings == null || StrataMod.Settings.PollutantGasesActive;
 
@@ -40,7 +37,7 @@ namespace Strata
                 {
                     continue;
                 }
-                if (!NaturalGasesActive
+                if (!AtmosphereMapComponent.NaturalAirActive(atmosphere.map)
                     && (gas.harmWhenBelow
                         || gas == StrataGasDefOf.Strata_Oxygen
                         || gas == StrataGasDefOf.Strata_CarbonDioxide))

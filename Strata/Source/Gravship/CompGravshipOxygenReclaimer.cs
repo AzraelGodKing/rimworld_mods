@@ -35,7 +35,7 @@ namespace Strata
             {
                 return;
             }
-            if (StrataMod.Settings?.NaturalGasesActive != true)
+            if (!AtmosphereMapComponent.NaturalAirActive(parent.Map))
             {
                 return;
             }

@@ -36,6 +36,7 @@ namespace Strata
             StrataRoomUtility.ResetSession,
             SealedPortalCells.ResetSession,
             StrataVacuum.ResetSession,
+            StrataAtmosphereOverhaulSoftCompat.ResetSession,
             GasPipeUtility.ResetSession,
             CompShaftFluidTie.ResetSession,
             StrataThingLookup.ResetSession,

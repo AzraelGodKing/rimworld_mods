@@ -112,7 +112,7 @@ namespace Strata
             List<StrataGasDef> gases = AtmosphereMapComponent.Gases;
             var meta = new GasOverlayMeta[gases.Count];
             StrataSettings settings = StrataMod.Settings;
-            bool natural = settings == null || settings.NaturalGasesActive;
+            bool natural = AtmosphereMapComponent.NaturalAirActive(map);
             bool pollutant = settings == null || settings.PollutantGasesActive;
             AtmosphericMix.TargetMix target = AtmosphericMix.TargetForMap(map);
 

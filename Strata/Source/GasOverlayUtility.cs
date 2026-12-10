@@ -64,7 +64,7 @@ namespace Strata
             StrataSettings settings = StrataMod.Settings;
             if (settings != null)
             {
-                if (!settings.NaturalGasesActive && AtmosphericMix.IsAtmosphericComponent(gas))
+                if (!AtmosphereMapComponent.NaturalAirActive(map) && AtmosphericMix.IsAtmosphericComponent(gas))
                 {
                     return 0f;
                 }
@@ -744,7 +744,7 @@ namespace Strata
                 float d = density[gas.index];
                 if (StrataMod.Settings != null)
                 {
-                    if (!StrataMod.Settings.NaturalGasesActive && AtmosphericMix.IsAtmosphericComponent(gas))
+                    if (!AtmosphereMapComponent.NaturalAirActive(map) && AtmosphericMix.IsAtmosphericComponent(gas))
                     {
                         continue;
                     }
@@ -795,7 +795,7 @@ namespace Strata
             {
                 return;
             }
-            if (StrataMod.Settings != null && !StrataMod.Settings.NaturalGasesActive)
+            if (!AtmosphereMapComponent.NaturalAirActive(map))
             {
                 return;
             }

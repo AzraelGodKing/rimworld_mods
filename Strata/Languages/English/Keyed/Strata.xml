@@ -334,6 +334,8 @@
   <Strata_GasScrubberNone>No {0} to scrub.</Strata_GasScrubberNone>
   <Strata_GasScrubberGameGases>Clearing {0} from the air nearby.</Strata_GasScrubberGameGases>
   <Strata_GasSimOffForBuilding>Strata's gas simulation for this is off in Mod options, so it does nothing.</Strata_GasSimOffForBuilding>
+  <Strata_FeedsAtmosphereOverhaul>Adding oxygen to Atmosphere Overhaul's air (up to 21%).</Strata_FeedsAtmosphereOverhaul>
+  <Strata_AirByAtmosphereOverhaul>Atmosphere Overhaul runs the air on this map, so Strata's CO₂ and air mix are off here and this does nothing.</Strata_AirByAtmosphereOverhaul>
   <Strata_TremorOpenedStairwell>A tremor jarred a sealed stairwell open.</Strata_TremorOpenedStairwell>
 
   <!-- Shaft fluid ties -->
