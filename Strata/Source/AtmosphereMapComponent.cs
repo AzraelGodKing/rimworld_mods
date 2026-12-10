@@ -658,6 +658,10 @@ namespace Strata
                     StrataAirGridLife.Tick(this, AirGrid);
                 }
             }
+            else if (Find.TickManager.TicksGame % StrataAirGrid.StepTicks == 0)
+            {
+                StrataAirTemperature.SetActive(map, null);
+            }
 
             bool breathing = BreathingActive();
             if (breathing && !wasBreathingActive)

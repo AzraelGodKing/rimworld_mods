@@ -124,6 +124,7 @@ namespace Strata
                 AtmosphereMapComponent.RemovePendingSeeds(map.uniqueID);
                 StrataVacuum.Notify_MapRemoved(map);
                 StrataAtmosphereOverhaulSoftCompat.Notify_MapRemoved(map);
+                StrataAirTemperature.ResetLookup();
                 StrataMapUtility.Invalidate(map);
                 StrataLevelCoords.Invalidate();
             }
