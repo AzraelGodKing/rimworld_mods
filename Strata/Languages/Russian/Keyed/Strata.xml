@@ -322,6 +322,8 @@
   <Strata_SumpPumping>Откачивает воду в радиусе {0} клеток.</Strata_SumpPumping>
   <Strata_GasScrubberScrubbing>Очищает {0} из комнаты.</Strata_GasScrubberScrubbing>
   <Strata_GasScrubberNone>Нет {0} для очистки.</Strata_GasScrubberNone>
+  <Strata_GasScrubberGameGases>Очищает воздух поблизости: {0}.</Strata_GasScrubberGameGases>
+  <Strata_GasSimOffForBuilding>Газовая симуляция Strata для этого выключена в настройках мода, поэтому он ничего не делает.</Strata_GasSimOffForBuilding>
   <Strata_TremorOpenedStairwell>Толчок расшатал и открыл запечатанную лестницу.</Strata_TremorOpenedStairwell>
 
   <!-- Shaft fluid ties (current code keys; community FluidLink_* left untouched) -->

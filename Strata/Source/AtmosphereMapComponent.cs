@@ -833,16 +833,16 @@ namespace Strata
                 {
                     continue;
                 }
-                if (BreathingActive() && gas == StrataGasDefOf.Strata_Oxygen && emitter.Props.emitWhenPowered)
+                if (BreathingActive() && gas == StrataGasDefOf.Strata_Oxygen && emitter.Props.LifeSupport)
                 {
                     // V3.5: oxygen pumps inject into the room volume (no cell grid).
                     AddGasToRoom(r, gas, emitter.Props.emissionPerCycle, emitter.parent.Position, bypassCap: true);
                     continue;
                 }
-                float add = emitter.Props.emitWhenPowered
+                float add = emitter.Props.LifeSupport
                     ? emitter.Props.emissionPerCycle
                     : emitter.Props.emissionPerCycle / Mathf.Max(r.CellCount, 1);
-                bool bypassCap = emitter.Props.emitWhenPowered
+                bool bypassCap = emitter.Props.LifeSupport
                     || gas == StrataGasDefOf.Strata_Oxygen || gas == StrataGasDefOf.Strata_CarbonDioxide;
                 AddGasToRoom(r, gas, add, emitter.parent.Position, bypassCap: bypassCap);
             }

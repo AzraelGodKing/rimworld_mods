@@ -332,6 +332,8 @@
   <Strata_SumpPumping>Pumping flood water within {0} tiles.</Strata_SumpPumping>
   <Strata_GasScrubberScrubbing>Scrubbing {0} from the room.</Strata_GasScrubberScrubbing>
   <Strata_GasScrubberNone>No {0} to scrub.</Strata_GasScrubberNone>
+  <Strata_GasScrubberGameGases>Clearing {0} from the air nearby.</Strata_GasScrubberGameGases>
+  <Strata_GasSimOffForBuilding>Strata's gas simulation for this is off in Mod options, so it does nothing.</Strata_GasSimOffForBuilding>
   <Strata_TremorOpenedStairwell>A tremor jarred a sealed stairwell open.</Strata_TremorOpenedStairwell>
 
   <!-- Shaft fluid ties -->

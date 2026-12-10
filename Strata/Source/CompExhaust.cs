@@ -18,6 +18,12 @@ namespace Strata
         // generating power like a fueled generator).
         public bool emitWhenPowered;
 
+        // Unpowered life support (oxygen candle): emits the full amount while
+        // it has fuel and is switched on, like a powered pump.
+        public bool emitWhileFueled;
+
+        public bool LifeSupport => emitWhenPowered || emitWhileFueled;
+
         public CompProperties_Exhaust()
         {
             compClass = typeof(CompExhaust);
@@ -37,6 +43,12 @@ namespace Strata
         {
             get
             {
+                if (Props.emitWhileFueled)
+                {
+                    CompRefuelable fuel = parent.GetComp<CompRefuelable>();
+                    CompFlickable flick = parent.GetComp<CompFlickable>();
+                    return (fuel == null || fuel.HasFuel) && (flick == null || flick.SwitchIsOn);
+                }
                 if (Props.emitWhenPowered)
                 {
                     CompPowerTrader powered = parent.GetComp<CompPowerTrader>();
@@ -93,9 +105,13 @@ namespace Strata
 
         public override string CompInspectStringExtra()
         {
-            if (!Props.emitWhenPowered)
+            if (!Props.LifeSupport)
             {
                 return null;
+            }
+            if (AtmosphericMix.IsAtmosphericComponent(GasDef) && StrataMod.Settings?.NaturalGasesActive == false)
+            {
+                return "Strata_GasSimOffForBuilding".Translate();
             }
             if (!Active)
             {
