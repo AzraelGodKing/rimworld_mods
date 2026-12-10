@@ -21,6 +21,7 @@ namespace Strata
         public bool gasEventsEnabled = false;
         public bool vanillaGasBridge = true;
         public bool vacuumBetweenLevels = true;
+        public bool perCellAir = true;
         public bool raidPursuitEnabled = true;
         public const int CurrentSettingsVersion = 4;
 
@@ -136,6 +137,7 @@ namespace Strata
             Scribe_Values.Look(ref gasEventsEnabled, "gasEventsEnabled", defaultValue: false);
             Scribe_Values.Look(ref vanillaGasBridge, "vanillaGasBridge", defaultValue: true);
             Scribe_Values.Look(ref vacuumBetweenLevels, "vacuumBetweenLevels", defaultValue: true);
+            Scribe_Values.Look(ref perCellAir, "perCellAir", defaultValue: true);
             Scribe_Values.Look(ref raidPursuitEnabled, "raidPursuitEnabled", defaultValue: true);
             Scribe_Values.Look(ref settingsVersion, "settingsVersion", defaultValue: 0);
             Scribe_Values.Look(ref workRelayEnabled, "workRelayEnabled", defaultValue: true);
@@ -641,6 +643,7 @@ namespace Strata
             }
             Check(listing, "Strata_Settings_UndergroundGas", ref Settings.gasEventsEnabled, "Strata_Settings_UndergroundGasDesc");
             Check(listing, "Strata_Settings_VanillaGasBridge", ref Settings.vanillaGasBridge, "Strata_Settings_VanillaGasBridgeDesc");
+            Check(listing, "Strata_Settings_PerCellAir", ref Settings.perCellAir, "Strata_Settings_PerCellAirDesc");
             if (ModsConfig.OdysseyActive)
             {
                 Check(listing, "Strata_Settings_VacuumBetweenLevels", ref Settings.vacuumBetweenLevels, "Strata_Settings_VacuumBetweenLevelsDesc");
