@@ -12,9 +12,9 @@ namespace Niceties
     public static class NicetiesBuildInfo
     {
 #if RIMWORLD_1_7
-        public const string BuildStamp = "niceties2-net10, 1.7 build";
+        public const string BuildStamp = "niceties2-cleanup, 1.7 build";
 #else
-        public const string BuildStamp = "niceties2, 1.6 build";
+        public const string BuildStamp = "niceties2-cleanup, 1.6 build";
 #endif
     }
 

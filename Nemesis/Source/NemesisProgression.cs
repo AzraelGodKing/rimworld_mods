@@ -156,7 +156,7 @@ namespace Nemesis
             QualityCategory quality = QualityForLevel(level, pawn.Faction?.def?.techLevel ?? TechLevel.Industrial);
             EnsureFocusWeapon(pawn, data, quality);
             if (level >= 3)
-                TryGiveArmor(pawn, data, quality);
+                TryGiveArmor(pawn, quality);
             UpgradeApparelQuality(pawn, quality, data, level);
         }
 
@@ -291,7 +291,7 @@ namespace Nemesis
             _ => new Color(0.16f, 0.4f, 0.46f),
         };
 
-        private static void TryGiveArmor(Pawn pawn, NemesisData data, QualityCategory quality)
+        private static void TryGiveArmor(Pawn pawn, QualityCategory quality)
         {
             if (pawn.apparel == null) return;
             TechLevel tech = pawn.Faction?.def?.techLevel ?? TechLevel.Industrial;

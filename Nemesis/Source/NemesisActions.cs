@@ -268,7 +268,7 @@ namespace Nemesis
             NemesisProgression.Apply(nemesis, data);
             Faction captainFaction = nemesis.Faction ?? faction;
 
-            bool byShuttle = forceShuttle ?? NemesisShuttle.ShouldUse(data, captainFaction);
+            bool byShuttle = forceShuttle ?? NemesisShuttle.ShouldUse(captainFaction);
             if (!(byShuttle && NemesisShuttle.TryDrop(data, nemesis, captainFaction, map, tactic, kidnap))
                 && !WalkIn(data, nemesis, captainFaction, map, tactic, kidnap))
             {

@@ -2,11 +2,17 @@
 
 Detailed notes for **Stormproof** only.
 
-## [Unreleased]
+## [2.0.2]
 
-AZR-741
+Player-facing version **2.0.2** (`About.xml` `modVersion`). Stamp `stormproof2-cleanup`. No save-format change.
 
-### Fixed
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Every patch target still resolves.
+- **Performance: solar flare** — vanilla asks whether electricity is off for every powered building every tick during a flare. The solar shield answer is now worked out once per map per tick (like the other hazard defenders), and a map with no working shield returns before any condition list is built.
+- **Performance: static pylon** — the discharge scan is a plain loop into a reused list instead of LINQ, and checks distance before hostility, so a pylon no longer allocates a list of every pawn every 3 seconds.
+- **Performance** — the brownout cache no longer refreshes every map on the same tick every second; it refreshes on first use each second, as it already did between those ticks. Dampener fields are skipped when they are off screen.
+- **Cleanup** — removed the unused `IHazardDefender` interface and unused `using` lines. The storm spire's fulgurite fallback uses one named default instead of a repeated magic 8 and an unreachable zero check.
+
+### Fixed (AZR-741, unreleased since 2.0.1)
 - **Workshop DLL missing `StatPart_Brownout`** (AZR-741) — live Steam Workshop 2.0.1 still had the brownout XML patch (`Patches/Stormproof_Brownout.xml` → `WorkTableWorkSpeedFactor` / vanilla `Stats_Building_Special.xml`) but both `1.6/Assemblies` and `1.7/Assemblies` held the **same pre-2.0 DLL** (Harmony `Patch_Brownout_WorkSpeed`, no `Stormproof.StatPart_Brownout`). GitHub CI zips already ship matching DLLs; ModChecks now fails if an XML `Class="Stormproof.…"` type is missing from a built versioned DLL, or if the two version DLLs are byte-identical. Re-upload Workshop from a CI / Release zip after the next `modVersion` bump.
 
 ## [2.0.1]

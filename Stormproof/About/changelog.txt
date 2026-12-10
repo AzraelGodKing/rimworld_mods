@@ -1,3 +1,14 @@
+2.0.2
+[h1]Stormproof — 2.0.2[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Performance[/b] — less work every tick during solar flares, the static pylon no longer builds a list of every pawn each discharge, and power brownout checks no longer run on every map at once.
+[/list]
+
+[i]Build stamp (Player.log): stormproof2-cleanup[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/stormproof.md[/i][/i]
+
 2.0.1
 [h1]Stormproof — 2.0.1[/h1]
 

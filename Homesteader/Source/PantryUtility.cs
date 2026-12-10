@@ -1,7 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace Homesteader
@@ -68,11 +67,39 @@ namespace Homesteader
             return cached;
         }
 
+        /// <summary>New or loaded game: drops the UI snapshot and the per-map game state.</summary>
         internal static void Invalidate()
+        {
+            InvalidateUi();
+            byMap.Clear();
+        }
+
+        /// <summary>
+        /// Opening the Pantry tab: drops only the UI snapshot. The per-map reports feed
+        /// the larder mood, so a UI action must not clear them, or one Multiplayer
+        /// client would read an empty larder until the next refresh.
+        /// </summary>
+        internal static void InvalidateUi()
         {
             cached = null;
             cachedTick = -99999;
-            byMap.Clear();
+        }
+
+        // Storage buildings resolved once (defs never change after load); null
+        // entries are buildings from a DLC or mod that is not loaded.
+        private static ThingDef?[]? storageDefs;
+
+        private static ThingDef?[] StorageDefs()
+        {
+            if (storageDefs == null)
+            {
+                storageDefs = new ThingDef?[StorageDefNames.Length];
+                for (int s = 0; s < StorageDefNames.Length; s++)
+                {
+                    storageDefs[s] = DefDatabase<ThingDef>.GetNamedSilentFail(StorageDefNames[s]);
+                }
+            }
+            return storageDefs;
         }
 
         // Game-logic snapshots per map (larder mood, festival). Only the game tick
@@ -109,6 +136,7 @@ namespace Homesteader
                 return report;
             }
 
+            ThingDef?[] defs = StorageDefs();
             foreach (Map map in Find.Maps)
             {
                 if (map?.mapPawns == null || (only != null && map != only))
@@ -118,9 +146,9 @@ namespace Homesteader
 
                 colonists += map.mapPawns.FreeColonistsSpawnedCount;
 
-                for (int s = 0; s < StorageDefNames.Length; s++)
+                for (int s = 0; s < defs.Length; s++)
                 {
-                    ThingDef? storageDef = DefDatabase<ThingDef>.GetNamedSilentFail(StorageDefNames[s]);
+                    ThingDef? storageDef = defs[s];
                     if (storageDef == null)
                     {
                         continue;
