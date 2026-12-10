@@ -46,7 +46,6 @@ namespace Azrael
         internal struct DlcRow
         {
             public string Name;
-            public string PackageId;
             public bool Loaded;
         }
 
@@ -787,7 +786,6 @@ namespace Azrael
             return new DlcRow
             {
                 Name = name,
-                PackageId = packageId,
                 Loaded = IsLoaded(packageId)
             };
         }

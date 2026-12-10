@@ -1,3 +1,15 @@
+1.0.1
+[h1]Living World — 1.0.1[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Fixed[/b] — once your caravan trail was long, every new tile tried to found a way-camp; they are back to every 4th tile.
+[*] [b]Performance[/b] — Living World's hourly checks no longer pile onto the world pulse tick, and the world overlay does less work per frame.
+[/list]
+
+[i]Build stamp (Player.log): lw-cleanup-v1[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/living-world.md[/i][/i]
+
 1.0.0
 [h1]Living World - 1.0.0[/h1]
 

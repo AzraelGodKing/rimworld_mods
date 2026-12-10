@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.1]
+
+Player-facing version **1.0.1** (`About.xml` `modVersion`). Stamp `lw-cleanup-v1`. Adds one save value (`lwRoadTilesWalked`); older saves load fine.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Every patch target still resolves.
+- **Fixed: way-camps** — the trail of walked tiles is capped at 80, and way-camps were paced by its length ("every 4th tile"). Once the trail was full its length stayed at 80, so every new tile tried to found a camp (still bounded by the camp limit). A separate count of tiles walked now paces them. Older saves start that count from their current trail. Adds one save value.
+- **Performance: tick spreading** — the hourly budget check, the 250-tick rumour corrections and the road check used to land on the same tick as the world pulse (every multiple of 10000). They are offset so no single tick does all of them.
+- **Performance: rest patch** — the way-camp rest bonus runs for every pawn's rest need; it now leaves at once for spawned pawns (they are never in a caravan) before reading settings or looking for a caravan.
+- **Performance: world overlay** — the overlay looks up its line material once per run of a style instead of once per segment every frame. Traffic caravans check their hop timer before anything else.
+- **Cleanup** — unused `using` lines.
+
+### Also in this version (was Unreleased)
 
 - Docs: GitHub zip is on `latest`; Azrael refugee/warband weights are ×4/×3; Nemesis N3 listen is live.
 

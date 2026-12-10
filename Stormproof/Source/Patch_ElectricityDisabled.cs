@@ -19,7 +19,8 @@ namespace Stormproof
 
         public static void Postfix(GameConditionManager __instance, Map map, ref bool __result)
         {
-            if (!__result || map == null)
+            // Cheapest first: no protecting shield on this map, nothing to undo.
+            if (!__result || map == null || !HazardProtection.ShieldProtecting(map))
             {
                 return;
             }
@@ -33,15 +34,7 @@ namespace Stormproof
                     return;
                 }
             }
-            List<CompSolarShield> shields = StormproofRegistry.Shields.On(map);
-            for (int i = 0; i < shields.Count; i++)
-            {
-                if (shields[i].Protecting)
-                {
-                    __result = false;
-                    return;
-                }
-            }
+            __result = false;
         }
     }
 }

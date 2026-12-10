@@ -7,6 +7,6 @@ namespace Nemesis
     /// </summary>
     public static class NemesisBuildInfo
     {
-        public const string BuildStamp = "nemesis2-net10";
+        public const string BuildStamp = "nemesis2-cleanup";
     }
 }

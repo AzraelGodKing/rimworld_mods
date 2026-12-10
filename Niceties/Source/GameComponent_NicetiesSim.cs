@@ -39,7 +39,7 @@ namespace Niceties
 
         internal bool HasSnapshot => hasSnapshot;
 
-        internal NicetiesSimFlags Snapshot => snapshot;
+        internal ref readonly NicetiesSimFlags Snapshot => ref snapshot;
 
         public override void ExposeData()
         {
@@ -134,12 +134,19 @@ namespace Niceties
     /// </summary>
     internal static class NicetiesSim
     {
-        internal static NicetiesSimFlags Settings
+        // By reference: hot patches read one or two flags, so they should not copy
+        // the whole flag struct on every call.
+        internal static ref readonly NicetiesSimFlags Settings
         {
             get
             {
                 GameComponent_NicetiesSim? gc = GameComponent_NicetiesSim.Get();
-                return gc != null && gc.HasSnapshot ? gc.Snapshot : NicetiesMod.Settings.sim;
+                if (gc != null && gc.HasSnapshot)
+                {
+                    return ref gc.Snapshot;
+                }
+
+                return ref NicetiesMod.Settings.sim;
             }
         }
 

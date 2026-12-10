@@ -19,6 +19,6 @@
     <Compile Include="..\..\Common\ModVersionLog.cs" Link="Common\ModVersionLog.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4998-unstable" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" />
   </ItemGroup>
 </Project>

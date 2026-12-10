@@ -2,7 +2,16 @@
 
 Detailed notes for Homesteader only.
 
-## [Unreleased]
+## [2.0.1]
+
+Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `homesteader-2-cleanup`. No save-format change.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Every patch target still resolves.
+- **Performance: wellsprings** — the drought check a wellspring runs every tick no longer looks up the two drought conditions by name each time; they are bound once.
+- **Performance: preserving bills** — whether a bill is a preserving recipe is worked out once per recipe instead of with up to 11 name scans on every ingredient search, and the rot-first sort scores each stack once instead of on both sides of every comparison.
+- **Performance: pantry** — home maps rescan their pantry for the larder mood on their own tick (offset by map id) instead of all on the same tick, and the storage buildings are looked up once instead of on every rescan. Running-water vanities look up their fuel once instead of on every beauty check.
+- **Fixed (Multiplayer)** — opening the Pantry tab cleared the per-map pantry the larder mood reads, so the player who opened it could see a different larder mood until the next refresh. It now only refreshes the tab's own view.
+- **Cleanup** — removed `GetDiscoveredAllergyIds`, the unused `PolyarmoryUtility.TraitDefName`, an allergy roll parameter no caller passed, and unused `using` lines.
 
 ## [2.0.0]
 

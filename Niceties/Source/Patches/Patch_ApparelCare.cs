@@ -9,7 +9,7 @@ namespace Niceties
     {
         internal static float DailyWearChance(Apparel gear, Pawn wearer)
         {
-            NicetiesSimFlags settings = NicetiesSim.Settings;
+            ref readonly NicetiesSimFlags settings = ref NicetiesSim.Settings;
             if (!settings.enableApparelCare)
             {
                 return 1f;

@@ -120,11 +120,20 @@ namespace Homesteader
                 return false;
             }
 
-            GameConditionDef? drought = DefDatabase<GameConditionDef>.GetNamedSilentFail("Drought");
-            GameConditionDef? droughtInitial = DefDatabase<GameConditionDef>.GetNamedSilentFail("DroughtInitial");
-            return (drought != null && map.gameConditionManager.ConditionIsActive(drought))
-                || (droughtInitial != null && map.gameConditionManager.ConditionIsActive(droughtInitial));
+            if (!droughtDefsBound)
+            {
+                // Bound once: a wellspring asks this every tick.
+                droughtDef = DefDatabase<GameConditionDef>.GetNamedSilentFail("Drought");
+                droughtInitialDef = DefDatabase<GameConditionDef>.GetNamedSilentFail("DroughtInitial");
+                droughtDefsBound = true;
+            }
+            return (droughtDef != null && map.gameConditionManager.ConditionIsActive(droughtDef))
+                || (droughtInitialDef != null && map.gameConditionManager.ConditionIsActive(droughtInitialDef));
         }
+
+        private static GameConditionDef? droughtDef;
+        private static GameConditionDef? droughtInitialDef;
+        private static bool droughtDefsBound;
 
         private bool BloomNearby(Map map, bool refresh)
         {

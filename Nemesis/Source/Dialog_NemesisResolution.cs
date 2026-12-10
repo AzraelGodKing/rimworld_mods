@@ -14,7 +14,7 @@ namespace Nemesis
 
         public override Vector2 InitialSize => new Vector2(520f, 440f);
 
-        public Dialog_NemesisResolution(NemesisData data, Pawn nemesis)
+        public Dialog_NemesisResolution(NemesisData data)
         {
             _data = data;
             forcePause = true;

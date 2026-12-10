@@ -55,13 +55,8 @@ namespace Niceties
 
         internal static bool AllowsUnarmed()
         {
-            NicetiesSimFlags settings = NicetiesSim.Settings;
+            ref readonly NicetiesSimFlags settings = ref NicetiesSim.Settings;
             return settings.meleeHunting && settings.unarmedHunting;
-        }
-
-        internal static bool PreyFitsMelee(Pawn? prey)
-        {
-            return Refusal(prey) == null;
         }
 
         /// <summary>
@@ -76,7 +71,7 @@ namespace Niceties
                 return null;
             }
 
-            NicetiesSimFlags settings = NicetiesSim.Settings;
+            ref readonly NicetiesSimFlags settings = ref NicetiesSim.Settings;
             if (prey.BodySize > settings.meleeHuntMaxBodySize)
             {
                 return "Niceties_Hunt_TooBig";

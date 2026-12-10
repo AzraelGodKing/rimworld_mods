@@ -2,6 +2,16 @@
 
 Detailed notes for **Niceties** only.
 
+## [2.0.1]
+
+Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `niceties2-cleanup` (1.6 and 1.7 builds). No save-format change.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Every patch target still resolves.
+- **Performance: Leave a way out** — every idle colonist's construction scan asked what stands inside the area a wall frame would close off, and each one walked those cells again. The cells are now walked once per frame per tick, and each colonist only checks itself against the short list of colonists and unfinished builds found there.
+- **Performance: settings reads** — the per-save settings are read by reference, so hot patches (apparel gender, melee hunting, shared rooms, throne rooms, apparel care, leave a way out) no longer copy the whole flag set on every call.
+- **Performance: noble alert** — the shared-room noble alert checks for a marked bed before looking up the colonist's royal title.
+- **Cleanup** — removed unused `SharedRooms.HasRoommate`, `MeleeHunt.PreyFitsMelee`, `CryptosleepBar.HiddenCount` and unused `using` lines.
+
 ## [2.0.0]
 
 Player-facing version **2.0.0** (`About.xml` `modVersion`). Stamp `niceties2` (`niceties2-net10, 1.7 build` or `niceties2, 1.6 build` in Player.log). Ships for RimWorld **1.6** and **1.7** from the same source; 1.6 is not frozen.

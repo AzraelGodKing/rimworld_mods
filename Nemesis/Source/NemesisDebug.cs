@@ -77,21 +77,11 @@ namespace Nemesis
             {
                 if (f == null || f.IsPlayer || f.defeated || f.Hidden) continue;
                 if (!f.HostileTo(Faction.OfPlayer)) continue;
-                if (HasHunt(comp, f)) continue;
+                if (comp.HasHuntForFaction(f)) continue;
                 if (f.def.humanlikeFaction)
                     hostiles.Add(f);
             }
             return hostiles.Count > 0 ? hostiles.RandomElement() : null;
-        }
-
-        private static bool HasHunt(GameComponent_Nemesis comp, Faction f)
-        {
-            IReadOnlyList<NemesisData> hunts = comp.Hunts;
-            for (int i = 0; i < hunts.Count; i++)
-            {
-                if (hunts[i].Engaged && hunts[i].faction == f) return true;
-            }
-            return false;
         }
 
         private static Pawn? SelectedHumanlike()
@@ -295,7 +285,7 @@ namespace Nemesis
         [DebugAction(Cat, "Fire next action now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void FireNextNow()
         {
-            if (!RequireActiveHunt(out GameComponent_Nemesis comp, out NemesisData data)) return;
+            if (!RequireActiveHunt(out _, out NemesisData data)) return;
             data.nextActionTick = Find.TickManager.TicksGame;
             Messages.Message("[Nemesis] Next action armed for this tick.",
                 MessageTypeDefOf.NeutralEvent, historical: false);
