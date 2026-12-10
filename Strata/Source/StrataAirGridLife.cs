@@ -54,6 +54,7 @@ namespace Strata
             BurnHeaters(map, grid);
             ShareThroughLinks(map, grid);
             StrataAirDucts.Run(map, grid);
+            CompStrataAirMover.RunAll(atmosphere, grid);
             StrataAirPressureHarm.Tick(map, grid, IntervalTicks);
             if ((tick + map.uniqueID) % PlantIntervalTicks < IntervalTicks)
             {

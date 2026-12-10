@@ -382,7 +382,7 @@ namespace Strata
             {
                 return pump.Active;
             }
-            if (b is not Building_LifeSupportUnit && b.GetComp<CompOxygenPusher>() == null)
+            if (b is not Building_LifeSupportUnit && b.GetComp<CompOxygenPusher>() == null && !StrataAirModSupport.IsVgeOxygenPusher(b))
             {
                 return false;
             }

@@ -15,6 +15,7 @@ With Natural gases on, Strata levels and your home map now keep oxygen and CO₂
 [*] [b]Ventilation shaft[/b] — drilled up to fresh air, no power. Slow and steady fresh air and pressure for a small cave room.
 [*] [b]Tanks[/b] — the air compressor fills air tanks and the oxygen separator fills oxygen tanks on the same power net. Tanks let air or oxygen out by themselves when the room runs thin (or hold, or empty on command).
 [*] [b]Oxygen mask and oxygen cans[/b] — the mask adds oxygen to each breath in thin air for about ten hours and tops up from an oxygen tank nearby. A can keeps thin air harmless for about three hours, and a colonist carrying cans breathes one when the air gets dangerous. (Machining table, Passive life support research.)
+[*] [b]Other mods[/b] — Dubs Bad Hygiene and Dubs Central Heating ceiling fans, air-con units and radiators stir the air around them. The Vanilla Gravship Expanded oxygen pusher counts as an air source against vacuum. Combat Extended smoke thins the air like the game's smoke, and its explosions burn air. Modern Notifications shows Strata's alerts like any other.
 [*] [b]Atmosphere Overhaul still runs its own air[/b] — where it is installed, Strata's air grid stays off and Overhaul's air is used, as before. Fans, the blower, the ventilation shaft, the oxygen tank and the separator move Overhaul's oxygen there.
 [/list]
 [b]Also added[/b]
