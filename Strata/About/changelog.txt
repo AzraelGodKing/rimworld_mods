@@ -1,6 +1,23 @@
-4.5.0
-[h1]Strata — 4.5.0[/h1]
-[b]Added[/b]
+5.0.0
+[h1]Strata — 5.0.0[/h1]
+[b]New: air that works like Atmosphere Overhaul's (without needing it)[/b]
+With Natural gases on, Strata levels and your home map now keep oxygen and CO₂ for every cell, not every room. Turn it back to per-room air in Mod options > Strata > Atmosphere ("Per-cell air"); the Performance preset does that for you.
+[list]
+[*] [b]Breathing[/b] — colonists and animals breathe oxygen in and CO₂ out where they stand, at a rate set by how fast they get hungry. Air spreads cell to cell, leaks slowly through closed doors and not at all through walls.
+[*] [b]Plants[/b] — growing plants under a roof turn CO₂ back into oxygen in light, and grow slower when CO₂ runs out.
+[*] [b]Stale cave air[/b] — new underground levels start with thin air deep in the rock, so dig a way for fresh air in.
+[*] [b]Thin air[/b] — a new "thin air" condition below about 19% oxygen makes colonists slower and short of breath before hypoxia sets in below 10%. CO₂ starts to harm from 4%.
+[*] [b]Fire[/b] — fires and lit fuel heaters burn the oxygen around them, give off CO₂ and go out in thin air.
+[*] [b]Air pressure[/b] — every room has a pressure. Open doors even it out, pressure seeps slowly through walls, and a room joined to vacuum loses it. Low pressure is vacuum; very low pressure boils blood (ebullism), high pressure brings sickness, sudden changes bring decompression sickness and ear and lung injury (barotrauma), and too much oxygen at high pressure is toxic. Bodies get used to a pressure over about half a day.
+[*] [b]Explosions[/b] — blasts burn the oxygen around them, push air, and can leave blast injuries and ringing ears.
+[*] [b]Air temperature per cell[/b] — heaters and coolers warm or cool the cells near them first, and the heat spreads through the room. The room's temperature is unchanged, so other mods see the same numbers.
+[*] [b]Fans[/b] — household fan (powered) and wind-up fan (no power) stir the air of their room. The industrial blower pushes air up to 8 cells down a corridor. The exhaust fan now also moves air, pressure and heat through its wall. Gas pipes even out oxygen and CO₂ between the rooms they join.
+[*] [b]Ventilation shaft[/b] — drilled up to fresh air, no power. Slow and steady fresh air and pressure for a small cave room.
+[*] [b]Tanks[/b] — the air compressor fills air tanks and the oxygen separator fills oxygen tanks on the same power net. Tanks let air or oxygen out by themselves when the room runs thin (or hold, or empty on command).
+[*] [b]Oxygen mask and oxygen cans[/b] — the mask adds oxygen to each breath in thin air for about ten hours and tops up from an oxygen tank nearby. A can keeps thin air harmless for about three hours, and a colonist carrying cans breathes one when the air gets dangerous. (Machining table, Passive life support research.)
+[*] [b]Atmosphere Overhaul still runs its own air[/b] — where it is installed, Strata's air grid stays off and Overhaul's air is used, as before. Fans, the blower, the ventilation shaft, the oxygen tank and the separator move Overhaul's oxygen there.
+[/list]
+[b]Also added[/b]
 [list]
 [*] [b]Game gases between levels[/b] — the game's own blind smoke and rot stink now drift up open stairs and shafts to the level above, and tox gas sinks to the level below. A rotting freezer downstairs will reach the colony above unless you seal the stairs.
 [*] [b]Fans and filters work on game gases[/b] — exhaust fans blow nearby tox gas, rot stink and blind smoke out through their exhaust side. The spore filter also takes rot stink out of the air near it, and the black-damp scrubber clears tox gas.
@@ -25,7 +42,8 @@
 [*] [b]Performance timing[/b] — the Diagnostics timer now lists each step of the gas simulation separately.
 [/list]
 
-[i]Build stamp (Player.log): vanilla-gas-v1[/i]
+[i]Build stamp (Player.log): air-grid-v1[/i]
+[i]Save files: old saves load. Rooms start with normal air on the per-cell grid the first time a save loads.[/i]
 [i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/strata.md[/i]
 
 4.4.1
