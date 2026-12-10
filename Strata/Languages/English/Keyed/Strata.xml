@@ -99,6 +99,8 @@
   <Strata_Settings_UndergroundGasDesc>Gas hazards of the deep: excavation can breach pockets of foul deep gas, and sunken ruin sites can appear. Sealed stairwells always contain gas either way.</Strata_Settings_UndergroundGasDesc>
   <Strata_Settings_VanillaGasBridge>Game gases between levels</Strata_Settings_VanillaGasBridge>
   <Strata_Settings_VanillaGasBridgeDesc>The game's own blind smoke and rot stink drift up open stairs and shafts to the level above, and tox gas sinks to the level below. Exhaust fans blow them out, and some filters clean them up. Sealed stairs and gas airlocks hold them back. Works even with Strata's gas simulation off, and costs very little.</Strata_Settings_VanillaGasBridgeDesc>
+  <Strata_Settings_VacuumBetweenLevels>Vacuum down the stairs (Odyssey)</Strata_Settings_VacuumBetweenLevels>
+  <Strata_Settings_VacuumBetweenLevelsDesc>Open stairs from a room in vacuum let the vacuum into the level below, spreading through open doors and vents. Colonists there get vacuum exposure, look for air and won't sleep in it. Seal the stairs, or bring in life support, oxygen pushers or oxygen pumps to pressurise it again. Rooms slowly seep air back once the stairs are closed.</Strata_Settings_VacuumBetweenLevelsDesc>
   <Strata_Settings_DeepBreathing>Deep-level breathing</Strata_Settings_DeepBreathing>
   <Strata_Settings_NaturalGases>Natural gases</Strata_Settings_NaturalGases>
   <Strata_Settings_NaturalGasesDesc>Opt-in atmospheric breathing (N₂, O₂, Ar, CO₂). Surface and A+ rooms stay safe (ambient lock). B1+ sealed rooms: pawns consume O₂ / exhale CO₂; plants reverse; hypoxia without vents, pumps, or shafts. Off = fully breathable with no O₂ simulation.</Strata_Settings_NaturalGasesDesc>

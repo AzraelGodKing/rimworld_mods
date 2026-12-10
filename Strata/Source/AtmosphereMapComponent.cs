@@ -177,10 +177,12 @@ namespace Strata
             gasesCached ??= DefDatabase<StrataGasDef>.AllDefsListForReading;
 
         internal readonly RoomBorderOpenings BorderOpenings;
+        internal readonly StrataVacuum Vacuum;
 
         public AtmosphereMapComponent(Map map) : base(map)
         {
             BorderOpenings = new RoomBorderOpenings(map);
+            Vacuum = new StrataVacuum(map);
         }
 
         public override void FinalizeInit()
@@ -290,6 +292,8 @@ namespace Strata
                     // The game's tox gas, rot stink and smoke take up room the
                     // air would fill: a room thick with them is short of O₂.
                     d *= 1f - StrataAirHooks.VanillaGasFraction(map, room);
+                    // Vacuum from the level above: that much of the air is gone.
+                    d *= 1f - StrataVacuum.For(room);
                 }
                 return d;
             }
@@ -486,6 +490,7 @@ namespace Strata
                 loadedClouds = saved;
             }
             Scribe_Values.Look(ref breathableAirSeeded, "strataBreathableAirSeeded", defaultValue: false);
+            Vacuum.ExposeData();
         }
 
         public override void MapComponentTick()
@@ -514,6 +519,7 @@ namespace Strata
         private void MapComponentTickInner()
         {
             VanillaGasBridge.Tick(this);
+            Vacuum.Tick();
 
             bool breathing = BreathingActive();
             if (breathing && !wasBreathingActive)

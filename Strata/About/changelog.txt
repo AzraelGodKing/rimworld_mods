@@ -6,6 +6,7 @@
 [*] [b]Fans and filters work on game gases[/b] — exhaust fans blow nearby tox gas, rot stink and blind smoke out through their exhaust side. The spore filter also takes rot stink out of the air near it, and the black-damp scrubber clears tox gas.
 [*] Turn it off in Mod options > Strata > Atmosphere ("Game gases between levels"). It works even with Strata's own gas simulation off.
 [*] [b]Oxygen and CO₂ meet the game[/b] (with Natural gases on, sealed levels below ground) — fires burn a room's oxygen and fill it with CO₂, and choke out below 12% oxygen. A room thick with tox gas, rot stink or smoke has that much less air to breathe. The Odyssey life support unit pumps oxygen and clears CO₂. Gas masks now protect from Strata's foul gases, and vac suits from bad air and CO₂.
+[*] [b]Vacuum down the stairs (Odyssey)[/b] — dig under an asteroid and leave the stairs open in a breached room, and the vacuum follows you down, spreading through open doors and vents. Colonists get vacuum exposure, look for air and won't sleep there, the low-oxygen alert fires, fires and plants suffer. Seal the stairs or run life support, oxygen pushers or oxygen pumps to pressurise again. Mod options > Strata > Atmosphere.
 [/list]
 [b]Fixed[/b]
 [list]
