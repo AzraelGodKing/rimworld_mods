@@ -1,15 +1,33 @@
 # Changelog
 
 Player-facing release notes for Strata (Steam Workshop style).
-**Version:** `4.5.0` in `About.xml` `modVersion`. Player.log: `[Strata] v4.5.0 loaded from ... (modified ...); vanilla-gas-v1.` via `ModVersionLog.Write`.
+**Version:** `5.0.0` in `About.xml` `modVersion`. Player.log: `[Strata] v5.0.0 loaded from ... (modified ...); air-grid-v1.` via `ModVersionLog.Write`.
 
-**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `vanilla-gas-v1` in `StrataBuildInfo.BuildStamp`.
+**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `air-grid-v1` in `StrataBuildInfo.BuildStamp`.
 
-## [4.5.0]
+## [5.0.0]
 
-Player-facing version **4.5.0** (`About.xml` `modVersion`). Stamp `vanilla-gas-v1`. No save-format change. New setting `vanillaGasBridge` (default on, off in the Performance preset).
+Player-facing version **5.0.0** (`About.xml` `modVersion`). Stamp `air-grid-v1`. One release that also holds the unreleased 4.5.0 work. Old saves load; all new save keys are additive. New settings `vanillaGasBridge`, `vacuumBetweenLevels` and `perCellAir` (all default on; the Performance preset turns `vanillaGasBridge` and `perCellAir` off).
 
-### Added
+### Added: per-cell air (`perCellAir`, Natural gases on)
+Modelled on Atmosphere Overhaul's systems and rates, written from scratch (no Overhaul code or art). Runs on Strata underground and upper levels and on player-home maps (`StrataAirGrid.MapEligible`), and never where Overhaul owns the air.
+- **Grid** (`StrataAirGrid`): O₂ and CO₂ fractions per cell, stepped every 30 ticks on the main thread. Sleeping 8x8 blocks, diffusion 0.2 with 2 passes, face conductance = min of the two cells' pass (closed door 0.02, powered door 0.01, sealed portal and full-fill buildings 0). Sky cells relax 0.1 per step toward the map's target mix, unroofed map-edge cells are pinned to it, underground cells seep at `AtmosphericMix.NaturalReplenishRate`. While the grid runs, room-model O₂/CO₂ writes (`AddGasToRoom`, `ConsumeGasFromRoom`) go to the grid and readers (`DensityInRoom`, `EffectiveBreathDensity`, `BreathDensityFor`) read it. Saved as `strataAirO2`, `strataAirCO2` (ushort) and `strataAirStaleSeedPending`.
+- **Stale air**: a newly generated level falls from normal air to 8% O₂ between 6 and 30 cells from the sky (BFS), 6% in sealed natural pockets; landing rooms by portals are left normal.
+- **Breathing and plants** (`StrataAirGridLife`, every 60 ticks): 0.0245 m³ O₂ per pawn-hour scaled by `FoodFallPerTick / 2.6666667E-05`, CO₂ out at 0.85 (a cell is 5 m³). Roofed plants make O₂ (4.19e-7 per tick at full growth, daylight 0.25-0.8, glow ≥ 0.3, CO₂-limited) and respire 8.07e-8; `Plant.GrowthRate` is scaled by CO₂ / 0.00015. Under open sky every effect is 1%.
+- **Fire**: fire factor (O₂ kPa − 13) / 8.3, 0.027 cell of O₂ per 150 ticks at full size; `Extinguish` damage below factor 0. Lit `CompRefuelable` + unpowered `CompHeatPusher` buildings burn as fires of `heatPerSecond / 64`.
+- **Harm**: hypoxia below 10% O₂, CO₂ harm from 4%. New `Strata_ShortOfBreath` ("thin air", 3 stages) from 19% down to 10%.
+- **Pressure** (`StrataAirPressure`): one value per room (1 = normal) over a mass-conserving per-cell array (`strataAirPressure`, ushort scaled to max 4). Flow through `RoomBorderOpenings` at 4 per step limited by capacity, wall seep 0.0012 per step, powered air sources add 2.4 per step up to 1.0, links to vacuum maps follow `room.Vacuum`. `StrataVacuum.For` reads 1 − pressure on grid maps.
+- **Pressure illnesses** (`StrataAirPressureHarm`): ebullism below 63 hPa, high-pressure sickness above 3000 hPa, decompression sickness and barotrauma on fast changes past a tolerance of 1.6, oxygen toxicity above 500 hPa of O₂. Protection = 1 − `VacuumResistance`. Adaptation half-life 12 h, held as the hidden `Strata_PressureAdaptation`.
+- **Explosions** (`Patch_Explosion_StartExplosion_Air`, explosive damage only): burns 35% of the O₂ in the radius and adds CO₂, adds radius² x 0.2 cells of air indoors, `Strata_BlastInjury` at 0.25 x strength and `Strata_Tinnitus` (chance 0.6 x strength, humanlikes).
+- **Air temperature** (`StrataAirTemperature`): the game still decides each room's average; the grid moves half of each `GenTemperature.PushHeat` to the cells near the source, spreads it within the room and shifts the room back to `room.Temperature` each step. `GenTemperature.GetTemperatureForCell` returns the cell value.
+- **Air movers** (`CompStrataAirMover`, every 60 ticks): `Strata_HouseholdFan` (15 W, circulate radius 4, 0.3), `Strata_WindupFan` (no power, radius 3, 0.15), `Strata_IndustrialBlower` (120 W, blows 8 cells, 0.4), `Strata_ExhaustFan` gains a through-wall mover (0.35, 0.5 cell of air per run while the back side has at least 80% of the front's pressure, plus `EqualizeTemperaturesThroughBuilding`), `Strata_VentilationShaft` (no power, 3x3 toward fresh air at 0.25, pressure toward 1 at 0.3). Gas pipe networks (`StrataAirDucts`) even out room O₂/CO₂ at `PipeInteriorFlow` and pull toward fresh air at `PipeOutdoorDrain` when they reach outdoors.
+- **Storage** (`CompStrataAirStore`, `CompStrataAirMaker`, every 250 ticks): `Strata_AirTank` (250 m³), `Strata_OxygenTank` (60 m³), `Strata_AirCompressor` (150 W, 25 m³/h), `Strata_OxygenSeparator` (250 W, 0.5 m³/h of O₂ out of the room). Makers fill tanks of their kind on the same power net. Tanks have Auto (below 95% pressure or 19% O₂) / Hold / Release, saved as `strataAirStored` and `strataAirStoreMode`.
+- **Gear** (`StrataAirGear`): `Strata_OxygenMask` (eye-cover layer, +0.04 O₂ per breath in thin air for 26750 ticks, refills from an oxygen tank within 2.9 cells; `strataMaskCharge`) and `Strata_OxygenCan` (ingestible or used from inventory below 12% O₂; `Strata_BottledOxygen` holds breath O₂ at 30% for 7500 ticks).
+- **Game gases** on the grid thin the air per cell (blind smoke + tox gas + rot stink at the pawn's cell) instead of per room.
+- **Alerts and thoughts** (`StrataAlerts`, `ThoughtWorker_StrataDeepBedroom`) read each pawn's own cell and use the grid thresholds (worry at 12% O₂ / 3% CO₂).
+- **Atmosphere Overhaul**: movers, the shaft, oxygen tanks and the separator move Overhaul's oxygen (`TryGetOxygenPercent`, `AddOxygenPercentDelta`) on maps it owns. Air tanks and the compressor have no effect there (Overhaul keeps its own air volume); masks and cans are left to Overhaul's own breathing.
+
+### Added (from 4.5.0)
 - **Game gases between levels** (`VanillaGasBridge`): every 60 ticks, from the lower map of each unsealed Strata link (dig landing to its entrance, tower to its landing), 30% of the blind smoke and rot stink in the cells within 1.5 of the lower portal moves to the upper portal cell (`GasGrid.AddGas` with overflow), and 30% of the tox gas around the upper portal moves down. Deadlife dust is left alone: only the game's own spawn call records whose dead it raises. Runs whether or not Strata's own gases are on.
 - **Fans on game gases**: an active `CompExhaustVent` takes `ventPower` of each game gas in its intake room within 4.9 cells of the intake and drops it on the exhaust cell, or discards it when the exhaust side is open air or a duct that reaches it.
 - **Filters on game gases**: `CompProperties_GasScrubber.vanillaGases` (list of `GasType`). Spore filter clears rot stink, black-damp scrubber clears tox gas, within 4.9 cells, `scrubPerCycle` x 25 per run.

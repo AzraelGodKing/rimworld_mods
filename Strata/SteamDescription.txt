@@ -8,8 +8,17 @@ Dig down. Build up. One colony — many floors.
 
 Carve rock under your base, frame a roof deck above it, and let colonists treat every linked level as home. Work, food, sleep, hauling, medicine, combat, and construction commute through the shafts on their own.
 
-[b]Strata 4.[/b] RimWorld 1.6 and 1.7. Requires [b]Harmony[/b]. Odyssey optional (gravship stacks only). Safe to add mid-save. [b]Not Multiplayer compatible.[/b]
+[b]Strata 5.[/b] RimWorld 1.6 and 1.7. Requires [b]Harmony[/b]. Odyssey optional (gravship stacks only). Safe to add mid-save. [b]Not Multiplayer compatible.[/b]
 Do [b]not[/b] run alongside AASB (deprecated), AASB 2, MultiFloors, True Z-Levels, True Levels, Z-Levels, or Pathfinding Avoidance.
+
+[h2]New in Strata 5: air that works[/h2]
+With Natural gases on, every cell of your levels and home map has its own oxygen, CO₂, pressure and temperature, modelled on Atmosphere Overhaul but built into Strata, so you don't need it (and if you have it, Overhaul still runs the air).
+[list]
+[*] Pawns breathe O₂ in and CO₂ out; plants under a roof turn it back; fires and fuel heaters burn it
+[*] New levels start with stale cave air — bring fresh air down with fans, a blower, ducts or a ventilation shaft
+[*] Air pressure, vacuum, ebullism, decompression and pressure sickness; explosions burn air and ring ears
+[*] Air tanks, oxygen tanks, a compressor and an oxygen separator; oxygen masks and oxygen cans
+[/list]
 
 [h2]New in Strata 4[/h2]
 [list]
@@ -58,7 +67,7 @@ Pawns, turrets, and mortars can fire through open shafts and sky holes. Auto-eng
 [*] Stairwells exchange temperature — heat rises fast, cold pools below
 [*] Buoyant gases rise through open shafts; heavy gases sink
 [*] The game's own smoke and rot stink rise to the level above, tox gas sinks below; fans and filters clear them, sealed stairs and gas airlocks hold them
-[*] Fires burn a sealed room's oxygen; gas masks and vac suits protect; Odyssey vacuum follows open stairs down to the levels below
+[*] Per-cell oxygen, CO₂, pressure and air temperature (or per-room air for speed); gas masks, vac suits and oxygen masks protect; Odyssey vacuum follows open stairs down to the levels below
 [*] Optional atmosphere sim (gases default [b]off[/b] for performance): smoke, deep gas, O₂ / CO₂ in sealed rooms
 [*] Oxygen pumps, scrubbers, shaft exchangers, canary cages, gas overlay
 [/list]
