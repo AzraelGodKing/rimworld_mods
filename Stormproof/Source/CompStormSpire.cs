@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace Stormproof
@@ -11,7 +10,8 @@ namespace Stormproof
         public float attractRadius = 30f;
         public float energyPerStrike = 1500f; // Wd fed into connected batteries
         public float zzztChancePerStrike = 0.05f;
-        public int fulguriteStrikesNeeded = 8;
+        internal const int DefaultFulguriteStrikes = 8;
+        public int fulguriteStrikesNeeded = DefaultFulguriteStrikes;
 
         public CompProperties_StormSpire()
         {
@@ -113,12 +113,16 @@ namespace Stormproof
             }
         }
 
+        // A def that sets 0 or less falls back to the default, so this is never 0.
+        private int FulguriteStrikesNeeded =>
+            Props.fulguriteStrikesNeeded > 0 ? Props.fulguriteStrikesNeeded : CompProperties_StormSpire.DefaultFulguriteStrikes;
+
         public void Notify_Struck()
         {
             if (StormproofMod.Settings.enableFulgurite)
             {
                 strikesCaught++;
-                int needed = Props.fulguriteStrikesNeeded <= 0 ? 8 : Props.fulguriteStrikesNeeded;
+                int needed = FulguriteStrikesNeeded;
                 if (strikesCaught % needed == 0)
                 {
                     fulguriteReady++;
@@ -243,8 +247,8 @@ namespace Stormproof
             {
                 return "";
             }
-            int needed = Props.fulguriteStrikesNeeded <= 0 ? 8 : Props.fulguriteStrikesNeeded;
-            int toward = needed <= 0 ? 0 : strikesCaught % needed;
+            int needed = FulguriteStrikesNeeded;
+            int toward = strikesCaught % needed;
             string line = "\n" + "Stormproof_StormSpire_Strikes".Translate(strikesCaught, toward, needed);
             if (fulguriteReady > 0)
             {
