@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -57,7 +56,8 @@ namespace LivingWorld
         public static void Postfix(Need_Rest __instance, Pawn ___pawn)
         {
             Pawn pawn = ___pawn;
-            if (pawn == null || pawn.Dead)
+            // Spawned pawns are on a map, never in a caravan: by far the common case.
+            if (pawn == null || pawn.Spawned || pawn.Dead)
             {
                 return;
             }

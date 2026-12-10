@@ -2,7 +2,14 @@
 
 Detailed notes for **Date Night** only.
 
-## [Unreleased]
+## [2.0.1]
+
+Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `datenight2-cleanup`. No save-format change.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Every patch target still resolves.
+- **Fixed: hourly upkeep ran every 3 hours** — the hourly sweeps (dead-pawn pruning, destroyed favourite venues, breakups, reunions, romance bond step-downs, baby plans) sat inside the 60-tick colonist pass, so they only ran when both lined up: every 7500 ticks instead of 2500. They now run every 2500 ticks on their own tick (halfway through the hour), so they no longer share a tick with the colonist pass. All of them compare against saved timestamps, so running them on time does not speed anything up; it only makes breakups, bond step-downs and reunions land when their timers say.
+- **Performance: self-lovin** — the job's "still allowed?" check builds an ideology history event, and ran every tick for every pawn in the job. It now runs once a second, as the date job's checks already do.
+- **Cleanup** — removed unused parameters (meal finder, bond step-down) and unused `using` lines.
 
 ## [2.0.0]
 

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.Sound;
@@ -96,6 +95,9 @@ namespace Stormproof
             return remaining <= 0.01f;
         }
 
+        // Ticks are single-threaded, so one scratch list serves every pylon.
+        private static readonly List<Pawn> TargetScratch = new List<Pawn>();
+
         public override void CompTick()
         {
             base.CompTick();
@@ -105,16 +107,26 @@ namespace Stormproof
             }
             Map map = parent.Map;
             bool discharged = false;
-            // Snapshot: dealing lethal damage can despawn a pawn and mutate the
-            // spawned-pawns list mid-iteration.
-            var targets = map.mapPawns.AllPawnsSpawned
-                .Where(p => p.HostileTo(Faction.OfPlayer) &&
-                            !p.Dead &&
-                            !p.Downed &&
-                            p.Position.DistanceTo(parent.Position) <= Props.dischargeRadius)
-                .ToList();
-            foreach (Pawn pawn in targets)
+            // Snapshot into a reused list: dealing lethal damage can despawn a
+            // pawn and mutate the spawned-pawns list mid-iteration. Distance is
+            // checked first because it is far cheaper than HostileTo.
+            List<Pawn> targets = TargetScratch;
+            targets.Clear();
+            IReadOnlyList<Pawn> spawned = map.mapPawns.AllPawnsSpawned;
+            IntVec3 center = parent.Position;
+            float radiusSq = Props.dischargeRadius * Props.dischargeRadius;
+            for (int i = 0; i < spawned.Count; i++)
             {
+                Pawn p = spawned[i];
+                if ((p.Position - center).LengthHorizontalSquared <= radiusSq &&
+                    !p.Dead && !p.Downed && p.HostileTo(Faction.OfPlayer))
+                {
+                    targets.Add(p);
+                }
+            }
+            for (int t = 0; t < targets.Count; t++)
+            {
+                Pawn pawn = targets[t];
                 // Out of bottled lightning: stop mid-volley.
                 if (!TryDrainCapacitors(Props.energyPerShock))
                 {

@@ -1,3 +1,15 @@
+2.0.1
+[h1]Homesteader — 2.0.1[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Performance[/b] — less work every tick for wellsprings, faster preserving-bill ingredient searches, and pantry rescans spread across maps.
+[*] [b]Fixed[/b] — opening the Pantry tab no longer resets the larder mood's pantry count (Multiplayer).
+[/list]
+
+[i]Build stamp (Player.log): homesteader-2-cleanup[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/homesteader.md[/i][/i]
+
 2.0.0
 [h1]Homesteader — 2.0.0[/h1]
 Homesteader 2 ships for both RimWorld 1.6 and 1.7. Your 1.6 colony keeps getting every update, and the same save carries over to 1.7.

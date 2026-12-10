@@ -2,7 +2,13 @@
 
 Detailed notes for **Wave Survival Reforged** only.
 
-## [Unreleased]
+## [2.1.1]
+
+Player-facing version **2.1.1** (`About.xml` `modVersion`). Stamp `wsr2-cleanup`. No save-format change.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one.
+- **Performance** — the wave timer alert, the HUD and the "still alive" mood ask for the save's Wave Survival data every frame or per colonist; it is now found once per game instead of searched for on each call.
+- **Cleanup** — removed the "left standing" count kept from the last wave: it was saved but never shown (the wave letter counts it itself). Old saves load fine; the value is ignored. Removed unused `using` lines.
 
 ## [2.1.0]
 

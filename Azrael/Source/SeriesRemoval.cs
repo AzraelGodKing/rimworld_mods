@@ -26,7 +26,6 @@ namespace Azrael
     internal class RemovalReport
     {
         public string Display = "";
-        public string PackageId = "";
         public List<RemovalLine> Lines = new List<RemovalLine>();
         public List<Thing> Deconstructables = new List<Thing>();
         public List<string> Blockers = new List<string>();
@@ -36,7 +35,7 @@ namespace Azrael
     {
         public static RemovalReport Scan(string display, string packageId)
         {
-            var report = new RemovalReport { Display = display, PackageId = packageId };
+            var report = new RemovalReport { Display = display };
             if (Current.Game == null)
             {
                 report.Blockers.Add("Azrael_Removal_NeedSave".Translate());

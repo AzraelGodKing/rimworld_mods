@@ -1,12 +1,11 @@
 using AzraelCommon;
-using Verse;
 
 namespace WaveSurvivalReforged
 {
     // Read by the Azrael hub through the series-wide <Namespace>.<Namespace>BuildInfo.BuildStamp convention.
     public static class WaveSurvivalReforgedBuildInfo
     {
-        public const string BuildStamp = "wsr2-chorus";
+        public const string BuildStamp = "wsr2-cleanup";
 
         internal static void LogLoaded()
         {

@@ -49,8 +49,8 @@ namespace DateNight
             List<DateActivity> candidates = new List<DateActivity> { DateActivity.Hangout };
 
             Map map = pawn.Map;
-            bool mealsAvailable = FindMealFor(pawn, partner) != null
-                || FindMealFor(partner, pawn) != null;
+            bool mealsAvailable = FindMealFor(pawn) != null
+                || FindMealFor(partner) != null;
             bool niceOutside = IsNiceOutside(map);
 
             if (mealsAvailable && HasColonistTable(map))
@@ -209,7 +209,7 @@ namespace DateNight
         }
 
         /// <summary>Best reachable, reservable prepared meal for this pawn.</summary>
-        public static Thing? FindMealFor(Pawn pawn, Pawn partner)
+        public static Thing? FindMealFor(Pawn pawn)
         {
             if (pawn?.Map == null)
             {

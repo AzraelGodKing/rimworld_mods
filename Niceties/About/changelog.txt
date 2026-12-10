@@ -1,3 +1,14 @@
+2.0.1
+[h1]Niceties — 2.0.1[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Performance[/b] — "Leave a way out" no longer re-checks the same wall area for every idle colonist, and settings are read without copying them on every call.
+[/list]
+
+[i]Build stamp (Player.log): niceties2-cleanup[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/niceties.md[/i][/i]
+
 2.0.0
 [h1]Niceties — 2.0.0[/h1]
 Niceties 2 ships for both RimWorld 1.6 and 1.7. Your 1.6 colony keeps getting every update, and the same save carries over to 1.7.
