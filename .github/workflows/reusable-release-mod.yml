@@ -63,7 +63,17 @@ jobs:
 
       - name: Read About.xml version + changelog
         id: meta
-        run: python3 scripts/release_meta.py --mod-dir "${{ steps.matrix.outputs.mod_dir }}" --github-output
+        run: |
+          set -euo pipefail
+          python3 scripts/release_meta.py --mod-dir "${{ steps.matrix.outputs.mod_dir }}" --github-output
+          ABOUT="${{ steps.matrix.outputs.mod_dir }}/About/About.xml"
+          if grep -q 'brrainz.harmony' "$ABOUT"; then
+            echo "harmony_github= Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)." >> "$GITHUB_OUTPUT"
+            echo "harmony_nexus= Requires Harmony." >> "$GITHUB_OUTPUT"
+          else
+            echo "harmony_github=" >> "$GITHUB_OUTPUT"
+            echo "harmony_nexus=" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Download packed zip
         uses: actions/download-artifact@v4
@@ -154,7 +164,7 @@ jobs:
             ${{ steps.meta.outputs.changelog_md }}
 
             ### Install
-            Extract the zip into your RimWorld `Mods` folder. Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
+            Extract the zip into your RimWorld `Mods` folder.${{ steps.meta.outputs.harmony_github }}
           files: ${{ steps.package.outputs.zip_path }}
           draft: false
           prerelease: false
@@ -231,7 +241,7 @@ jobs:
           description: >-
             ${{ steps.meta.outputs.display_name }} ${{ steps.meta.outputs.version }}.
             See the Changelog tab for what changed.
-            Extract into RimWorld Mods. Requires Harmony.
+            Extract into RimWorld Mods.${{ steps.meta.outputs.harmony_nexus }}
 
       - name: Nexus Changelog tab (only after a successful file upload)
         id: nexus_changelog
