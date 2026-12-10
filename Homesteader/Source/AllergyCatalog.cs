@@ -188,18 +188,13 @@ namespace Homesteader
         }
 
         /// <summary>Weighted roll: usually None; otherwise 1 allergy (rarely 2).</summary>
-        public static List<string> RollAllergyIds(HashSet<string>? excludedIds = null)
+        public static List<string> RollAllergyIds()
         {
             float total = NoneWeight;
             var choices = new List<AllergyKind>();
             for (int i = 0; i < All.Length; i++)
             {
                 AllergyKind kind = All[i];
-                if (excludedIds != null && excludedIds.Contains(kind.Id))
-                {
-                    continue;
-                }
-
                 choices.Add(kind);
                 total += kind.Weight;
             }

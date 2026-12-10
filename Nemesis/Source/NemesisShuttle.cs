@@ -23,7 +23,7 @@ namespace Nemesis
             && ModsConfig.OdysseyActive
             && ShipDef?.shipThing != null;
 
-        public static bool ShouldUse(NemesisData data, Faction faction) =>
+        public static bool ShouldUse(Faction faction) =>
             Available
             && faction.def.techLevel >= TechLevel.Industrial
             && Rand.Chance(ShuttleChance);

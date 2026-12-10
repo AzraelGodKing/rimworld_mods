@@ -83,13 +83,15 @@ namespace Niceties
 
             foreach (Pawn pawn in PawnsFinder.AllMaps_FreeColonistsSpawned)
             {
-                if (pawn.royalty == null || pawn.royalty.HighestTitleWithBedroomRequirements() == null)
+                // Cheap bed checks first: most colonists own no marked bed, so the
+                // title lookup only runs for the few that do.
+                Building_Bed? bed = pawn.ownership?.OwnedBed;
+                if (pawn.royalty == null || bed == null || !bed.Spawned || !SharedRooms.IsMarked(bed))
                 {
                     continue;
                 }
 
-                Building_Bed? bed = pawn.ownership?.OwnedBed;
-                if (bed == null || !bed.Spawned || !SharedRooms.IsMarked(bed) || pawn.royalty.HasPersonalBedroom())
+                if (pawn.royalty.HighestTitleWithBedroomRequirements() == null || pawn.royalty.HasPersonalBedroom())
                 {
                     continue;
                 }
@@ -319,18 +321,6 @@ namespace Niceties
             room.Notify_BedTypeChanged();
         }
 
-        internal static bool HasRoommate(Pawn sleeper)
-        {
-            // Outdoor / caravan sleepers use vanilla disturbance — no owned-bed fallback (AZR-567).
-            Room? room = sleeper.GetRoom();
-            if (room == null || room.PsychologicallyOutdoors)
-            {
-                return false;
-            }
-
-            return Info(room).HasRoommateFor(sleeper);
-        }
-
         /// <summary>
         /// Skip disturbance only when the disturber owns a bed in the sleeper's room (AZR-567).
         /// Visitors and non-roommate colonists still wake the sleeper. Cheap checks run first,
@@ -343,7 +333,7 @@ namespace Niceties
                 return false;
             }
 
-            NicetiesSimFlags settings = NicetiesSim.Settings;
+            ref readonly NicetiesSimFlags settings = ref NicetiesSim.Settings;
             if (!settings.enableSharedRooms || !settings.skipDisturbedSleepWhenSharing)
             {
                 return false;

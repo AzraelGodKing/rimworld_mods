@@ -22,7 +22,7 @@ namespace Niceties
 
         private static void Postfix(ref bool __result)
         {
-            NicetiesSimFlags settings = NicetiesSim.Settings;
+            ref readonly NicetiesSimFlags settings = ref NicetiesSim.Settings;
             if (settings.allowThroneAltars)
             {
                 __result = true;
@@ -42,7 +42,7 @@ namespace Niceties
                 return;
             }
 
-            NicetiesSimFlags settings = NicetiesSim.Settings;
+            ref readonly NicetiesSimFlags settings = ref NicetiesSim.Settings;
             if (!settings.allowThroneAltars)
             {
                 return;
