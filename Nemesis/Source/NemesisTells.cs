@@ -112,13 +112,24 @@ namespace Nemesis
             Scribe_Values.Look(ref tick, "tick", 0);
         }
 
+        // Epitaphs never change once written, so the dossier and archive draw
+        // this every frame from a cache. Rebuilt only when the language changes.
+        [Unsaved] private string? summaryCache;
+        [Unsaved] private LoadedLanguage? summaryLanguage;
+
         public string SummaryLine()
         {
-            return "Nemesis_Epitaph_Line".Translate(
-                name ?? "Nemesis_Phrase_Someone".Translate(),
-                endKey != null ? endKey.Translate() : "—",
-                days,
-                escapes);
+            LoadedLanguage active = LanguageDatabase.activeLanguage;
+            if (summaryCache == null || summaryLanguage != active)
+            {
+                summaryCache = "Nemesis_Epitaph_Line".Translate(
+                    name ?? "Nemesis_Phrase_Someone".Translate(),
+                    endKey != null ? endKey.Translate() : "—",
+                    days,
+                    escapes);
+                summaryLanguage = active;
+            }
+            return summaryCache;
         }
     }
 

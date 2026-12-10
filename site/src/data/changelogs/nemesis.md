@@ -2,6 +2,14 @@
 
 Foundation by **Dredd (Misakabob)** — original design, persistent antagonist pawn, escape/capture loop, aggression pacing, assaults, waste drops, fixation/prison-break triggers, resolution dialog, and settings. Credited with gratitude; this monorepo package extends that work.
 
+## [2.0.2]
+
+Player-facing version **2.0.2** (`About.xml` `modVersion`). Stamp `nemesis2-cleanup`. No save-format change.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one. Every patch target still resolves.
+- **Performance** — epitaph lines are built once (and again only when the language changes) instead of every frame while the dossier or epitaph archive is open. The hunt lord's 60- and 250-tick updates are offset by the lord's id, so two nemesis raids never update on the same tick. The comms console option checks whether any hunt exists before the reachability check, so right-clicking a console with no hunt costs nothing.
+- **Cleanup** — removed unused parameters (resolution dialog, armor gift, shuttle check, debug "fire next action") and the debug copy of the hunt-for-faction check.
+
 ## [2.0.1]
 
 Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `nemesis2-net10` (unchanged). No save-format change.

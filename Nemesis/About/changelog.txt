@@ -1,3 +1,14 @@
+2.0.2
+[h1]Nemesis — 2.0.2[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Performance[/b] — the dossier no longer rebuilds epitaph text every frame, and two nemesis raids no longer update on the same tick.
+[/list]
+
+[i]Build stamp (Player.log): nemesis2-cleanup[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/nemesis.md[/i][/i]
+
 2.0.1
 [h1]Nemesis — 2.0.1[/h1]
 [b]Fixed[/b]

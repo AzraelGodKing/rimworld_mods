@@ -101,7 +101,7 @@ namespace Stormproof
             for (int i = 0; i < dampeners.Count; i++)
             {
                 CompEmpDampener d = dampeners[i];
-                if (!d.Active)
+                if (!d.Active || !view.ExpandedBy(Mathf.CeilToInt(d.Props.protectRadius)).Contains(d.parent.Position))
                 {
                     continue;
                 }
