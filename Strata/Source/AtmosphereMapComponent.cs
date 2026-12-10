@@ -163,17 +163,24 @@ namespace Strata
         private int plantBatchCursor;
         private int pawnAffectCooldown;
         private bool cellDensityDirty = true;
+        // Gas moved since the overlay planes were last filled.
+        private bool overlayStale = true;
         private int outdoorVentCacheCycle = -1;
         private readonly HashSet<int> outdoorVentRoomIds = new HashSet<int>();
         private readonly HashSet<int> outdoorVentDirectRoomIds = new HashSet<int>();
+        private int ventilatedRoomCycle = -1;
+        private readonly Dictionary<int, bool> ventilatedByRoom = new Dictionary<int, bool>();
 
         private static List<StrataGasDef> gasesCached;
 
         public static List<StrataGasDef> Gases =>
             gasesCached ??= DefDatabase<StrataGasDef>.AllDefsListForReading;
 
+        internal readonly RoomBorderOpenings BorderOpenings;
+
         public AtmosphereMapComponent(Map map) : base(map)
         {
+            BorderOpenings = new RoomBorderOpenings(map);
         }
 
         public override void FinalizeInit()
@@ -823,22 +830,22 @@ namespace Strata
 
         private void FinishAtmosphereCycle()
         {
-            if (!NeedsCellDensityRebuild() || ShouldSkipOverlayRebuild())
+            if (NeedsCellDensityRebuild() && cellDensityDirty)
             {
-                MaybeAffectPawns();
-                MaybeThrowMotes();
-                return;
+                // The per-cell planes only feed the gas overlay. Filling them
+                // walks every room cell and bakes a colour for every map cell,
+                // so it waits until the overlay is on screen for this map.
+                if (Patch_GasOverlay.ShowGasOverlay && !ShouldSkipOverlayRebuild())
+                {
+                    RebuildCellDensity();
+                    overlayStale = false;
+                }
+                else
+                {
+                    overlayStale = true;
+                }
+                cellDensityDirty = false;
             }
-
-            if (!cellDensityDirty && Find.CurrentMap != map)
-            {
-                MaybeAffectPawns();
-                MaybeThrowMotes();
-                return;
-            }
-
-            RebuildCellDensity();
-            cellDensityDirty = false;
             MaybeAffectPawns();
             MaybeThrowMotes();
         }
@@ -1100,7 +1107,7 @@ namespace Strata
                 return;
             }
             RefreshOutdoorVentCache();
-            var countedDoors = new HashSet<Building>();
+            bool ambientLocked = AtmosphericMix.ForcesAmbientInEnclosedRooms(map);
             foreach (int id in SnapshotCloudKeys())
             {
                 if (!clouds.TryGetValue(id, out Cloud c))
@@ -1112,45 +1119,29 @@ namespace Strata
                 {
                     continue;
                 }
-                countedDoors.Clear();
+                // Surface and upper decks reset every room's air to the
+                // outdoor mix each cycle, so a room with no pollutants has
+                // nothing to push: whatever it sent would be overwritten.
+                // Gassy neighbours still push into it from their own turn.
+                if (ambientLocked && !HasPollutant(c))
+                {
+                    continue;
+                }
                 bool changed = false;
                 bool hasOutdoorWallVent = false;
                 // Doors are their own one-cell "doorway room" and never show
-                // up in the room's Regions - walk the border cells instead.
-                // Vanilla wall vents flow gas the same way they flow heat.
-                foreach (IntVec3 borderCell in room.BorderCellsCached)
+                // up in the room's Regions: the room's border openings list
+                // them. Vanilla wall vents flow gas the same way they flow heat.
+                RoomBorderOpenings.Opening[] openings = BorderOpenings.For(room);
+                for (int i = 0; i < openings.Length; i++)
                 {
-                    if (!borderCell.InBounds(map))
+                    RoomBorderOpenings.Opening o = openings[i];
+                    if (o.Sealed || !o.IsOpenNow)
                     {
                         continue;
                     }
-                    if (CellHasSealedGasAirlock(borderCell))
-                    {
-                        continue;
-                    }
-                    Building opening = null;
-                    bool isVent = false;
-                    Building_Door door = borderCell.GetDoor(map);
-                    if (door != null)
-                    {
-                        if (door.Open)
-                        {
-                            opening = door;
-                        }
-                    }
-                    else
-                    {
-                        Building vent = SmokeVentUtility.FindOpenVentAt(map, borderCell);
-                        if (vent != null)
-                        {
-                            opening = vent;
-                            isVent = true;
-                        }
-                    }
-                    if (opening == null || !countedDoors.Add(opening))
-                    {
-                        continue;
-                    }
+                    Building opening = o.building;
+                    bool isVent = !o.isDoor;
                     Room neighbor = null;
                     bool exterior = false;
                     if (isVent)
@@ -1253,6 +1244,20 @@ namespace Strata
             }
         }
 
+        private static bool HasPollutant(Cloud c)
+        {
+            List<StrataGasDef> gases = Gases;
+            for (int i = 0; i < gases.Count; i++)
+            {
+                StrataGasDef gas = gases[i];
+                if (c.density[gas.index] > 0f && AtmosphericMix.IsPollutantGas(gas))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private void RefreshOutdoorVentCache()
         {
             int cycle = Find.TickManager.TicksGame / Mathf.Max(AtmosphereCycleInterval(), 1);
@@ -1292,8 +1297,26 @@ namespace Strata
             {
                 return true;
             }
+            // Asked for every breath and inflow; the answer only moves when
+            // doors, vents or fans change, so hold it for the cycle like the
+            // outdoor-vent cluster above.
+            if (ventilatedRoomCycle != outdoorVentCacheCycle)
+            {
+                ventilatedRoomCycle = outdoorVentCacheCycle;
+                ventilatedByRoom.Clear();
+            }
+            if (!ventilatedByRoom.TryGetValue(room.ID, out bool ventilated))
+            {
+                ventilated = RoomIsProperlyVentilatedUncached(room);
+                ventilatedByRoom[room.ID] = ventilated;
+            }
+            return ventilated;
+        }
+
+        private bool RoomIsProperlyVentilatedUncached(Room room)
+        {
             if (room.OpenRoofCount > 0 || SmokeVentUtility.RoomHasOpenExteriorDoor(room)
-                || RoomHasOutdoorWallVent(room))
+                || SmokeVentUtility.HasOutdoorWallVent(room))
             {
                 return true;
             }
@@ -1380,25 +1403,6 @@ namespace Strata
             return boost;
         }
 
-        private bool RoomHasOutdoorWallVent(Room room)
-        {
-            Map roomMap = room.Map;
-            foreach (IntVec3 cell in room.BorderCellsCached)
-            {
-                if (!cell.InBounds(roomMap))
-                {
-                    continue;
-                }
-                // Includes non-edifice wall-mounted vents (e.g. VTE_WallMountedVent).
-                Building vent = SmokeVentUtility.FindOpenVentAt(roomMap, cell);
-                if (vent != null && SmokeVentUtility.VentLeadsOutdoors(vent, room))
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
         private bool RoomHasOpenShaftUp(Room room)
         {
             foreach (Thing thing in map.listerThings.ThingsInGroup(ThingRequestGroup.MapPortal))
@@ -1424,13 +1428,20 @@ namespace Strata
         public override void MapComponentUpdate()
         {
             base.MapComponentUpdate();
-            if (!Patch_GasOverlay.ShowGasOverlay || cellDensity == null || clouds.Count == 0)
+            if (!Patch_GasOverlay.ShowGasOverlay || clouds.Count == 0)
             {
                 return;
             }
             if (!StrataMapViewUtility.IsColonyMapView() || Find.CurrentMap != map)
             {
                 return;
+            }
+            if (overlayStale || cellDensity == null)
+            {
+                // Overlay just turned on (or the map was switched to): catch
+                // up on the gas that moved while nobody was looking.
+                RebuildCellDensity();
+                overlayStale = false;
             }
 #if RIMWORLD_1_7
             gasTexture ??= new StrataMapTexture(StrataShaders17.GasOverlay, new Color(1f, 1f, 1f, 0.55f));

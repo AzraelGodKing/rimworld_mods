@@ -58,15 +58,21 @@ namespace Strata
             {
                 return true;
             }
-            Map map = room.Map;
-            foreach (IntVec3 cell in room.BorderCellsCached)
+            return HasOutdoorWallVent(room);
+        }
+
+        // An open wall vent on the room's border whose far side is open air.
+        public static bool HasOutdoorWallVent(Room room)
+        {
+            RoomBorderOpenings.Opening[] openings = RoomBorderOpenings.Of(room.Map)?.For(room);
+            if (openings == null)
             {
-                if (!cell.InBounds(map))
-                {
-                    continue;
-                }
-                Building vent = FindOpenVentAt(map, cell);
-                if (vent != null && VentLeadsOutdoors(vent, room))
+                return false;
+            }
+            for (int i = 0; i < openings.Length; i++)
+            {
+                RoomBorderOpenings.Opening o = openings[i];
+                if (!o.isDoor && o.building.Spawned && VentLeadsOutdoors(o.building, room))
                 {
                     return true;
                 }
@@ -129,19 +135,20 @@ namespace Strata
             {
                 yield break;
             }
-            HashSet<Building> counted = new HashSet<Building>();
-            foreach (IntVec3 borderCell in room.BorderCellsCached)
+            RoomBorderOpenings.Opening[] openings = RoomBorderOpenings.Of(map)?.For(room);
+            if (openings == null)
             {
-                if (!borderCell.InBounds(map) || borderIsSealed?.Invoke(borderCell) == true)
+                yield break;
+            }
+            for (int i = 0; i < openings.Length; i++)
+            {
+                RoomBorderOpenings.Opening o = openings[i];
+                if (o.isDoor || !o.IsOpenNow || borderIsSealed?.Invoke(o.cell) == true
+                    || VentLeadsOutdoors(o.building, room))
                 {
                     continue;
                 }
-                Building vent = FindOpenVentAt(map, borderCell);
-                if (vent == null || !counted.Add(vent) || VentLeadsOutdoors(vent, room))
-                {
-                    continue;
-                }
-                Room exhaustRoom = ExhaustRoom(vent);
+                Room exhaustRoom = ExhaustRoom(o.building);
                 if (exhaustRoom != null && exhaustRoom != room && !exhaustRoom.IsDoorway
                     && !exhaustRoom.UsesOutdoorTemperature && exhaustRoom.CellCount > 0)
                 {
@@ -157,18 +164,19 @@ namespace Strata
             {
                 yield break;
             }
-            HashSet<Building> counted = new HashSet<Building>();
-            foreach (IntVec3 borderCell in room.BorderCellsCached)
+            RoomBorderOpenings.Opening[] openings = RoomBorderOpenings.Of(map)?.For(room);
+            if (openings == null)
             {
-                if (!borderCell.InBounds(map) || borderIsSealed?.Invoke(borderCell) == true)
+                yield break;
+            }
+            for (int i = 0; i < openings.Length; i++)
+            {
+                RoomBorderOpenings.Opening o = openings[i];
+                if (!o.isDoor || !o.IsOpenNow || borderIsSealed?.Invoke(o.cell) == true)
                 {
                     continue;
                 }
-                Building_Door door = borderCell.GetDoor(map);
-                if (door == null || !door.Open || !counted.Add(door))
-                {
-                    continue;
-                }
+                Building door = o.building;
                 Room neighbor = null;
                 bool exterior = false;
                 foreach (IntVec3 dir in GenAdj.CardinalDirections)
@@ -210,29 +218,20 @@ namespace Strata
             }
             Map map = room.Map;
             int doors = 0;
-            HashSet<Building> counted = new HashSet<Building>();
-            foreach (IntVec3 cell in room.BorderCellsCached)
+            RoomBorderOpenings.Opening[] openings = RoomBorderOpenings.Of(map)?.For(room);
+            if (openings == null)
             {
-                if (!cell.InBounds(map))
-                {
-                    continue;
-                }
-                Building_Door door = cell.GetDoor(map);
-                if (door == null || !door.Open || !counted.Add(door))
-                {
-                    continue;
-                }
-                if (DoorLeadsOutdoors(door, room))
+                return 0f;
+            }
+            for (int i = 0; i < openings.Length; i++)
+            {
+                RoomBorderOpenings.Opening o = openings[i];
+                if (o.isDoor && o.IsOpenNow && OpeningLeadsOutdoors(o.building, room))
                 {
                     doors++;
                 }
             }
             return Mathf.Min(doors * DoorVentPerOpenExterior, MaxDoorVentBonus);
-        }
-
-        public static bool DoorLeadsOutdoors(Building_Door door, Room from)
-        {
-            return OpeningLeadsOutdoors(door, from);
         }
 
         // Whether the far side of a wall opening (door or vent) is open air.
@@ -286,36 +285,35 @@ namespace Strata
         // same path temperature does.
         public static bool IsOpenVent(Building building)
         {
-            if (building == null || building.TryGetComp<CompFlickable>()?.SwitchIsOn == false)
+            return IsVentLike(building) && building.TryGetComp<CompFlickable>()?.SwitchIsOn != false;
+        }
+
+        private static readonly Dictionary<ThingDef, bool> ventLikeByDef = new Dictionary<ThingDef, bool>();
+
+        // A vanilla wall vent or a wall-mounted vent from another mod, on or
+        // off. Cached per def: the name match used to run for every wall on
+        // every room border, every cycle.
+        public static bool IsVentLike(Building building)
+        {
+            if (building == null)
             {
                 return false;
             }
-            return building is Building_Vent || LooksLikeWallVent(building.def);
-        }
-
-        // Wall-mounted vents (VTE_WallMountedVent) sit on a wall with
-        // isEdifice=false, so GetEdifice returns the Wall. Scan the cell's
-        // things as well so surface rooms vented that way count as ventilated.
-        public static Building FindOpenVentAt(Map map, IntVec3 cell)
-        {
-            if (map == null || !cell.InBounds(map))
+            if (building is Building_Vent)
             {
-                return null;
+                return true;
             }
-            Building edifice = cell.GetEdifice(map);
-            if (IsOpenVent(edifice))
+            ThingDef def = building.def;
+            if (def == null)
             {
-                return edifice;
+                return false;
             }
-            List<Thing> things = map.thingGrid.ThingsListAtFast(cell);
-            for (int i = 0; i < things.Count; i++)
+            if (!ventLikeByDef.TryGetValue(def, out bool result))
             {
-                if (things[i] is Building building && building != edifice && IsOpenVent(building))
-                {
-                    return building;
-                }
+                result = LooksLikeWallVent(def);
+                ventLikeByDef[def] = result;
             }
-            return null;
+            return result;
         }
 
         public static bool LooksLikeWallVent(ThingDef def)
