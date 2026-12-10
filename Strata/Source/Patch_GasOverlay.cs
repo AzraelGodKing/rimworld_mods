@@ -5,6 +5,7 @@ namespace Strata
 {
     // Play-settings toggle for the Strata gas overlay: tinted room fill plus
     // a per-room mix readout (O₂, CO₂, smoke, deep gas, … as ratios).
+    [StaticConstructorOnStartup]
     public static class Patch_GasOverlay
     {
         public static bool ShowGasOverlay;

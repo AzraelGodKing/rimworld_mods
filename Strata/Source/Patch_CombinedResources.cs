@@ -287,6 +287,7 @@ namespace Strata
     }
 
     // Play-settings toggle for the combined readout, next to the smoke toggle.
+    [StaticConstructorOnStartup]
     public static class Patch_CombinedResourcesToggle
     {
         private static Texture2D icon;

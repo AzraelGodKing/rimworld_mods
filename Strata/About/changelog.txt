@@ -1,3 +1,10 @@
+5.0.1
+[h1]Strata — 5.0.1[/h1]
+[b]Fixed[/b]
+[list]
+[*] No more "probably needs a StaticConstructorOnStartup attribute" warnings at startup for the support overlay, gas overlay and combined resources toggles.
+[/list]
+
 5.0.0
 [h1]Strata — 5.0.0[/h1]
 [b]New: air that works like Atmosphere Overhaul's (without needing it)[/b]

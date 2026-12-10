@@ -5,6 +5,7 @@ using Verse;
 
 namespace Strata
 {
+    [StaticConstructorOnStartup]
     public static class Patch_SupportOverlay
     {
         public static bool ShowSupportOverlay;
