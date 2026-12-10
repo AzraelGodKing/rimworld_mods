@@ -1,3 +1,24 @@
+4.5.0
+[h1]Strata — 4.5.0[/h1]
+[b]Added[/b]
+[list]
+[*] [b]Game gases between levels[/b] — the game's own blind smoke and rot stink now drift up open stairs and shafts to the level above, and tox gas sinks to the level below. A rotting freezer downstairs will reach the colony above unless you seal the stairs.
+[*] [b]Fans and filters work on game gases[/b] — exhaust fans blow nearby tox gas, rot stink and blind smoke out through their exhaust side. The spore filter also takes rot stink out of the air near it, and the black-damp scrubber clears tox gas.
+[*] Turn it off in Mod options > Strata > Atmosphere ("Game gases between levels"). It works even with Strata's own gas simulation off.
+[/list]
+[b]Fixed[/b]
+[list]
+[*] [b]Gas airlocks hold game gases[/b] — a switched-on gas airlock now stops tox gas and rot stink, not only Strata's gases.
+[/list]
+[b]Changed[/b]
+[list]
+[*] [b]Faster gas simulation[/b] — with Strata's gases on, each room's doors and vents are found once instead of every second, and the gas overlay's map is only built while the overlay is showing.
+[*] [b]Performance timing[/b] — the Diagnostics timer now lists each step of the gas simulation separately.
+[/list]
+
+[i]Build stamp (Player.log): vanilla-gas-v1[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/strata.md[/i]
+
 4.4.1
 [h1]Strata — 4.4.1[/h1]
 [b]Changed[/b]

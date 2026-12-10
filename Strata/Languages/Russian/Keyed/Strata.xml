@@ -90,6 +90,8 @@
   <Strata_Settings_SmokeSeverity>Сила отравления дымом: {0} (как быстро густой дым вредит пешкам)</Strata_Settings_SmokeSeverity>
   <Strata_Settings_UndergroundGas>Подземный газ</Strata_Settings_UndergroundGas>
   <Strata_Settings_UndergroundGasDesc>Газовые угрозы глубин: при копке могут вскрыться карманы зловонного глубинного газа, возможны руины. Запечатанные лестницы всё равно содержат газ.</Strata_Settings_UndergroundGasDesc>
+  <Strata_Settings_VanillaGasBridge>Игровые газы между уровнями</Strata_Settings_VanillaGasBridge>
+  <Strata_Settings_VanillaGasBridgeDesc>Обычный дым и трупный смрад поднимаются по открытым лестницам и шахтам на уровень выше, а токсичный газ опускается на уровень ниже. Вытяжные вентиляторы выдувают их, некоторые фильтры очищают. Запечатанные лестницы и газовые шлюзы их задерживают. Работает даже с выключенной газовой симуляцией Strata и почти ничего не стоит.</Strata_Settings_VanillaGasBridgeDesc>
   <Strata_Settings_DeepBreathing>Дыхание на глубоких уровнях</Strata_Settings_DeepBreathing>
   <Strata_Settings_NaturalGases>Природные газы</Strata_Settings_NaturalGases>
   <Strata_Settings_NaturalGasesDesc>Опциональное дыхание атмосферы (N₂, O₂, Ar, CO₂). Поверхность и палубы A+ остаются безопасными (фиксация среды). Герметичные комнаты B1+: поселенцы потребляют O₂ / выдыхают CO₂; растения — наоборот; без вентиляции, насосов или шахт — гипоксия. Выкл. = полностью пригодный воздух без симуляции O₂.</Strata_Settings_NaturalGasesDesc>

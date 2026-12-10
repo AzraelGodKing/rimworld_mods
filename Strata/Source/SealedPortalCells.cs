@@ -6,8 +6,9 @@ namespace Strata
 {
     // GasGrid.GasCanMoveTo runs for every cell gas tries to spread into, so the
     // sealed-portal check must not walk the cell's things. Each map keeps the
-    // cells covered by sealed Strata portals, rebuilt only when portal topology
-    // (LevelGraph.Epoch) or any seal (SealVersion) changes.
+    // cells covered by sealed Strata portals and switched-on gas airlocks,
+    // rebuilt only when portal topology (LevelGraph.Epoch) or any seal
+    // (SealVersion) changes.
     public static class SealedPortalCells
     {
         private sealed class Entry
@@ -64,12 +65,31 @@ namespace Strata
                 {
                     continue;
                 }
-                foreach (IntVec3 c in portal.OccupiedRect())
+                AddCells(map, entry, portal);
+            }
+            // A gas airlock is pass-through, so vanilla gas would drift across
+            // it like an open doorway. On, it holds vanilla gas the same way it
+            // holds Strata's.
+            AtmosphereMapComponent atmosphere = map.GetComponent<AtmosphereMapComponent>();
+            if (atmosphere != null)
+            {
+                foreach (CompGasAirlock seal in atmosphere.GasSeals)
                 {
-                    if (c.InBounds(map))
+                    if (seal.parent.Spawned && seal.IsSealed)
                     {
-                        entry.cells.Add(map.cellIndices.CellToIndex(c));
+                        AddCells(map, entry, seal.parent);
                     }
+                }
+            }
+        }
+
+        private static void AddCells(Map map, Entry entry, Thing thing)
+        {
+            foreach (IntVec3 c in thing.OccupiedRect())
+            {
+                if (c.InBounds(map))
+                {
+                    entry.cells.Add(map.cellIndices.CellToIndex(c));
                 }
             }
         }

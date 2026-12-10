@@ -35,10 +35,10 @@
   <Strata_MethaneFlare.description>电动火炬。在火把替你引爆之前烧掉密封房间里的轻质矿井气。还想开采的气囊别靠太近。</Strata_MethaneFlare.description>
 
   <Strata_BlackDampScrubber.label>黑潮洗涤器</Strata_BlackDampScrubber.label>
-  <Strata_BlackDampScrubber.description>抽出密封房间里的死黑潮，再计量补一点氧气。气体火灾之后，或空气已经停住的淹水坑。</Strata_BlackDampScrubber.description>
+  <Strata_BlackDampScrubber.description>抽出密封房间里的死黑潮，再计量补一点氧气。气体火灾之后，或空气已经停住的淹水坑。也能清除附近的毒气。</Strata_BlackDampScrubber.description>
 
   <Strata_SporeFilter.label>孢子过滤器</Strata_SporeFilter.label>
-  <Strata_SporeFilter.description>布和炭。滤掉密封房间里的真菌孢子。农场和迷宫清理一起用，肺才能熬得住。</Strata_SporeFilter.description>
+  <Strata_SporeFilter.description>布和炭。滤掉密封房间里的真菌孢子。农场和迷宫清理一起用，肺才能熬得住。炭也会吸走附近空气里的腐臭。</Strata_SporeFilter.description>
 
   <Strata_SteamCondenser.label>蒸汽冷凝器</Strata_SteamCondenser.label>
   <Strata_SteamCondenser.description>冷却板。间歇泉室或火山迷宫的蒸汽碰上就凝成水，而不是灼热雾。</Strata_SteamCondenser.description>

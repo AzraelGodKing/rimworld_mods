@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -14,6 +15,10 @@ namespace Strata
 
         // Optional O₂ top-up while scrubbing (black-damp scrubbers restore air).
         public float restoreOxygenPerCycle;
+
+        // The game's own gases this filter also clears from the cells around
+        // it (see VanillaGasBridge).
+        public List<GasType> vanillaGases;
 
         public CompProperties_GasScrubber()
         {
