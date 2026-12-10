@@ -1,3 +1,10 @@
+2.0.2
+[h1]Niceties — 2.0.2[/h1]
+[b]Fixed[/b]
+[list]
+[*] The enclosure overlay on selected building frames works again. Its patch pointed at a method frames do not declare, so it never applied and logged an error at startup.
+[/list]
+
 2.0.1
 [h1]Niceties — 2.0.1[/h1]
 [b]Changed[/b]
