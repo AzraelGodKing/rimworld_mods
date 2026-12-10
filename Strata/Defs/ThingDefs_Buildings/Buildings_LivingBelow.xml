@@ -506,7 +506,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Strata_BlackDampScrubber</defName>
     <label>black-damp scrubber</label>
-    <description>Pulls dead black damp out of a sealed room and meters a little oxygen back. After a gas fire, or a flooded pit where the air just stopped.</description>
+    <description>Pulls dead black damp out of a sealed room and meters a little oxygen back. After a gas fire, or a flooded pit where the air just stopped. Also clears tox gas near it.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Strata/Buildings/CO2Pump</texPath>
@@ -542,6 +542,9 @@
         <gas>Strata_BlackDamp</gas>
         <scrubPerCycle>0.010</scrubPerCycle>
         <restoreOxygenPerCycle>0.004</restoreOxygenPerCycle>
+        <vanillaGases>
+          <li>ToxGas</li>
+        </vanillaGases>
         <requiresPower>true</requiresPower>
       </li>
     </comps>
@@ -557,7 +560,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Strata_SporeFilter</defName>
     <label>spore filter</label>
-    <description>Cloth and charcoal. Scrubs fungal spores out of a sealed room. Run it with the farms and the warren jobs if you want lungs that last.</description>
+    <description>Cloth and charcoal. Scrubs fungal spores out of a sealed room. Run it with the farms and the warren jobs if you want lungs that last. The charcoal takes rot stink out of the air near it too.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Strata/Buildings/LimeScrubber</texPath>
@@ -591,6 +594,9 @@
       <li Class="Strata.CompProperties_GasScrubber">
         <gas>Strata_Spores</gas>
         <scrubPerCycle>0.009</scrubPerCycle>
+        <vanillaGases>
+          <li>RotStink</li>
+        </vanillaGases>
         <requiresPower>true</requiresPower>
       </li>
     </comps>

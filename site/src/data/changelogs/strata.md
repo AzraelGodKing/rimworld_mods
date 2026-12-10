@@ -1,9 +1,29 @@
 # Changelog
 
 Player-facing release notes for Strata (Steam Workshop style).
-**Version:** `4.4.1` in `About.xml` `modVersion`. Player.log: `[Strata] v4.4.1 loaded from ... (modified ...); strata-cleanup-v1.` via `ModVersionLog.Write`.
+**Version:** `4.5.0` in `About.xml` `modVersion`. Player.log: `[Strata] v4.5.0 loaded from ... (modified ...); vanilla-gas-v1.` via `ModVersionLog.Write`.
 
-**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `strata-cleanup-v1` in `StrataBuildInfo.BuildStamp`.
+**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `vanilla-gas-v1` in `StrataBuildInfo.BuildStamp`.
+
+## [4.5.0]
+
+Player-facing version **4.5.0** (`About.xml` `modVersion`). Stamp `vanilla-gas-v1`. No save-format change. New setting `vanillaGasBridge` (default on, off in the Performance preset).
+
+### Added
+- **Game gases between levels** (`VanillaGasBridge`): every 60 ticks, from the lower map of each unsealed Strata link (dig landing to its entrance, tower to its landing), 30% of the blind smoke and rot stink in the cells within 1.5 of the lower portal moves to the upper portal cell (`GasGrid.AddGas` with overflow), and 30% of the tox gas around the upper portal moves down. Deadlife dust is left alone: only the game's own spawn call records whose dead it raises. Runs whether or not Strata's own gases are on.
+- **Fans on game gases**: an active `CompExhaustVent` takes `ventPower` of each game gas in its intake room within 4.9 cells of the intake and drops it on the exhaust cell, or discards it when the exhaust side is open air or a duct that reaches it.
+- **Filters on game gases**: `CompProperties_GasScrubber.vanillaGases` (list of `GasType`). Spore filter clears rot stink, black-damp scrubber clears tox gas, within 4.9 cells, `scrubPerCycle` x 25 per run.
+
+### Fixed
+- **Gas airlocks and game gases**: the airlock is pass-through, so vanilla gas crossed it even when sealed. `SealedPortalCells` now also holds switched-on airlock cells, so `Patch_GasCanMoveTo` blocks them. Airlocks bump the seal version on spawn, despawn and flick.
+
+### Changed
+- **Performance: room border openings** (`RoomBorderOpenings`): doors, wall vents and airlocks on each room's border are found once per room ID (new rooms get new IDs; door/vent/airlock spawns bump an epoch) instead of walking every border cell in door flow, the outdoor-vent cluster and every ventilation check. Open/flick/seal state is still read live. Wall-vent name matching is cached per def.
+- **Performance: ventilation per cycle**: `RoomIsProperlyVentilated` (asked per breath and per inflow) is held for the cycle.
+- **Performance: ambient levels**: on the surface and upper decks, rooms with no pollutant skip door flow; their air is reset to the outdoor mix each cycle anyway.
+- **Performance: overlay planes**: the per-cell density planes and overlay colours are filled only while the gas overlay is on for that map, and caught up when it is turned on. Before, the viewed map refilled them every cycle.
+- **Performance timing**: the probe also times each atmosphere step (`RunAtmospherePrep`, `ProcessDoorFlow`, `AffectPawns`, `SmokeRiseUtility.ProcessMap`, and so on).
+- **Cleanup**: removed `SmokeVentUtility.FindOpenVentAt` and `DoorLeadsOutdoors`, which nothing uses now.
 
 ## [4.4.1]
 

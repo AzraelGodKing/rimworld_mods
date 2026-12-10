@@ -21,6 +21,7 @@ namespace Strata
             public bool naturalGases;
             public bool pollutantGases;
             public bool gasEvents;
+            public bool vanillaGasBridge;
             public bool gasOverlayRoomLabels;
             public AtmosphereQualityLevel atmosphereQuality;
             public bool offThreadAtmosphere;
@@ -47,6 +48,7 @@ namespace Strata
                     balanced.naturalGases = false;
                     balanced.pollutantGases = false;
                     balanced.gasEvents = false;
+                    balanced.vanillaGasBridge = false;
                     balanced.gasOverlayRoomLabels = false;
                     balanced.atmosphereQuality = AtmosphereQualityLevel.Low;
                     balanced.offThreadAtmosphere = true;
@@ -82,6 +84,7 @@ namespace Strata
                 naturalGases = s.naturalGasesEnabled,
                 pollutantGases = s.pollutantGasesEnabled,
                 gasEvents = s.gasEventsEnabled,
+                vanillaGasBridge = s.vanillaGasBridge,
                 gasOverlayRoomLabels = s.gasOverlayRoomLabels,
                 atmosphereQuality = s.atmosphereQuality,
                 offThreadAtmosphere = s.offThreadAtmosphere,
@@ -107,6 +110,7 @@ namespace Strata
             s.naturalGasesEnabled = v.naturalGases;
             s.pollutantGasesEnabled = v.pollutantGases;
             s.gasEventsEnabled = v.gasEvents;
+            s.vanillaGasBridge = v.vanillaGasBridge;
             s.gasOverlayRoomLabels = v.gasOverlayRoomLabels;
             s.atmosphereQuality = v.atmosphereQuality;
             s.offThreadAtmosphere = v.offThreadAtmosphere;

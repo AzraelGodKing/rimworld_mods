@@ -216,7 +216,7 @@ namespace Strata
             return Mathf.Max(count, 1);
         }
 
-        private static MapPortal FindLinkedLanding(Building_StairsDown entrance, Map otherMap)
+        internal static MapPortal FindLinkedLanding(Building_StairsDown entrance, Map otherMap)
         {
             foreach (Thing thing in otherMap.listerThings.ThingsInGroup(ThingRequestGroup.MapPortal))
             {

@@ -91,6 +91,8 @@
   <Strata_Settings_SmokeSeverity>吸入烟雾严重度：{0}（浓烟对单位造成伤害的速度）</Strata_Settings_SmokeSeverity>
   <Strata_Settings_UndergroundGas>地下气体</Strata_Settings_UndergroundGas>
   <Strata_Settings_UndergroundGasDesc>深层气体危险：挖掘可能打穿恶臭深层气囊，也可能出现沉没废墟遗址。密封楼梯井无论此设置如何都含有气体。</Strata_Settings_UndergroundGasDesc>
+  <Strata_Settings_VanillaGasBridge>游戏原版气体跨层</Strata_Settings_VanillaGasBridge>
+  <Strata_Settings_VanillaGasBridgeDesc>游戏自带的致盲烟雾和腐臭会顺着敞开的楼梯和竖井飘到上一层，毒气则沉到下一层。排气扇能把它们吹走，部分过滤器能把它们清掉。密封楼梯和气闸会把它们挡住。即使关闭 Strata 的气体模拟也会生效，开销很小。</Strata_Settings_VanillaGasBridgeDesc>
   <Strata_Settings_DeepBreathing>深层呼吸</Strata_Settings_DeepBreathing>
   <Strata_Settings_NaturalGases>天然气体</Strata_Settings_NaturalGases>
   <Strata_Settings_NaturalGasesDesc>可选的大气呼吸（N₂、O₂、Ar、CO₂）。地表与 A+ 房间保持安全（环境锁定）。B1+ 密封房间：殖民者消耗 O₂ / 呼出 CO₂；植物相反；无通风、泵或竖井时会缺氧。关闭 = 完全可呼吸，无 O₂ 模拟。</Strata_Settings_NaturalGasesDesc>

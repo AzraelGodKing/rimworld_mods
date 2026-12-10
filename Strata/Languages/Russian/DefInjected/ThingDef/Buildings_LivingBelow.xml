@@ -45,11 +45,11 @@
 
   <!-- ============ Скруббер чёрного газа ============ -->
   <Strata_BlackDampScrubber.label>скруббер чёрного газа</Strata_BlackDampScrubber.label>
-  <Strata_BlackDampScrubber.description>Вытягивает мёртвый чёрный газ из герметичной комнаты и дозирует немного кислорода обратно. После газового пожара или в затопленной яме, где воздух просто остановился.</Strata_BlackDampScrubber.description>
+  <Strata_BlackDampScrubber.description>Вытягивает мёртвый чёрный газ из герметичной комнаты и дозирует немного кислорода обратно. После газового пожара или в затопленной яме, где воздух просто остановился. Также убирает токсичный газ рядом с собой.</Strata_BlackDampScrubber.description>
 
   <!-- ============ Споровый фильтр ============ -->
   <Strata_SporeFilter.label>споровый фильтр</Strata_SporeFilter.label>
-  <Strata_SporeFilter.description>Ткань и уголь. Снимает грибковые споры из герметичной комнаты. С фермами и зачисткой лабиринтов — если лёгкие должны продержаться.</Strata_SporeFilter.description>
+  <Strata_SporeFilter.description>Ткань и уголь. Снимает грибковые споры из герметичной комнаты. С фермами и зачисткой лабиринтов — если лёгкие должны продержаться. Уголь также вытягивает трупный смрад из воздуха рядом.</Strata_SporeFilter.description>
 
   <!-- ============ Паровой конденсатор ============ -->
   <Strata_SteamCondenser.label>паровой конденсатор</Strata_SteamCondenser.label>

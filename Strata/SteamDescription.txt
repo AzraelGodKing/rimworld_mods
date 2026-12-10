@@ -57,6 +57,7 @@ Pawns, turrets, and mortars can fire through open shafts and sky holes. Auto-eng
 [list]
 [*] Stairwells exchange temperature — heat rises fast, cold pools below
 [*] Buoyant gases rise through open shafts; heavy gases sink
+[*] The game's own smoke and rot stink rise to the level above, tox gas sinks below; fans and filters clear them, sealed stairs and gas airlocks hold them
 [*] Optional atmosphere sim (gases default [b]off[/b] for performance): smoke, deep gas, O₂ / CO₂ in sealed rooms
 [*] Oxygen pumps, scrubbers, shaft exchangers, canary cages, gas overlay
 [/list]

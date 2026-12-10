@@ -28,11 +28,22 @@ namespace Strata
         {
             base.PostSpawnSetup(respawningAfterLoad);
             parent.Map.GetComponent<AtmosphereMapComponent>()?.GasSeals.Add(this);
+            SealedPortalCells.Notify_SealChanged();
+        }
+
+        public override void ReceiveCompSignal(string signal)
+        {
+            base.ReceiveCompSignal(signal);
+            if (signal == CompFlickable.FlickedOnSignal || signal == CompFlickable.FlickedOffSignal)
+            {
+                SealedPortalCells.Notify_SealChanged();
+            }
         }
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
         {
             map.GetComponent<AtmosphereMapComponent>()?.GasSeals.Remove(this);
+            SealedPortalCells.Notify_SealChanged();
             base.PostDeSpawn(map, mode);
         }
 

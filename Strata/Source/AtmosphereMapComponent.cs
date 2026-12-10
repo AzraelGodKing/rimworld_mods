@@ -505,6 +505,8 @@ namespace Strata
 
         private void MapComponentTickInner()
         {
+            VanillaGasBridge.Tick(this);
+
             bool breathing = BreathingActive();
             if (breathing && !wasBreathingActive)
             {
