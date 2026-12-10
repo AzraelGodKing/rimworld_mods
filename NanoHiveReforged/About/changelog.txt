@@ -1,3 +1,10 @@
+2.0.2
+[h1]NanoHive Reforged — 2.0.2[/h1]
+[b]Fixed[/b]
+[list]
+[*] The "Only stored items" toggle icon now uses the game's own forbid icon, so there is no "Could not load Texture2D at UI/Commands/ForbidOff" error at startup.
+[/list]
+
 2.0.1
 [h1]NanoHive Reforged — 2.0.1[/h1]
 [b]Changed[/b]

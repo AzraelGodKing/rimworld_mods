@@ -1,3 +1,4 @@
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -16,7 +17,7 @@ namespace NanoHiveReforged
         public static readonly Texture2D Items = IconOf("ComponentIndustrial");
         public static readonly Texture2D Gear = IconOf("Apparel_FlakVest");
         public static readonly Texture2D Inventory = IconOf("MedicineIndustrial");
-        public static readonly Texture2D OnlyStored = ContentFinder<Texture2D>.Get("UI/Commands/ForbidOff");
+        public static readonly Texture2D OnlyStored = TexCommand.ForbidOff;
         public static readonly Texture2D BuildingsFirst = ContentFinder<Texture2D>.Get("UI/NanoHive/BuildingsFirst");
 
         public static Texture2D For(HiveToggle toggle)
