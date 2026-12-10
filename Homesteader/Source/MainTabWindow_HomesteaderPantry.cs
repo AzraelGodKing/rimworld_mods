@@ -35,7 +35,7 @@ namespace Homesteader
         public override void PreOpen()
         {
             base.PreOpen();
-            PantryUtility.Invalidate();
+            PantryUtility.InvalidateUi();
             PantryMakeUtility.Invalidate();
         }
 

@@ -1,3 +1,15 @@
+2.0.1
+[h1]Date Night — 2.0.1[/h1]
+[b]Changed[/b]
+[list]
+[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
+[*] [b]Fixed[/b] — Date Night's hourly upkeep (breakups, reunions, bond step-downs) only ran every 3 in-game hours; it runs hourly again.
+[*] [b]Performance[/b] — the self-lovin job checks its conditions once a second instead of every tick.
+[/list]
+
+[i]Build stamp (Player.log): datenight2-cleanup[/i]
+[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/date-night.md[/i][/i]
+
 2.0.0
 [h1]Date Night — 2.0.0[/h1]
 Date Night 2 ships for both RimWorld 1.6 and 1.7. Your 1.6 colony keeps getting every update, and the same save carries over to 1.7.

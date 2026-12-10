@@ -8,7 +8,6 @@ namespace DeepColony
     public static class RemembranceUtility
     {
         private const int TicksPerYear = 3600000; // 60 days
-        private const int CheckInterval = 2500;
 
         public static void NotifyColonistDied(Pawn victim, DamageInfo? dinfo = null, Hediff culprit = null)
         {

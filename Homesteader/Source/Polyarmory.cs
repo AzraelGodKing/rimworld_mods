@@ -8,8 +8,6 @@ namespace Homesteader
 {
     public static class PolyarmoryUtility
     {
-        public const string TraitDefName = "Homesteader_Polyarmory";
-
         public static TraitDef? Trait => HomesteaderDefOf.Homesteader_Polyarmory;
 
         public static bool HasPolyarmory(Pawn? pawn)

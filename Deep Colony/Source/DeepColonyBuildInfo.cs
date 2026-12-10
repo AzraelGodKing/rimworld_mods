@@ -4,7 +4,7 @@ namespace DeepColony
 {
     public static class DeepColonyBuildInfo
     {
-        public const string BuildStamp = "deepcolony2-net10-tabfix";
+        public const string BuildStamp = "deepcolony2-cleanup";
 
         public static void LogStartup()
         {

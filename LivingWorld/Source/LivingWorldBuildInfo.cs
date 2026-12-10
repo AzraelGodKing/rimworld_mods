@@ -6,6 +6,6 @@ namespace LivingWorld
     /// </summary>
     public static class LivingWorldBuildInfo
     {
-        public const string BuildStamp = "waylith-v1";
+        public const string BuildStamp = "lw-cleanup-v1";
     }
 }

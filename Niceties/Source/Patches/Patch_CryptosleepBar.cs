@@ -28,8 +28,6 @@ namespace Niceties
         private static string tooltip = "";
         private static Vector2 labelSize;
 
-        internal static int HiddenCount => hiddenCount;
-
         internal static void MarkDirty()
         {
             labelCount = -1;

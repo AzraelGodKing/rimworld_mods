@@ -9,7 +9,6 @@ namespace DeepColony
     public static class AnomalyOdysseyTraumaUtility
     {
         private const int IsolationDays = 5;
-        private const int IsolationCheck = 2500;
 
         // Explicit Odyssey gravship-crash incidents only — never substring "Crash"
         // (vanilla PsychicEmanatorShipPartCrash / DefoliatorShipPartCrash) (AZR-626).

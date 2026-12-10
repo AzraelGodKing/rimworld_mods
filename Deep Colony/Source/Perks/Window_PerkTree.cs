@@ -70,7 +70,7 @@ namespace DeepColony
             float y = 0f;
             foreach (var group in skillGroups)
             {
-                DrawSkillRow(viewRect.width, y, group.skill, group.perks);
+                DrawSkillRow(y, group.skill, group.perks);
                 y += RowHeight;
             }
             Widgets.EndScrollView();
@@ -108,7 +108,7 @@ namespace DeepColony
                 .ToList();
         }
 
-        private void DrawSkillRow(float rowWidth, float y, SkillDef skill, List<PerkDef> perks)
+        private void DrawSkillRow(float y, SkillDef skill, List<PerkDef> perks)
         {
             Rect skillRect = new Rect(4f, y + (RowHeight - 22f) / 2f, SkillLabelW, 22f);
             Text.Font = GameFont.Small;

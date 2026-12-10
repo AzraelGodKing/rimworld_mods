@@ -11,7 +11,6 @@ namespace DeepColony
     /// </summary>
     public static class FamilyEchoUtility
     {
-        private const int VisitInterval = 2500;
         private const int VisitCooldownTicks = 60000; // 1 day
         private const int VisitRange = 2;
         private const int DownedRange = 12;

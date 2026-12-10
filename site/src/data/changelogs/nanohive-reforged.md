@@ -2,7 +2,14 @@
 
 Detailed notes for **NanoHive Reforged** only.
 
-## [Unreleased]
+## [2.0.1]
+
+Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `nanohive2-cleanup`. No save-format change.
+
+- **RimWorld 1.7 reference** — the 1.7 DLL builds against the stable 1.7.5028 game reference instead of the 1.7.4998 unstable one.
+- **Performance** — the save's NanoHive component is looked up once per game instead of searched for every frame while a hive is being placed. The repair cycle itself was already allocation-free and spread across ticks by the rare ticker, so it is unchanged.
+
+### Also in this version (was Unreleased)
 
 - Docs: README describes per-hive `HiveConfig`; Mod Options are new-save seeds only.
 

@@ -23,7 +23,6 @@ namespace DeepColony
     {
         private const int MinDaysBetween = 10;
         private const int MaxStored = 8;
-        private const int CheckInterval = 2500;
 
         public static void GameTick()
         {

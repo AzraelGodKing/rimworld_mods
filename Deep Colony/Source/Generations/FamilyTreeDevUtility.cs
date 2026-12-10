@@ -214,8 +214,7 @@ namespace DeepColony
             }
             catch { /* World-pawn bookkeeping is best-effort. */ }
 
-            IntVec3 cell = near;
-            if (!CellFinder.TryFindRandomSpawnCellForPawnNear(near, map, out cell, 8))
+            if (!CellFinder.TryFindRandomSpawnCellForPawnNear(near, map, out IntVec3 cell, 8))
                 cell = CellFinder.RandomClosewalkCellNear(near, map, 8);
             if (!cell.IsValid)
                 cell = near.ClampInsideMap(map);

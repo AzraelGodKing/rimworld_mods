@@ -28,11 +28,12 @@ namespace DeepColony
             {
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                 {
-                    if (!TraumaUtility.HasAnyTrauma(p)) continue;
+                    // The cheap timestamp first: most colonists have no untreated trauma.
                     var comp = p.TryGetComp<Comp_DeepColony>();
                     if (comp == null) continue;
                     if (comp.untreatedTraumaSinceTick < 0) continue;
                     if (now - comp.untreatedTraumaSinceTick < IdleTicks) continue;
+                    if (!TraumaUtility.HasAnyTrauma(p)) continue;
                     idle.Add(p);
                 }
             }

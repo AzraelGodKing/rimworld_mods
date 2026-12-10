@@ -33,7 +33,7 @@ namespace Niceties
         /// <summary>True when the gender check should pass for any wearer right now.</summary>
         internal static bool AnyCutFits()
         {
-            NicetiesSimFlags s = NicetiesSim.Settings;
+            ref readonly NicetiesSimFlags s = ref NicetiesSim.Settings;
             if (!s.wearAnyGender)
             {
                 return false;

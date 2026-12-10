@@ -4,6 +4,6 @@ namespace DateNight
     // convention. Change the slug when a build changes behaviour; no Linear ids.
     public static class DateNightBuildInfo
     {
-        public const string BuildStamp = "datenight2-net10";
+        public const string BuildStamp = "datenight2-cleanup";
     }
 }

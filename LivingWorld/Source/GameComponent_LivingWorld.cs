@@ -239,11 +239,13 @@ namespace LivingWorld
             int now = Find.TickManager.TicksGame;
             LivingWorldDebugCommand.Drain();
             // Budgets only roll over per quadrum/year; an hourly check is plenty.
-            if (now % 2500 == 0)
+            // Offsets keep these off the pulse tick (a multiple of 10000) and off
+            // the road check, so they never all land on one tick.
+            if ((now + 625) % 2500 == 0)
             {
                 RefreshBudgets(now);
             }
-            if (now % 250 == 0 && now >= NextCorrectionTick)
+            if ((now + 125) % 250 == 0 && now >= NextCorrectionTick)
             {
                 LivingWorldRumour.TickCorrections(this);
                 nextCorrectionTick = -1;
