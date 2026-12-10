@@ -423,6 +423,18 @@ namespace Strata
                 return;
             }
 
+            // The pawn arrived and went straight for food, bed or joy: an
+            // undrafted errand must not pull it off the meal (it starved
+            // riding the stairs). Drop the route; the job giver can make a
+            // fresh one later.
+            if (!route.requireDrafted && route.finish != FinishMode.LayDownBed
+                && route.finish != FinishMode.EnterPortalToBedMap
+                && pawn.CurJobDef != null && NeedsBreak.IsNeedJob(pawn.CurJobDef))
+            {
+                routes.Remove(pawnId);
+                return;
+            }
+
             if (route.stage == Stage.EnterFirst)
             {
                 MapPortal ret = FindPortalAnywhere(route.returnPortalId);

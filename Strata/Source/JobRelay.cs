@@ -562,13 +562,16 @@ namespace Strata
         // A detour that came back still blocked (a wall going up on the upper
         // floor sealed the far side, say) would otherwise be retried on every
         // think pass, so the pawn rode the stairs down and up again forever.
+        // Any cell counts, not just the last one: with work blocked in two
+        // sealed-off parts of one floor (no wood for either wall), the pawn
+        // detoured to one part, then back to the other, and never ate. A real
+        // work job started since the last detour clears the record.
         private static bool TryDetour(Pawn pawn, IntVec3 cell, ThinkNode node, ref ThinkResult result)
         {
             int now = Find.TickManager?.TicksGame ?? 0;
             int mapId = pawn.Map.uniqueID;
             if (lastDetour.TryGetValue(pawn.thingIDNumber, out DetourRecord last)
                 && last.mapId == mapId
-                && last.cell == cell
                 && now - last.tick < DetourRetryTicks)
             {
                 return false;
@@ -583,6 +586,14 @@ namespace Strata
             lastDetour[pawn.thingIDNumber] = new DetourRecord { mapId = mapId, cell = cell, tick = now };
             result = new ThinkResult(detour, node, JobTag.MiscWork);
             return true;
+        }
+
+        internal static void NoteJobStarted(Pawn pawn, Job job)
+        {
+            if (job?.workGiverDef != null && lastDetour.Count > 0)
+            {
+                lastDetour.Remove(pawn.thingIDNumber);
+            }
         }
 
         private static bool JobTargetReachable(Pawn pawn, Job job)
