@@ -1,3 +1,10 @@
+1.0.2
+[h1]Living World — 1.0.2[/h1]
+[b]Fixed[/b]
+[list]
+[*] No more "probably needs a StaticConstructorOnStartup attribute" warning at startup for the world overlay toggle.
+[/list]
+
 1.0.1
 [h1]Living World — 1.0.1[/h1]
 [b]Changed[/b]
