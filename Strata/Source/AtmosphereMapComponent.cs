@@ -221,7 +221,7 @@ namespace Strata
             float d = grid.At(pawn.Position, idx);
             if (idx == StrataAirGrid.O2)
             {
-                d *= 1f - StrataAirHooks.VanillaGasFraction(map, room);
+                d *= 1f - StrataAirHooks.VanillaGasFractionAt(map, pawn.Position);
                 d *= 1f - FoulGasShare(room);
                 d *= 1f - StrataVacuum.For(room);
             }
