@@ -30,6 +30,21 @@ namespace Strata
             "WorldComponentTick", "WorldComponentUpdate",
         };
 
+        // The gas sim runs inside one MapComponentTick, so its steps are timed
+        // one by one too: otherwise a lag report only says "atmosphere".
+        private static readonly (Type type, string[] methods)[] StepMethods =
+        {
+            (typeof(AtmosphereMapComponent), new[]
+            {
+                "RunAtmospherePrep", "RunAtmosphereTransport", "RunAtmosphereSources", "FinishAtmosphereCycle",
+                "RefreshOutdoorVentCache", "ProcessDirectionalVents", "ProcessGasPipeNetworks",
+                "ReplenishAmbientAtmosphere", "ProcessDoorFlow", "RunDisperseClouds", "NormalizeClouds",
+                "RunEmitters", "ProcessRoomBreathingAndPlants", "ProcessAnimalMethane", "CheckIgnition",
+                "ProcessOxygenDisplacement", "ProcessScrubbers", "RebuildCellDensity", "AffectPawns", "ThrowMotes",
+            }),
+            (typeof(SmokeRiseUtility), new[] { "ProcessMap", "ProcessGasSink", "ProcessTowerShafts" }),
+        };
+
         private sealed class Slot
         {
             public string label;
@@ -70,6 +85,22 @@ namespace Strata
                     if (m != null && m.GetMethodBody() != null)
                     {
                         targets[m] = new Slot { label = type.Name + "." + m.Name };
+                    }
+                }
+            }
+
+            foreach ((Type type, string[] methods) in StepMethods)
+            {
+                foreach (string name in methods)
+                {
+                    MethodInfo m = AccessTools.DeclaredMethod(type, name);
+                    if (m != null && m.GetMethodBody() != null)
+                    {
+                        targets[m] = new Slot { label = type.Name + "." + name + " (step)" };
+                    }
+                    else
+                    {
+                        StrataLog.Verbose("[Strata] Perf probe: no step method " + type.Name + "." + name);
                     }
                 }
             }
