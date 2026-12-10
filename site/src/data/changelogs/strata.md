@@ -14,6 +14,8 @@ Player-facing version **4.5.0** (`About.xml` `modVersion`). Stamp `vanilla-gas-v
 - **Fans on game gases**: an active `CompExhaustVent` takes `ventPower` of each game gas in its intake room within 4.9 cells of the intake and drops it on the exhaust cell, or discards it when the exhaust side is open air or a duct that reaches it.
 - **Filters on game gases**: `CompProperties_GasScrubber.vanillaGases` (list of `GasType`). Spore filter clears rot stink, black-damp scrubber clears tox gas, within 4.9 cells, `scrubPerCycle` x 25 per run.
 
+- **Oxygen and CO₂ hooks** (`StrataAirHooks`, Natural gases on, rooms where `AtmosphereVolumeUtility.AllowsBreathMetabolism`): each `Fire` uses `0.004 x fireSize` O₂ and adds `0.0035 x fireSize` CO₂ per cycle (scaled down in rooms over 64 cells); below 12% O₂ it takes `Extinguish` damage up to 12 per cycle. `EffectiveBreathDensity` for O₂ is cut by the share of the room the game's gases fill (blind smoke + tox gas + rot stink, sampled over up to 48 room cells, cached per tick), so alerts, thoughts and hypoxia all see it. A powered `Building_LifeSupportUnit` adds 0.008 O₂ and removes 0.008 CO₂ per cycle. Harm gain is multiplied by `1 - ToxicEnvironmentResistance` for pollutants and `1 - VacuumResistance` for hypoxia and CO₂; a fully protected pawn's hediff decays instead.
+
 ### Fixed
 - **Gas airlocks and game gases**: the airlock is pass-through, so vanilla gas crossed it even when sealed. `SealedPortalCells` now also holds switched-on airlock cells, so `Patch_GasCanMoveTo` blocks them. Airlocks bump the seal version on spawn, despawn and flick.
 
