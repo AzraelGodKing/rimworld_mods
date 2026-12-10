@@ -66,4 +66,39 @@
   <Strata_ShortOfBreath.stages_0.label>слегка не хватает воздуха</Strata_ShortOfBreath.stages_0.label>
   <Strata_ShortOfBreath.stages_1.label>не хватает воздуха</Strata_ShortOfBreath.stages_1.label>
   <Strata_ShortOfBreath.stages_2.label>сильно не хватает воздуха</Strata_ShortOfBreath.stages_2.label>
+  <Strata_Ebullism.label>эбуллизм</Strata_Ebullism.label>
+  <Strata_Ebullism.description>Давление воздуха так низко, что жидкости тела начинают закипать. Без скафандра смертельно за считаные минуты.</Strata_Ebullism.description>
+  <Strata_Ebullism.stages_0.label>покалывание</Strata_Ebullism.stages_0.label>
+  <Strata_Ebullism.stages_1.label>отёк</Strata_Ebullism.stages_1.label>
+  <Strata_Ebullism.stages_2.label>кипение</Strata_Ebullism.stages_2.label>
+  <Strata_HighPressureSickness.label>болезнь высокого давления</Strata_HighPressureSickness.label>
+  <Strata_HighPressureSickness.description>Дыхание воздухом под давлением намного выше нормы. Мутит рассудок и ломит суставы.</Strata_HighPressureSickness.description>
+  <Strata_HighPressureSickness.stages_0.label>лёгкая</Strata_HighPressureSickness.stages_0.label>
+  <Strata_HighPressureSickness.stages_1.label>средняя</Strata_HighPressureSickness.stages_1.label>
+  <Strata_HighPressureSickness.stages_2.label>тяжёлая</Strata_HighPressureSickness.stages_2.label>
+  <Strata_DecompressionSickness.label>декомпрессионная болезнь</Strata_DecompressionSickness.label>
+  <Strata_DecompressionSickness.description>Давление упало быстрее, чем тело успело привыкнуть. Пузырьки газа в крови вызывают боль и слабость.</Strata_DecompressionSickness.description>
+  <Strata_DecompressionSickness.stages_0.label>лёгкая</Strata_DecompressionSickness.stages_0.label>
+  <Strata_DecompressionSickness.stages_1.label>кессонная</Strata_DecompressionSickness.stages_1.label>
+  <Strata_DecompressionSickness.stages_2.label>тяжёлая</Strata_DecompressionSickness.stages_2.label>
+  <Strata_Barotrauma.label>баротравма</Strata_Barotrauma.label>
+  <Strata_Barotrauma.description>Давление выросло быстрее, чем тело успело привыкнуть. Пострадали уши и лёгкие.</Strata_Barotrauma.description>
+  <Strata_Barotrauma.stages_0.label>лёгкая</Strata_Barotrauma.stages_0.label>
+  <Strata_Barotrauma.stages_1.label>средняя</Strata_Barotrauma.stages_1.label>
+  <Strata_Barotrauma.stages_2.label>тяжёлая</Strata_Barotrauma.stages_2.label>
+  <Strata_OxygenToxicity.label>кислородное отравление</Strata_OxygenToxicity.label>
+  <Strata_OxygenToxicity.description>Слишком долго дышал воздухом с избытком кислорода. Это повреждает лёгкие и нервы.</Strata_OxygenToxicity.description>
+  <Strata_OxygenToxicity.stages_0.label>лёгкое</Strata_OxygenToxicity.stages_0.label>
+  <Strata_OxygenToxicity.stages_1.label>среднее</Strata_OxygenToxicity.stages_1.label>
+  <Strata_OxygenToxicity.stages_2.label>тяжёлое</Strata_OxygenToxicity.stages_2.label>
+  <Strata_BlastInjury.label>взрывная травма</Strata_BlastInjury.label>
+  <Strata_BlastInjury.description>Попал под ударную волну взрыва. Лёгкие и внутренние органы ушиблены.</Strata_BlastInjury.description>
+  <Strata_BlastInjury.stages_0.label>лёгкая</Strata_BlastInjury.stages_0.label>
+  <Strata_BlastInjury.stages_1.label>средняя</Strata_BlastInjury.stages_1.label>
+  <Strata_BlastInjury.stages_2.label>тяжёлая</Strata_BlastInjury.stages_2.label>
+  <Strata_Tinnitus.label>звон в ушах</Strata_Tinnitus.label>
+  <Strata_Tinnitus.description>Звон в ушах после громкого взрыва. Проходит за несколько дней.</Strata_Tinnitus.description>
+  <Strata_Tinnitus.stages_0.label>звон</Strata_Tinnitus.stages_0.label>
+  <Strata_PressureAdaptation.label>привыкание к давлению</Strata_PressureAdaptation.label>
+  <Strata_PressureAdaptation.description>Насколько тело привыкло к давлению воздуха вокруг.</Strata_PressureAdaptation.description>
 </LanguageData>

@@ -77,7 +77,8 @@ namespace Strata
         internal static bool Enabled => ModsConfig.OdysseyActive
             && (StrataMod.Settings == null || StrataMod.Settings.vacuumBetweenLevels);
 
-        // Vacuum Strata tracks for this room, 0 when none.
+        // Vacuum Strata tracks for this room, 0 when none. On the per-cell
+        // grid it is what the room's pressure is short of normal.
         internal static float For(Room room)
         {
             if (room == null || mapsWithVacuum.Count == 0)
@@ -89,14 +90,43 @@ namespace Strata
             {
                 return 0f;
             }
-            StrataVacuum vacuum = roomMap.GetComponent<AtmosphereMapComponent>()?.Vacuum;
+            AtmosphereMapComponent atmosphere = roomMap.GetComponent<AtmosphereMapComponent>();
+            StrataAirGrid grid = atmosphere?.ActiveAirGrid;
+            if (grid != null)
+            {
+                return Mathf.Clamp01(1f - grid.Pressure.Of(room, IntVec3.Invalid));
+            }
+            StrataVacuum vacuum = atmosphere?.Vacuum;
             return vacuum != null && vacuum.byRoom.TryGetValue(room.ID, out Entry e) ? e.vacuum : 0f;
+        }
+
+        // The grid's pressure reports whether any room on the map is short of air.
+        internal static void SetGridVacuum(Map map, bool any)
+        {
+            if (any)
+            {
+                mapsWithVacuum.Add(map.uniqueID);
+            }
+            else
+            {
+                mapsWithVacuum.Remove(map.uniqueID);
+            }
         }
 
         internal void Tick()
         {
             if ((Find.TickManager.TicksGame + map.uniqueID) % IntervalTicks != 0)
             {
+                return;
+            }
+            if (map.GetComponent<AtmosphereMapComponent>()?.ActiveAirGrid != null && !map.Biome.inVacuum)
+            {
+                // The per-cell grid's pressure carries vacuum here.
+                byRoom.Clear();
+                if (mapsWithVacuum.Contains(map.uniqueID))
+                {
+                    ExposePawns();
+                }
                 return;
             }
             if (!Enabled || map.Biome.inVacuum)
@@ -345,7 +375,7 @@ namespace Strata
             }
         }
 
-        private static bool IsPoweredAirSource(Building b)
+        internal static bool IsPoweredAirSource(Building b)
         {
             if (b.GetComp<CompExhaust>() is CompExhaust pump
                 && pump.Props.LifeSupport && pump.GasDef == StrataGasDefOf.Strata_Oxygen)
