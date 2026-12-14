@@ -6,7 +6,8 @@ using Verse.AI;
 
 namespace Strata
 {
-    // Extra carry at a dock so a stair trip is more than one armful.
+    // Extra carry mass while standing at a loading dock, so a pawn taking
+    // the stairs packs more of the dock's goods (DockCargo).
     // Handcart / sledge in inventory: more mass, slower walk — they ride
     // the shaft because they are items, not a second pawn. Homesteader
     // crates at the dock add a little more if that mod is in; without it
@@ -91,12 +92,6 @@ namespace Strata
                     bonus += 15f;
                 }
             }
-            else if (StairJobPortalNearDock(pawn))
-            {
-                // Shaft has a dock: one trip from the stockpile, not an armful
-                // that only fattens when you already stand on the pad.
-                bonus += DockBonusKg;
-            }
             int carts = Carts(pawn);
             if ((carts & Handcart) != 0)
             {
@@ -155,50 +150,48 @@ namespace Strata
             return pawn?.carryTracker?.CarriedThing != null;
         }
 
-        public static bool StairJobPortalNearDock(Pawn pawn)
-        {
-            Job job = pawn?.jobs?.curJob;
-            if (job == null || job.def != StrataDefOf.Strata_HaulToLevel)
-            {
-                return false;
-            }
-            Thing portal = job.targetB.Thing;
-            return portal != null && portal.Spawned && NearDock(portal.Position, portal.Map);
-        }
-
-        public static int CountForStairHaul(Pawn pawn, Thing t, MapPortal portal)
+        // Stack size for a stair haul: the vanilla carry limit, the same as
+        // any other haul. Gear weight does not cut it down.
+        public static int CountForStairHaul(Pawn pawn, Thing t)
         {
             if (pawn == null || t == null)
             {
                 return 1;
             }
+            int hand = pawn.carryTracker != null ? pawn.carryTracker.MaxStackSpaceEver(t.def) : 1;
+            return Math.Max(1, Math.Min(hand, t.stackCount));
+        }
+
+        // Free carry mass the pawn will have once standing at a dock.
+        public static float FreeMassAtDock(Pawn pawn)
+        {
             float cap = MassUtility.Capacity(pawn);
-            if (portal != null && portal.Spawned
-                && !NearDock(pawn.Position, pawn.Map)
-                && NearDock(portal.Position, portal.Map))
+            if (!NearDock(pawn.Position, pawn.Map))
             {
                 cap += DockBonusKg;
             }
-            float used = MassUtility.GearAndInventoryMass(pawn);
-            float mass = t.GetStatValue(StatDefOf.Mass);
-            int n;
+            return cap - MassUtility.GearAndInventoryMass(pawn);
+        }
+
+        // How many of def fit in inventory by free carry mass (the dock bonus
+        // counts while the pawn stands at a dock), at most max.
+        public static int InventoryRoomFor(Pawn pawn, ThingDef def, int max)
+        {
+            if (pawn?.inventory == null || def == null || max <= 0)
+            {
+                return 0;
+            }
+            float free = MassUtility.Capacity(pawn) - MassUtility.GearAndInventoryMass(pawn);
+            float mass = def.GetStatValueAbstract(StatDefOf.Mass);
             if (mass <= 0.0001f)
             {
-                n = t.stackCount;
+                return max;
             }
-            else
+            if (free < mass)
             {
-                n = (int)((cap - used) / mass);
+                return 0;
             }
-            if (n < 1)
-            {
-                n = 1;
-            }
-            if (n > t.stackCount)
-            {
-                n = t.stackCount;
-            }
-            return n;
+            return Math.Min(max, (int)(free / mass));
         }
 
         public static bool NearDock(IntVec3 cell, Map map)

@@ -190,11 +190,23 @@ namespace Strata
                 return null;
             }
 
-            HaulToLevelTargets.Remember(pawn, destMap, pawn.Map, preferArrivalNear: storeCell);
-            Job job = JobMaker.MakeJob(StrataDefOf.Strata_HaulToLevel, t, portal);
             // A shortfall pull carries what the level is short of, not the
             // whole stack: the surplus was hauled straight back (AZR-632).
-            job.count = System.Math.Min(HaulRelayCapacity.CountForStairHaul(pawn, t, portal), wanted);
+            int count = System.Math.Min(HaulRelayCapacity.CountForStairHaul(pawn, t), wanted);
+            Job job;
+            // A player-ordered haul goes all the way, not onto the dock.
+            Building_LoadingDock dock = forced ? null : LoadingDockUtility.DockToStock(pawn, t, portal);
+            if (dock != null)
+            {
+                // Leave it on the dock; whoever takes these stairs next brings it.
+                job = JobMaker.MakeJob(StrataDefOf.Strata_HaulToDock, t, dock);
+            }
+            else
+            {
+                HaulToLevelTargets.Remember(pawn, destMap, pawn.Map, preferArrivalNear: storeCell);
+                job = JobMaker.MakeJob(StrataDefOf.Strata_HaulToLevel, t, portal);
+            }
+            job.count = count;
             LevelDemand.NoteCommitted(pawn.Map, destMap, t.def, job.count);
             return job;
         }
@@ -213,6 +225,11 @@ namespace Strata
             storeCell = IntVec3.Invalid;
             wanted = int.MaxValue;
             if (t == null || !t.Spawned || t.Map != pawn.Map)
+            {
+                return false;
+            }
+            // Already on a dock: the next pawn down those stairs takes it.
+            if (LoadingDockUtility.WaitingOnDock(t))
             {
                 return false;
             }
@@ -245,6 +262,12 @@ namespace Strata
             }
 
             StoragePriority current = StoreUtility.CurrentStoragePriorityOf(t, forced);
+            if (LoadingDockUtility.OnDock(t))
+            {
+                // Left on a dock nobody has emptied: carry it across like
+                // anything unstored, not as if it sat in Critical storage.
+                current = StoragePriority.Unstored;
+            }
             List<LevelGraph.LevelLink> links = LevelGraph.ReachableLevels(pawn.Map);
 
             // Demand pull: hard construction / bills, or storage-upgrade sites.

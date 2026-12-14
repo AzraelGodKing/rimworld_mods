@@ -296,6 +296,9 @@
 
   <!-- Place workers -->
   <Strata_Place_MustBeIndoors>Must be built indoors.</Strata_Place_MustBeIndoors>
+  <Strata_LoadingDock_MustBeNearStairs>Must be within 6 tiles of stairs or an elevator.</Strata_LoadingDock_MustBeNearStairs>
+  <Strata_LoadingDock_SendsTo>Sends to: {0}</Strata_LoadingDock_SendsTo>
+  <Strata_LoadingDock_NoStairs>No stairs within 6 tiles: nothing will be taken from here.</Strata_LoadingDock_NoStairs>
   <Strata_Place_MustBeShaftRoom>Must be built in a stairwell or elevator room.</Strata_Place_MustBeShaftRoom>
   <Strata_Place_RequiresOdyssey>Requires the Odyssey DLC.</Strata_Place_RequiresOdyssey>
   <Strata_Place_GravshipNotLinkedLevel>Build gravship stairs on the ship deck, not on a linked Strata level.</Strata_Place_GravshipNotLinkedLevel>

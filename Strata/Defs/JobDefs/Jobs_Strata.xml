@@ -9,6 +9,12 @@
   </JobDef>
 
   <JobDef>
+    <defName>Strata_HaulToDock</defName>
+    <driverClass>Strata.JobDriver_HaulToDock</driverClass>
+    <reportString>leaving TargetA on the loading dock.</reportString>
+  </JobDef>
+
+  <JobDef>
     <defName>Strata_EscortToPortal</defName>
     <driverClass>Strata.JobDriver_StrataEscortToPortal</driverClass>
     <reportString>escorting TargetB to another level.</reportString>

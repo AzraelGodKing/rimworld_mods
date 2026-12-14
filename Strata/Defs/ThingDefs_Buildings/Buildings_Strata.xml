@@ -1028,10 +1028,10 @@ Colonists will use the stairwell on their own to work, eat, and sleep across lev
   <ThingDef ParentName="BuildingBase">
     <defName>Strata_LoadingDock</defName>
     <label>loading dock</label>
-    <description>A pad by a stockpile. Stand here and a hauler takes more onto the stairs than their arms would allow — one trip, not a parade of armfuls.</description>
-    <thingClass>Building</thingClass>
+    <description>A drop-off pad within a few tiles of the stairs. When something is wanted on another level, haulers leave it here instead of making the trip. Whoever takes those stairs next, for any reason, stops at the pad, packs what is waiting (a little extra carry weight while they stand on it) and drops it on the far landing for that level's haulers. Works up and down. Tick things in its storage tab to send them across on purpose.\n\nIf nobody takes the stairs for six hours, haulers carry the goods across themselves.</description>
+    <thingClass>Strata.Building_LoadingDock</thingClass>
     <graphicData>
-      <texPath>Strata/Buildings/CargoLift</texPath>
+      <texPath>Strata/Buildings/LoadingDock</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -1051,8 +1051,33 @@ Colonists will use the stairwell on their own to work, eat, and sleep across lev
       <Steel>10</Steel>
     </costList>
     <designationCategory>Structure</designationCategory>
-    <canOverlapZones>true</canOverlapZones>
+    <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>Strata.PlaceWorker_NearStairs</li>
+    </placeWorkers>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>4</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Root</li>
+          </categories>
+          <disallowedCategories>
+            <li>Corpses</li>
+          </disallowedCategories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Critical</priority>
+      </defaultStorageSettings>
+    </building>
   </ThingDef>
 
 </Defs>

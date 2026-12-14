@@ -142,6 +142,7 @@ namespace Strata
             base.OnEntered(pawn);
             StrataPortalUtility.TransferHaulDesignation(this, pawn);
             StrataPortalUtility.NotifyHaulArrival(pawn);
+            DockCargo.NotifyArrival(pawn);
             DraftedPortalPathing.NotifyPortalArrival(pawn);
             PortalRelayChain.NotifyPortalArrival(pawn);
             MapComponent_RaidPursuit.NotifyPortalArrival(pawn, pawn.MapHeld);
