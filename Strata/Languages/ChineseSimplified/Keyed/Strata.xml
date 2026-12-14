@@ -287,6 +287,9 @@
 
   <!-- Place workers -->
   <Strata_Place_MustBeIndoors>必须建在室内。</Strata_Place_MustBeIndoors>
+  <Strata_LoadingDock_MustBeNearStairs>必须建在楼梯或电梯 6 格以内。</Strata_LoadingDock_MustBeNearStairs>
+  <Strata_LoadingDock_SendsTo>发往：{0}</Strata_LoadingDock_SendsTo>
+  <Strata_LoadingDock_NoStairs>6 格内没有楼梯：这里的物品不会被带走。</Strata_LoadingDock_NoStairs>
   <Strata_Place_MustBeShaftRoom>必须建在楼梯井或电梯房间内。</Strata_Place_MustBeShaftRoom>
   <Strata_Place_RequiresOdyssey>需要奥德赛 DLC。</Strata_Place_RequiresOdyssey>
   <Strata_Place_GravshipNotLinkedLevel>请在飞船甲板上建造重力飞船楼梯，而非相连的 Strata 楼层。</Strata_Place_GravshipNotLinkedLevel>
