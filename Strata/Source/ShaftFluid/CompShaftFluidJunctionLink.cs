@@ -302,6 +302,12 @@ namespace Strata
             return building?.TryGetComp<CompShaftFluidJunctionLink>();
         }
 
+        // The live junction on the level below, or null.
+        internal Building LinkedBelow => PartnerValid() ? partnerBelow : null;
+
+        // The live junction on the level above that drives this one, or null.
+        internal Thing LinkedAbove => parentAbove?.parent is { Spawned: true, Destroyed: false } above ? above : null;
+
         private bool PartnerValid()
         {
             return partnerBelow != null && !partnerBelow.Destroyed && partnerBelow.Spawned;
