@@ -286,6 +286,9 @@
 
   <!-- Place workers -->
   <Strata_Place_MustBeIndoors>Должно быть построено в помещении.</Strata_Place_MustBeIndoors>
+  <Strata_LoadingDock_MustBeNearStairs>Должно быть не дальше 6 клеток от лестницы или лифта.</Strata_LoadingDock_MustBeNearStairs>
+  <Strata_LoadingDock_SendsTo>Отправляет на: {0}</Strata_LoadingDock_SendsTo>
+  <Strata_LoadingDock_NoStairs>В пределах 6 клеток нет лестницы: отсюда ничего не заберут.</Strata_LoadingDock_NoStairs>
   <Strata_Place_MustBeShaftRoom>Должно быть построено в комнате лестницы или лифта.</Strata_Place_MustBeShaftRoom>
   <Strata_Place_RequiresOdyssey>Требуется дополнение Odyssey.</Strata_Place_RequiresOdyssey>
   <Strata_Place_GravshipNotLinkedLevel>Стройте лестницы гравикорабля на палубе корабля, а не на связанном уровне Strata.</Strata_Place_GravshipNotLinkedLevel>

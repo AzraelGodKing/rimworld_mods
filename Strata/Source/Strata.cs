@@ -10,6 +10,8 @@ namespace Strata
     {
         public static JobDef Strata_HaulToLevel;
 
+        public static JobDef Strata_HaulToDock;
+
         public static JobDef Strata_EscortToPortal;
 
         [MayRequire("Ludeon.RimWorld.Biotech")]

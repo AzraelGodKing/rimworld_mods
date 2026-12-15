@@ -52,6 +52,7 @@ namespace Strata
             StrataConstructAcrossLevels.ResetSession,
             BillIngredientUtility.ResetSession,
             HaulToLevelTargets.ResetSession,
+            DockCargo.ResetSession,
             RelayClaims.ResetSession,
             StrataMapUtility.ResetSession,
             StrataLevelCoords.ResetSession,
