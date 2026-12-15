@@ -60,8 +60,13 @@ namespace Strata
             {
                 return;
             }
+            // The top-right corner holds vanilla's "Manage areas" button (allowed-area
+            // column header), so sit just right of the time-assignment buttons instead.
+            // Vanilla draws those in Rect(0, 0, 191, 65): one row of buttons 95.5 wide
+            // (Meditate only with Royalty).
+            float selectorRight = 95.5f * (ModsConfig.RoyaltyActive ? 5 : 4);
             StrataColonyPawnsUtility.DrawLinkedColonistsToggle(
-                new Rect(fillRect.xMax - 150f, fillRect.y + 5f, 140f, 24f),
+                new Rect(fillRect.x + selectorRight + 16f, fillRect.y + 4f, 140f, 24f),
                 __instance);
         }
     }
