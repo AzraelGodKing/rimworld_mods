@@ -341,8 +341,11 @@ namespace Strata
             Check("canary cage loaded", StrataThingDefOf.Strata_CanaryCage != null);
             Check("bird cage loaded", StrataThingDefOf.Strata_BirdCage != null);
             Check("mine canary loaded", StrataPawnKindDefOf.Strata_Canary != null);
-            Check("deep gas is persistent, flammable, extractable",
-                StrataGasDefOf.Strata_DeepGas.passiveLeak <= 0f
+            // Deep gas pools (not buoyant) and bleeds off slowly without a source
+            // (AZR-354), so passiveLeak is small but not zero.
+            Check("deep gas pools, flammable, extractable",
+                !StrataGasDefOf.Strata_DeepGas.buoyant
+                && StrataGasDefOf.Strata_DeepGas.passiveLeak < 0.05f
                 && StrataGasDefOf.Strata_DeepGas.flammable
                 && StrataGasDefOf.Strata_DeepGas.extractable);
             Check("gas defs carry harm hediffs",
@@ -400,9 +403,17 @@ namespace Strata
                 DefDatabase<GenStepDef>.GetNamedSilentFail("Strata_WarrenTheme_Fungal") != null
                 && DefDatabase<GenStepDef>.GetNamedSilentFail("Strata_WarrenTheme_Frozen") != null
                 && DefDatabase<GenStepDef>.GetNamedSilentFail("Strata_WarrenTheme_Volcanic") != null);
-            Check("rimefeller shaft junctions loaded",
-                DefDatabase<ThingDef>.GetNamedSilentFail("Strata_ShaftFluid_RimefellerCrude") != null
-                && DefDatabase<ThingDef>.GetNamedSilentFail("Strata_ShaftFluid_RimefellerFuel") != null);
+            // The junction defs are MayRequire="Dubwise.Rimefeller", so they only exist with Rimefeller.
+            if (ModsConfig.IsActive("Dubwise.Rimefeller"))
+            {
+                Check("rimefeller shaft junctions loaded",
+                    DefDatabase<ThingDef>.GetNamedSilentFail("Strata_ShaftFluid_RimefellerCrude") != null
+                    && DefDatabase<ThingDef>.GetNamedSilentFail("Strata_ShaftFluid_RimefellerFuel") != null);
+            }
+            else
+            {
+                sb.AppendLine("  SKIP  rimefeller shaft junctions (Rimefeller not active)");
+            }
             sb.AppendLine($"  INFO  gas pipe adapter: {GasNetAdapter.Status}");
 
             sb.AppendLine($"Total: {passed} passed, {failed} failed.");

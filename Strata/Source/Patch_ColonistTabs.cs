@@ -60,9 +60,52 @@ namespace Strata
             {
                 return;
             }
-            StrataColonyPawnsUtility.DrawLinkedColonistsToggle(
-                new Rect(fillRect.xMax - 150f, fillRect.y + 5f, 140f, 24f),
-                __instance);
+            StrataColonyPawnsUtility.DrawLinkedColonistsToggle(ToggleRect(fillRect), __instance);
+        }
+
+        private const float ToggleWidth = 140f;
+        private const float ToggleHeight = 24f;
+
+        // The top band holds the time-assignment buttons on the left (vanilla draws them
+        // in Rect(0, 0, 191, 65): one row of 95.5-wide cells) and vanilla's "Manage
+        // areas" button on the right. Other mods add cells to the left strip (Date Night
+        // adds one after Meditate), so sit right-aligned just left of Manage areas.
+        private static Rect ToggleRect(Rect fillRect)
+        {
+            float y = fillRect.y + 4f;
+            int cells = 4 + (ModsConfig.RoyaltyActive ? 1 : 0)
+                + (ModsConfig.IsActive("azraelgodking.DateNight") ? 1 : 0);
+            float stripRight = fillRect.x + 95.5f * cells + 8f;
+
+            Rect areas = Patch_AllowedAreaHeaderRect.ButtonRect;
+            if (Patch_AllowedAreaHeaderRect.Frame != Time.frameCount || areas.width < 1f)
+            {
+                return new Rect(stripRight + 8f, y, ToggleWidth, ToggleHeight);
+            }
+
+            float x = areas.x - 8f - ToggleWidth;
+            if (x < stripRight)
+            {
+                // Not enough room for the label: keep just the checkbox.
+                return new Rect(areas.x - 8f - ToggleHeight, y, ToggleHeight, ToggleHeight);
+            }
+            return new Rect(x, y, ToggleWidth, ToggleHeight);
+        }
+    }
+
+    // Records where vanilla drew "Manage areas" this frame, so the Schedule tab's
+    // Strata Levels toggle can sit beside it instead of on top of it.
+    [HarmonyPatch(typeof(PawnColumnWorker_AllowedArea), nameof(PawnColumnWorker_AllowedArea.DoHeader))]
+    public static class Patch_AllowedAreaHeaderRect
+    {
+        public static Rect ButtonRect;
+        public static int Frame = -1;
+
+        public static void Postfix(Rect rect)
+        {
+            // Same rect vanilla uses for the button.
+            ButtonRect = new Rect(rect.x, rect.y + (rect.height - 65f), Mathf.Min(rect.width, 360f), 32f);
+            Frame = Time.frameCount;
         }
     }
 
