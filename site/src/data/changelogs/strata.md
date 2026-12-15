@@ -1,9 +1,22 @@
 # Changelog
 
 Player-facing release notes for Strata (Steam Workshop style).
-**Version:** `5.0.0` in `About.xml` `modVersion`. Player.log: `[Strata] v5.0.0 loaded from ... (modified ...); air-grid-v1.` via `ModVersionLog.Write`.
+**Version:** `5.1.0` in `About.xml` `modVersion`. Player.log: `[Strata] v5.1.0 loaded from ... (modified ...); survshift-feeds-v1.` via `ModVersionLog.Write`.
 
-**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `air-grid-v1` in `StrataBuildInfo.BuildStamp`.
+**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `survshift-feeds-v1` in `StrataBuildInfo.BuildStamp`.
+
+## [5.1.0]
+
+Player-facing version **5.1.0**. Stamp `survshift-feeds-v1`. No save changes.
+
+### Added: Surveillance Shift cross-level camera feeds
+`StrataSurveillanceShiftSoftCompat` (no dependency, reflection only, loads only with `ferny.SurveillanceShift`). SS video cables are the VEF pipe net `SS_VideoCableNet`, which `VefPipeNetDiscovery` already puts on the auto and omni shaft junctions. Each level still has its own PipeNet, so SS's same-net checks never crossed floors.
+- A video net is joined to the net at the other end of every linked shaft junction whose `vef_auto_ss_videocablenet` tie is on at both ends (`JoinedNets`, flood fill, cached 60 ticks, cleared on session reset).
+- `Building_Camera.PipeNetHasCameras`: also true for active cameras on joined nets (stations' and routers' `HasCameras`, the work giver and job fail checks).
+- `Building_Camera.IsMonitored`: also true when a station or router on a joined net is being monitored, so the camera's FOV clears fog on its own level.
+- `Building_SurveillanceRouter.IsBeingMonitored`: the tablet user may be on any level reachable from the router's level (`LevelGraph.ReachableLevels`).
+- `Dialog_SurveillanceCameras` ctor: adds player cameras from every joined net. `AccessFeed` switches `CurrentMap` to the camera's level and jumps to it; `State.DrawFeedReturnButton` switches back to the feed's source level when "Stop viewing" reopens the list.
+- Known limit: SS's Perspective Shift camera-lock check compares position only, so a camera at the same x,z on another level may also count as locked. That is SS behaviour on any multi-map setup.
 
 ## [5.0.0]
 

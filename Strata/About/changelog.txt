@@ -1,3 +1,14 @@
+5.1.0
+[h1]Strata — 5.1.0[/h1]
+[b]New: Surveillance Shift cameras work between levels[/b]
+[list]
+[*] Video cables already connect to the shaft pipe-network junction and the omni inter-floor connector. Now a camera on one level shows up on a surveillance station or router on another level when their cables meet at a linked junction.
+[*] Cameras on other levels count as monitored, so they clear fog on their own level while someone watches the station.
+[*] The camera list shows cameras from every connected level. Opening a feed on another level takes you to that level, and "Stop viewing" brings you back.
+[*] A surveillance tablet works from any level the router's level connects to.
+[*] Turning the video link off on a junction cuts the feeds through it.
+[/list]
+
 5.0.4
 [h1]Strata — 5.0.4[/h1]
 [b]Fixed[/b]
