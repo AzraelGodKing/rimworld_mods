@@ -34,6 +34,7 @@ namespace Strata
             {
                 return;
             }
+            StrataLowEndCheck.ApplyOnce(settings);
             if (settings.waterCaustics)
             {
                 DrawCaustics();

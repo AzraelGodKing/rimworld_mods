@@ -33,11 +33,22 @@ namespace Strata
             {
                 return;
             }
+            NoteCarriedOff(t, from.uniqueID);
+        }
+
+        // AZR-750: loading dock goods only know the id of the floor they
+        // were packed on, so dock deliveries record by map id.
+        internal static void NoteCarriedOff(Thing t, int fromMapId)
+        {
+            if (t == null)
+            {
+                return;
+            }
             if (carried.Count >= MaxEntries)
             {
                 Prune(Find.TickManager.TicksGame);
             }
-            carried[t.thingIDNumber] = new Entry { fromMapId = from.uniqueID, tick = Find.TickManager.TicksGame };
+            carried[t.thingIDNumber] = new Entry { fromMapId = fromMapId, tick = Find.TickManager.TicksGame };
         }
 
         // True while 't' recently arrived from 'dest' by a cross-floor haul.

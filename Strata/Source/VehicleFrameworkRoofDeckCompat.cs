@@ -16,6 +16,9 @@ namespace Strata
 
         private static bool applied;
 
+        // Hooks that matched the loaded VF build (for diagnostics and tests).
+        public static int PatchedHooks { get; private set; }
+
         static VehicleFrameworkRoofDeckCompat()
         {
             TryApply();
@@ -37,6 +40,10 @@ namespace Strata
                     nameof(CanEnterCell_Postfix));
                 patched += TryPatch(harmony, "Vehicles.VehiclePawn", "CanStandAt",
                     nameof(CanStandAt_Postfix));
+                // VF 1.7 keeps VehiclePathGrid in the root Vehicles namespace;
+                // the other names cover older VF builds.
+                patched += TryPatch(harmony, "Vehicles.VehiclePathGrid", "CalculatedCostAt",
+                    nameof(CalculatedCostAt_Postfix));
                 patched += TryPatch(harmony, "Vehicles.World.VehiclePathGrid", "CalculatedCostAt",
                     nameof(CalculatedCostAt_Postfix));
                 patched += TryPatch(harmony, "Vehicles.Pathing.VehiclePathGrid", "CalculatedCostAt",
@@ -44,6 +51,7 @@ namespace Strata
                 patched += TryPatch(harmony, "Vehicles.Mapping.VehiclePathGrid", "CalculatedCostAt",
                     nameof(CalculatedCostAt_Postfix));
 
+                PatchedHooks = patched;
                 if (patched == 0)
                 {
                     StrataLog.Verbose("[Strata] Vehicle Framework loaded; RoofDeck Heavy affordance applies — no extra path hooks matched this VF build.");
