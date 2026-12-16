@@ -83,6 +83,9 @@ namespace Strata
         public bool depthVignette = true;
         public bool waterCaustics = true;
         public bool heatShimmer = true;
+        // AZR-470: the low-end check runs once per settings file, so a
+        // player who turns the effects back on keeps them.
+        public bool depthEffectsHardwareChecked = false;
 #endif
         public bool combinedLevelResources = false;
         public bool crossLevelCombatEnabled = true;
@@ -192,6 +195,7 @@ namespace Strata
             Scribe_Values.Look(ref depthVignette, "depthVignette", defaultValue: true);
             Scribe_Values.Look(ref waterCaustics, "waterCaustics", defaultValue: true);
             Scribe_Values.Look(ref heatShimmer, "heatShimmer", defaultValue: true);
+            Scribe_Values.Look(ref depthEffectsHardwareChecked, "depthEffectsHardwareChecked", defaultValue: false);
 #endif
             Scribe_Values.Look(ref combinedLevelResources, "combinedLevelResources", defaultValue: false);
             Scribe_Values.Look(ref crossLevelCombatEnabled, "crossLevelCombatEnabled", defaultValue: true);

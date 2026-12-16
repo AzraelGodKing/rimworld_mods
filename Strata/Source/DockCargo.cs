@@ -20,8 +20,10 @@ namespace Strata
         private static readonly Dictionary<int, List<Packed>> packed = new Dictionary<int, List<Packed>>();
 
         // Pack what fits from the dock into the pawn's inventory. Returns
-        // whether anything was taken.
-        public static bool PackFromDock(Pawn pawn, Building_LoadingDock dock)
+        // whether anything was taken. Goods that just arrived from 'dest'
+        // stay on the pad, so the dock can't send them straight back
+        // (AZR-750, same window as stair hauls in HaulBounceMemory).
+        public static bool PackFromDock(Pawn pawn, Building_LoadingDock dock, Map dest = null)
         {
             if (pawn?.inventory == null || dock == null || !dock.Spawned)
             {
@@ -33,7 +35,8 @@ namespace Strata
             {
                 Thing ground = held[i];
                 if (ground == null || !ground.Spawned || ground.IsForbidden(pawn)
-                    || !pawn.CanReserve(ground))
+                    || !pawn.CanReserve(ground)
+                    || (dest != null && HaulBounceMemory.WouldBounce(ground, dest)))
                 {
                     continue;
                 }
@@ -118,6 +121,12 @@ namespace Strata
                 }
                 inv.TryDrop(p.thing, pawn.Position, pawn.Map, ThingPlaceMode.Near, out Thing dropped);
                 dropped?.SetForbidden(false, warnOnFail: false);
+                if (crossed)
+                {
+                    // AZR-750: dock deliveries get the same bounce guard as
+                    // stair hauls, so they aren't hauled straight back.
+                    HaulBounceMemory.NoteCarriedOff(dropped ?? p.thing, p.fromMapId);
+                }
             }
             if (list.Count == 0)
             {

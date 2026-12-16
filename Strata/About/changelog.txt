@@ -1,3 +1,14 @@
+5.1.1
+[h1]Strata — 5.1.1[/h1]
+[b]Fixed[/b]
+[list]
+[*] Goods a loading dock sends to another level are no longer hauled straight back. They get the same 15000-tick guard as goods carried by stair haulers.
+[/list]
+[b]Changed[/b]
+[list]
+[*] On low-end PCs (under 2 GB video memory, 8 GB RAM or 4 CPU threads), the 1.7 depth effects (screen-edge darkening, water caustics, heat shimmer) start off. This is checked once; turning them back on in Mod options sticks.
+[/list]
+
 5.1.0
 [h1]Strata — 5.1.0[/h1]
 [b]New: Surveillance Shift cameras work between levels[/b]

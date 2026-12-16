@@ -37,7 +37,8 @@ namespace Strata
                 Building_LoadingDock dock = DockFor(driver);
                 if (dock != null && driver.pawn.Position.AdjacentTo8WayOrInside(dock))
                 {
-                    DockCargo.PackFromDock(driver.pawn, dock);
+                    MapPortal portal = driver.job?.targetA.Thing as MapPortal;
+                    DockCargo.PackFromDock(driver.pawn, dock, portal?.GetOtherMap());
                 }
             };
             pack.defaultCompleteMode = ToilCompleteMode.Instant;
@@ -64,7 +65,7 @@ namespace Strata
             }
             foreach (Building_LoadingDock dock in LoadingDockUtility.DocksFor(portal))
             {
-                if (dock.IsForbidden(pawn) || dock.HeldThings().Count == 0)
+                if (dock.IsForbidden(pawn) || !HasCargoFor(dock, portal.GetOtherMap()))
                 {
                     continue;
                 }
@@ -75,6 +76,20 @@ namespace Strata
                 return dock;
             }
             return null;
+        }
+
+        // Something on the pad that isn't just back from 'dest' (AZR-750).
+        private static bool HasCargoFor(Building_LoadingDock dock, Map dest)
+        {
+            List<Thing> held = dock.HeldThings();
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (dest == null || !HaulBounceMemory.WouldBounce(held[i], dest))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static bool WillCarry(Pawn pawn)
