@@ -9,10 +9,12 @@ Player-facing release notes for Strata (Steam Workshop style).
 
 Player-facing version **5.1.1**. Stamp `dock-bounce-v1`. No save changes. New setting key `depthEffectsHardwareChecked` (1.7 only, default false).
 
-AZR-750, AZR-470, AZR-471
+AZR-750, AZR-470, AZR-471, AZR-486
 
 ### Fixed
 - **Loading dock bounce** (AZR-750, split from AZR-632): `DockCargo.DropWhere` records each delivery that crossed a level in `HaulBounceMemory` (new `NoteCarriedOff(Thing, int fromMapId)` overload), so the stair haulers won't carry it straight back. `PackFromDock` takes the destination map and leaves goods on the pad that just arrived from there; `Patch_EnterPortalDockPickup.DockFor` skips a dock whose only goods would bounce, so no pawn detours to it for nothing.
+- **Pick Up And Haul on 1.7** (AZR-486): `StrataPuahSoftCompat` only knew the original package ids (`Mehni.PickUpAndHaul`, `Uuugggg.PickUpAndHaul`), so it stayed off with the 1.7 forks (`sZe.PickUpAndHaul.1.7`, `worldleader.PickUpAndHaul`). It now also turns on for any active package id containing `PickUpAndHaul`.
+- **Vehicle Framework roof decks** (AZR-486): VF 1.7 has `VehiclePathGrid` in the root `Vehicles` namespace, and `VehiclePawn` no longer has `CanEnterCell` / `CanStandAt`, so `VehicleFrameworkRoofDeckCompat` patched nothing. It now also tries `Vehicles.VehiclePathGrid.CalculatedCostAt`, and exposes `PatchedHooks` for diagnostics.
 
 ### Changed
 - **Depth effects start off on low-end hardware** (AZR-470, `StrataLowEndCheck`, 1.7 only): the first time an underground effect could draw, Strata reads `SystemInfo.graphicsMemorySize`, `systemMemorySize` and `processorCount`. Under 2048 MB video memory, 8192 MB RAM or 4 threads it turns off the vignette, caustics and shimmer and logs why. A value of 0 or less (engine can't tell) never counts as low-end. It runs once per settings file (`depthEffectsHardwareChecked`), so a player who turns the effects back on keeps them.

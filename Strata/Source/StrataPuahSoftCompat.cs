@@ -22,6 +22,12 @@ namespace Strata
 
         private static bool? active;
 
+        internal static bool IsPuahFork(string packageId)
+        {
+            return packageId != null
+                && packageId.IndexOf("PickUpAndHaul", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
         // Both mods tag what they pick up for hauling in a comp of this name
         // with a public GetHashSet(). Read it by reflection: no hard dependency.
         private const string HauledCompName = "CompHauledToInventory";
@@ -40,6 +46,20 @@ namespace Strata
                         {
                             active = true;
                             break;
+                        }
+                    }
+
+                    // 1.7 PUAH is maintained in forks with their own package ids
+                    // (worldleader.PickUpAndHaul, sZe.PickUpAndHaul.1.7, ...).
+                    if (active == false)
+                    {
+                        foreach (ModMetaData mod in ModsConfig.ActiveModsInLoadOrder)
+                        {
+                            if (IsPuahFork(mod?.PackageIdNonUnique))
+                            {
+                                active = true;
+                                break;
+                            }
                         }
                     }
                 }

@@ -3,6 +3,8 @@
 [b]Fixed[/b]
 [list]
 [*] Goods a loading dock sends to another level are no longer hauled straight back. They get the same 15000-tick guard as goods carried by stair haulers.
+[*] Pick Up And Haul support now works with the RimWorld 1.7 versions of Pick Up And Haul.
+[*] Vehicle Framework vehicles can drive on roof decks again with the current Vehicle Framework.
 [/list]
 [b]Changed[/b]
 [list]
