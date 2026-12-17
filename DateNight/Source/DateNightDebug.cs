@@ -6,12 +6,9 @@ using Verse;
 
 namespace DateNight
 {
-    [StaticConstructorOnStartup]
     public static class DateNightDebug
     {
         private const string Cat = "Date Night";
-
-        static DateNightDebug() { }
 
         [DebugAction(Cat, "Make selected pawns lovers (need 2)",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]

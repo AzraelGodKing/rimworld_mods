@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **Cleanup** — empty `LivingWorldDebug` static constructor gone (`[DebugAction]` does not need `[StaticConstructorOnStartup]`).
+
 ## [1.0.1]
 
 Player-facing version **1.0.1** (`About.xml` `modVersion`). Stamp `lw-cleanup-v1`. Adds one save value (`lwRoadTilesWalked`); older saves load fine.

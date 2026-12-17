@@ -3,7 +3,6 @@
 
   <!-- Date Night effects (AZR-558). Thrown like the vanilla heart; textures in Textures/DateNight/Effects. -->
 
-  <!-- Rose heart: a gift handed over. -->
   <FleckDef>
     <defName>DateNight_RoseHeart</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
@@ -18,7 +17,6 @@
     <fadeOutTime>0.7</fadeOutTime>
   </FleckDef>
 
-  <!-- Sparkle burst: a wonderful date. -->
   <FleckDef>
     <defName>DateNight_Sparkle</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
@@ -33,7 +31,6 @@
     <fadeOutTime>0.6</fadeOutTime>
   </FleckDef>
 
-  <!-- Soft star: stargazing. -->
   <FleckDef>
     <defName>DateNight_Star</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
@@ -48,7 +45,6 @@
     <fadeOutTime>0.9</fadeOutTime>
   </FleckDef>
 
-  <!-- Confetti: a milestone anniversary. -->
   <FleckDef>
     <defName>DateNight_Confetti</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>

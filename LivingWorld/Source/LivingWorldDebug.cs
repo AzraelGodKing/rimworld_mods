@@ -5,12 +5,9 @@ using Verse;
 
 namespace LivingWorld
 {
-    [StaticConstructorOnStartup]
     public static class LivingWorldDebug
     {
         private const string Cat = "Living World";
-
-        static LivingWorldDebug() { }
 
         [DebugAction(Cat, "Dump chronicle (last 20)",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
