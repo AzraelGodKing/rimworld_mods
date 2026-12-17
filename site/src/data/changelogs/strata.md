@@ -35,6 +35,19 @@ Player-facing version **5.1.0**. Stamp `survshift-feeds-v1`. No save changes.
 - `Dialog_SurveillanceCameras` ctor: adds player cameras from every joined net. `AccessFeed` switches `CurrentMap` to the camera's level and jumps to it; `State.DrawFeedReturnButton` switches back to the feed's source level when "Stop viewing" reopens the list.
 - Known limit: SS's Perspective Shift camera-lock check compares position only, so a camera at the same x,z on another level may also count as locked. That is SS behaviour on any multi-map setup.
 
+## [5.0.4]
+
+Player-facing version **5.0.4**. Stamp still `air-grid-v1` (unchanged from 5.0.0). Steam notes for this version also cover 5.0.1–5.0.3, which never had their own site headings.
+
+### Fixed
+- **Loading dock** — the dock is a drop-off pad by the stairs. When something is wanted on another level, haulers leave it on the pad instead of making the trip. Whoever takes those stairs next, for any reason, packs what is waiting and drops it on the far landing for that level's haulers. Works going up and going down. Build it within 6 tiles of stairs or an elevator; you can also tick things in its storage tab to send them across. If nobody uses the stairs for six hours, haulers carry the goods across themselves. Existing docks become pads with nothing ticked.
+- **Stair hauls** carry a full armful again. They were cut down by the hauler's gear weight, so a colonist in armour could take only a handful of stone blocks per trip.
+- The loading dock has its own look (a pallet with a crate and hazard stripes) instead of the cargo lift's.
+- Colonists no longer ride the stairs back and forth for hours when work is blocked in two sealed-off parts of the same level (for example two walls with no wood). They went hungry because the trip kept pulling them off their meal. (5.0.3)
+- A colonist who reaches a level and starts eating, sleeping or relaxing is no longer pulled off it to finish an errand route. (5.0.3)
+- "Need batteries" no longer shows for a level whose solar or wind power is tied by a power shaft to batteries on another level. (5.0.2)
+- No more "probably needs a StaticConstructorOnStartup attribute" warnings at startup for the support overlay, gas overlay and combined resources toggles. (5.0.1)
+
 ## [5.0.0]
 
 Player-facing version **5.0.0** (`About.xml` `modVersion`). Stamp `air-grid-v1`. One release that also holds the unreleased 4.5.0 work. Old saves load; all new save keys are additive. New settings `vanillaGasBridge`, `vacuumBetweenLevels` and `perCellAir` (all default on; the Performance preset turns `vanillaGasBridge` and `perCellAir` off).
