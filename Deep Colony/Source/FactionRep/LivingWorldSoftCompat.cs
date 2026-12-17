@@ -101,8 +101,8 @@ namespace DeepColony
 
             int aId = ReadInt(factionAIdField, ev);
             int bId = ReadInt(factionBIdField, ev);
-            Faction a = FindFaction(aId);
-            Faction b = FindFaction(bId);
+            Faction a = FactionEnvoyUtility.FindFaction(aId);
+            Faction b = FactionEnvoyUtility.FindFaction(bId);
 
             if (kind == "DecisiveVictory")
             {
@@ -168,22 +168,6 @@ namespace DeepColony
             }
             return faction.PlayerRelationKind == FactionRelationKind.Ally
                 || faction.GoodwillWith(Faction.OfPlayer) >= 50;
-        }
-
-        private static Faction FindFaction(int id)
-        {
-            if (id < 0)
-            {
-                return null;
-            }
-            foreach (Faction f in Find.FactionManager.AllFactionsListForReading)
-            {
-                if (f.loadID == id)
-                {
-                    return f;
-                }
-            }
-            return null;
         }
     }
 }

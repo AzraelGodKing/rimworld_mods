@@ -499,44 +499,30 @@ namespace DeepColony
                 savedBirthLetters = null;
             }
 
-            if (inheritanceProcessed == null) inheritanceProcessed = new HashSet<int>();
-            if (formerPlayerColonists == null) formerPlayerColonists = new HashSet<int>();
-            if (factionDriftBuffer == null) factionDriftBuffer = new Dictionary<int, float>();
-            if (factionRepLedger == null) factionRepLedger = new List<FactionRepLedgerEntry>();
-            if (heirloomOwners == null) heirloomOwners = new Dictionary<int, string>();
-            if (heirloomEchoPerks == null) heirloomEchoPerks = new Dictionary<int, string>();
-            if (heirloomLineage == null) heirloomLineage = new Dictionary<int, string>();
-            if (heirloomLastCarrier == null) heirloomLastCarrier = new Dictionary<int, int>();
-            if (unclaimedBeds == null) unclaimedBeds = new Dictionary<int, string>();
-            if (recentColonistDeathTimestamps == null)
-                recentColonistDeathTimestamps = new List<int>();
-            if (remembranceEntries == null)
-                remembranceEntries = new List<RemembranceEntry>();
-            if (familyLetters == null)
-                familyLetters = new List<FamilyLetterEntry>();
-            if (funeralProcessedCorpses == null)
-                funeralProcessedCorpses = new HashSet<int>();
+            EnsureCollections();
+        }
+
+        /// <summary>Old saves and new games can leave these null; both load paths fill them.</summary>
+        private void EnsureCollections()
+        {
+            inheritanceProcessed ??= new HashSet<int>();
+            formerPlayerColonists ??= new HashSet<int>();
+            factionDriftBuffer ??= new Dictionary<int, float>();
+            factionRepLedger ??= new List<FactionRepLedgerEntry>();
+            heirloomOwners ??= new Dictionary<int, string>();
+            heirloomEchoPerks ??= new Dictionary<int, string>();
+            heirloomLineage ??= new Dictionary<int, string>();
+            heirloomLastCarrier ??= new Dictionary<int, int>();
+            unclaimedBeds ??= new Dictionary<int, string>();
+            recentColonistDeathTimestamps ??= new List<int>();
+            remembranceEntries ??= new List<RemembranceEntry>();
+            familyLetters ??= new List<FamilyLetterEntry>();
+            funeralProcessedCorpses ??= new HashSet<int>();
         }
 
         public override void FinalizeInit()
         {
-            if (inheritanceProcessed == null) inheritanceProcessed = new HashSet<int>();
-            if (formerPlayerColonists == null) formerPlayerColonists = new HashSet<int>();
-            if (factionDriftBuffer == null) factionDriftBuffer = new Dictionary<int, float>();
-            if (factionRepLedger == null) factionRepLedger = new List<FactionRepLedgerEntry>();
-            if (heirloomOwners == null) heirloomOwners = new Dictionary<int, string>();
-            if (heirloomEchoPerks == null) heirloomEchoPerks = new Dictionary<int, string>();
-            if (heirloomLineage == null) heirloomLineage = new Dictionary<int, string>();
-            if (heirloomLastCarrier == null) heirloomLastCarrier = new Dictionary<int, int>();
-            if (unclaimedBeds == null) unclaimedBeds = new Dictionary<int, string>();
-            if (recentColonistDeathTimestamps == null)
-                recentColonistDeathTimestamps = new List<int>();
-            if (remembranceEntries == null)
-                remembranceEntries = new List<RemembranceEntry>();
-            if (familyLetters == null)
-                familyLetters = new List<FamilyLetterEntry>();
-            if (funeralProcessedCorpses == null)
-                funeralProcessedCorpses = new HashSet<int>();
+            EnsureCollections();
             ActiveMentoringSession.ResetSession();
             MentorshipUtility.ResetCache();
             FamilyEchoUtility.ResetSession();

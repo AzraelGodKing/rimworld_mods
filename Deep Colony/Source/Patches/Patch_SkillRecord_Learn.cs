@@ -84,7 +84,7 @@ namespace DeepColony.Patches
             xp *= QuietHoursUtility.MentorXpMultiplier(pawn);
         }
 
-        public static void Postfix(SkillRecord __instance, float xp, bool direct, LearnState __state)
+        public static void Postfix(SkillRecord __instance, float xp, LearnState __state)
         {
             // Null when Prefix bailed: direct XP, zero XP, or not a player colonist.
             Comp_DeepColony comp = __state.comp;

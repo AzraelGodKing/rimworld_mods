@@ -99,8 +99,8 @@ namespace DeepColony
                 return;
             comp.lastFamilyTendTick = now;
 
-            Gain(patient, DC_DefOf.DC_Thought_TendedByFamily, doctor);
-            Gain(doctor, DC_DefOf.DC_Thought_TendedFamily, patient);
+            FamilyThoughts.Gain(patient, DC_DefOf.DC_Thought_TendedByFamily, doctor);
+            FamilyThoughts.Gain(doctor, DC_DefOf.DC_Thought_TendedFamily, patient);
         }
 
         public static void NotifyTaken(Pawn victim)
@@ -123,7 +123,7 @@ namespace DeepColony
                 if (colonist.Dead || colonist == victim) continue;
                 if (!colonist.IsColonistPlayerControlled) continue;
                 if (!FamilyBeatsUtility.IsFamilyOrEx(colonist, victim)) continue;
-                Gain(colonist, DC_DefOf.DC_Thought_KinTaken, victim);
+                FamilyThoughts.Gain(colonist, DC_DefOf.DC_Thought_KinTaken, victim);
                 if (first == null) first = colonist;
                 count++;
             }
@@ -159,10 +159,10 @@ namespace DeepColony
                         DC_DefOf.DC_Thought_KinTaken, pawn);
                 }
                 if (!FamilyBeatsUtility.IsFamilyOrEx(colonist, pawn)) continue;
-                Gain(colonist, DC_DefOf.DC_Thought_KinReturned, pawn);
+                FamilyThoughts.Gain(colonist, DC_DefOf.DC_Thought_KinReturned, pawn);
                 if (first == null) first = colonist;
             }
-            Gain(pawn, DC_DefOf.DC_Thought_KinReturned, first);
+            FamilyThoughts.Gain(pawn, DC_DefOf.DC_Thought_KinReturned, first);
             if (first != null)
             {
                 Messages.Message(
@@ -233,7 +233,7 @@ namespace DeepColony
                 comp.lastOfTheLine = false;
                 if (restored && announceContinue)
                 {
-                    Gain(pawn, DC_DefOf.DC_Thought_LineContinues, null);
+                    FamilyThoughts.Gain(pawn, DC_DefOf.DC_Thought_LineContinues, null);
                     Find.LetterStack.ReceiveLetter(
                         "DC_Letter_LineContinuesLabel".Translate(pawn.LabelShort.Named("PAWN")),
                         "DC_Letter_LineContinuesBody".Translate(pawn.LabelShort.Named("PAWN")),
@@ -274,7 +274,7 @@ namespace DeepColony
             if (ancestor == baby || ancestor == skipParent) return false;
             if (!ancestor.IsColonistPlayerControlled) return false;
             if (!seen.Add(ancestor.thingIDNumber)) return false;
-            Gain(ancestor, DC_DefOf.DC_Thought_GrandchildBorn, baby);
+            FamilyThoughts.Gain(ancestor, DC_DefOf.DC_Thought_GrandchildBorn, baby);
             return true;
         }
 
@@ -288,7 +288,7 @@ namespace DeepColony
                 if (child.relations != null
                     && child.relations.DirectRelationExists(PawnRelationDefOf.Parent, newSpouse))
                     continue;
-                Gain(child, DC_DefOf.DC_Thought_StepFamily, newSpouse);
+                FamilyThoughts.Gain(child, DC_DefOf.DC_Thought_StepFamily, newSpouse);
                 n++;
             }
             return n;
@@ -397,13 +397,6 @@ namespace DeepColony
         {
             if (a?.relations == null || b == null || def == null) return false;
             return a.relations.DirectRelationExists(def, b);
-        }
-
-        private static void Gain(Pawn pawn, ThoughtDef def, Pawn other)
-        {
-            if (pawn?.needs?.mood?.thoughts == null || def == null) return;
-            var thought = (Thought_Memory)ThoughtMaker.MakeThought(def);
-            pawn.needs.mood.thoughts.memories.TryGainMemory(thought, other);
         }
     }
 }

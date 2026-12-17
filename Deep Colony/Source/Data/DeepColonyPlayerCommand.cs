@@ -180,7 +180,7 @@ namespace DeepColony
                 case Kind.SetEnvoy:
                 {
                     Pawn? pawn = FindPawn(e.aId);
-                    Faction? faction = FindFaction(e.bId);
+                    Faction? faction = FactionEnvoyUtility.FindFaction(e.bId);
                     if (pawn != null && faction != null)
                         FactionEnvoyUtility.SetEnvoy(pawn, faction);
                     break;
@@ -223,7 +223,7 @@ namespace DeepColony
                 }
                 case Kind.TributeFaction:
                 {
-                    Faction? faction = FindFaction(e.bId);
+                    Faction? faction = FactionEnvoyUtility.FindFaction(e.bId);
                     if (faction != null)
                         TributeUtility.TrySendTribute(faction);
                     break;
@@ -231,7 +231,7 @@ namespace DeepColony
                 case Kind.TributeThing:
                 {
                     Thing? thing = FindThing(e.aId);
-                    Faction? faction = FindFaction(e.bId);
+                    Faction? faction = FactionEnvoyUtility.FindFaction(e.bId);
                     if (thing != null && faction != null)
                         TributeUtility.TrySendTributeThing(thing, faction);
                     break;
@@ -308,18 +308,6 @@ namespace DeepColony
         private static Pawn? FindPawn(int id)
         {
             return PawnIdIndex.Find(id);
-        }
-
-        private static Faction? FindFaction(int loadId)
-        {
-            if (loadId < 0 || Find.FactionManager == null) return null;
-            List<Faction> all = Find.FactionManager.AllFactionsListForReading;
-            for (int i = 0; i < all.Count; i++)
-            {
-                if (all[i] != null && all[i].loadID == loadId)
-                    return all[i];
-            }
-            return null;
         }
 
         private static Thing? FindThing(int id)

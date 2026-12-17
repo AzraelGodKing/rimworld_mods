@@ -158,10 +158,17 @@ namespace DeepColony
             return fallback;
         }
 
-        private static Faction FindFaction(int loadId)
+        /// <summary>The faction with this load id, or null. Shared by the faction-rep code.</summary>
+        internal static Faction FindFaction(int loadId)
         {
-            if (loadId < 0) return null;
-            return Find.FactionManager?.AllFactionsListForReading?.Find(f => f.loadID == loadId);
+            if (loadId < 0 || Find.FactionManager == null) return null;
+            List<Faction> all = Find.FactionManager.AllFactionsListForReading;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (all[i] != null && all[i].loadID == loadId)
+                    return all[i];
+            }
+            return null;
         }
     }
 }

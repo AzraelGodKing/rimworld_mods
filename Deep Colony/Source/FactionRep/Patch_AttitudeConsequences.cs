@@ -8,7 +8,7 @@ namespace DeepColony.Patches
     [HarmonyPatch(typeof(Tradeable), nameof(Tradeable.GetPriceFor))]
     public static class Patch_Tradeable_GetPriceFor_Attitude
     {
-        public static void Postfix(Tradeable __instance, TradeAction action, ref float __result)
+        public static void Postfix(TradeAction action, ref float __result)
         {
             if (!FactionAttitudeUtility.ConsequencesActive) return;
             Faction faction = TradeSession.trader?.Faction;
