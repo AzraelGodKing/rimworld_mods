@@ -84,10 +84,8 @@
   <Strata_Settings_GasSystemWarning>警告：气体系统在大型或多层殖民地上可能造成卡顿。仅在需要大气/烟雾模拟时启用。</Strata_Settings_GasSystemWarning>
   <Strata_Settings_PollutantGases>污染气体</Strata_Settings_PollutantGases>
   <Strata_Settings_PollutantGasesDesc>烟雾、甲烷、深层气囊、孢子、蒸汽、黑潮等有害气体。关闭会清除它们、跳过排放/排除/伤害，并在气体叠加层中隐藏。吸入烟雾严重度仅在开启时生效。</Strata_Settings_PollutantGasesDesc>
-  <Strata_Settings_AutoTagExhaust>自动标记已知燃烧物</Strata_Settings_AutoTagExhaust>
-  <Strata_Settings_AutoTagExhaustDesc>只给一份原版/DLC 名单加上烟雾组件（燃料灶与铁匠台、意识形态火盆与暗火把）。发电机、篝火和 Homesteader 燃烧物仍由 XML 补丁处理。关闭后不会扫描其他模组的建筑。</Strata_Settings_AutoTagExhaustDesc>
   <Strata_Settings_VerboseLogging>详细日志</Strata_Settings_VerboseLogging>
-  <Strata_Settings_VerboseLoggingDesc>向 Player.log 写入额外 Strata 诊断（兼容检测、地图生成、重力飞船起降、烟雾自动标记）。默认关闭。</Strata_Settings_VerboseLoggingDesc>
+  <Strata_Settings_VerboseLoggingDesc>向 Player.log 写入额外 Strata 诊断（兼容检测、地图生成、重力飞船起降）。默认关闭。</Strata_Settings_VerboseLoggingDesc>
   <Strata_Settings_SmokeSeverity>吸入烟雾严重度：{0}（浓烟对单位造成伤害的速度）</Strata_Settings_SmokeSeverity>
   <Strata_Settings_UndergroundGas>地下气体</Strata_Settings_UndergroundGas>
   <Strata_Settings_UndergroundGasDesc>深层气体危险：挖掘可能打穿恶臭深层气囊，也可能出现沉没废墟遗址。密封楼梯井无论此设置如何都含有气体。</Strata_Settings_UndergroundGasDesc>

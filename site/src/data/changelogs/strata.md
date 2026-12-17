@@ -5,6 +5,13 @@ Player-facing release notes for Strata (Steam Workshop style).
 
 **Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `dock-bounce-v1` in `StrataBuildInfo.BuildStamp`.
 
+## [Unreleased]
+
+### Removed
+- **Auto-tag known burners** setting: XML `Patches/Exhaust_Strata.xml` already tagged the same six vanilla/DLC defs the C# allowlist skipped, so the toggle did nothing and its "Off never scans other mods" text was wrong. Exhaust tagging is XML-only; the C# auto-patch class is gone. Old settings files still load (`autoTagExhaust` is read and ignored).
+- Dead `CompCanaryCage.IsContained` (same as the base cage method, no callers) and the duplicate canary `PostExposeData` body. Canary saves still read `strataCagedBird`, the canary-only fields, and the legacy `strataCagedCanary` key.
+- `StrataOffThreadWork` husk (flag + startup log after the job was removed). The atmosphere flag lives on settings; the verbose startup line is in `StrataBuildInfo`.
+
 ## [5.1.1]
 
 Player-facing version **5.1.1**. Stamp `dock-bounce-v1`. No save changes. New setting key `depthEffectsHardwareChecked` (1.7 only, default false).

@@ -42,8 +42,6 @@ namespace Strata
         public AtmosphereQualityLevel atmosphereQuality = AtmosphereQualityLevel.Medium;
         public bool logRobotDiagnostics = false;
         public bool verboseLogging = false;
-        // Off skips C# auto-tag; XML exhaust patches still apply.
-        public bool autoTagExhaust = true;
         public bool foodRelayEnabled = true;
         public bool restRelayEnabled = true;
         public bool medicalRelayEnabled = true;
@@ -120,6 +118,9 @@ namespace Strata
         public bool OffThreadWorkRelayActive =>
             offThreadWorkRelay && WorkRelayActive;
 
+        public bool OffThreadAtmosphereActive =>
+            offThreadAtmosphere && NaturalGasesActive;
+
         public bool NaturalGasesActive => naturalGasesEnabled;
 
         public bool PollutantGasesActive => pollutantGasesEnabled;
@@ -156,7 +157,9 @@ namespace Strata
             Scribe_Values.Look(ref atmosphereQuality, "atmosphereQuality", AtmosphereQualityLevel.Medium);
             Scribe_Values.Look(ref logRobotDiagnostics, "logRobotDiagnostics", defaultValue: false);
             Scribe_Values.Look(ref verboseLogging, "verboseLogging", defaultValue: false);
-            Scribe_Values.Look(ref autoTagExhaust, "autoTagExhaust", defaultValue: true);
+            // Dropped: XML Patches/Exhaust_Strata.xml is the only exhaust tagger.
+            bool legacyAutoTagExhaust = true;
+            Scribe_Values.Look(ref legacyAutoTagExhaust, "autoTagExhaust", defaultValue: true);
             Scribe_Values.Look(ref foodRelayEnabled, "foodRelayEnabled", defaultValue: true);
             Scribe_Values.Look(ref restRelayEnabled, "restRelayEnabled", defaultValue: true);
             Scribe_Values.Look(ref medicalRelayEnabled, "medicalRelayEnabled", defaultValue: true);
@@ -638,7 +641,6 @@ namespace Strata
                 GUI.color = Color.white;
             }
             Check(listing, "Strata_Settings_PollutantGases", ref Settings.pollutantGasesEnabled, "Strata_Settings_PollutantGasesDesc");
-            Check(listing, "Strata_Settings_AutoTagExhaust", ref Settings.autoTagExhaust, "Strata_Settings_AutoTagExhaustDesc");
             if (Settings.pollutantGasesEnabled)
             {
                 Settings.smokeSeverityScale = Slider(listing,

@@ -43,7 +43,6 @@ namespace Strata
     {
         static StrataInit()
         {
-            ExhaustAutoPatch.Apply();
             GasNetAdapter.Inject();
             Harmony harmony = new Harmony("azraelgodking.strata");
             SafePatchAll.Apply(harmony, "[Strata]");
