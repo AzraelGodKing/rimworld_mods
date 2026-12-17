@@ -5,7 +5,7 @@ using Verse.AI;
 
 namespace DeepColony
 {
-    /// <summary>A07 — counsel every traumatized colonist sharing the patient's room.</summary>
+    /// <summary>Counsel every traumatized colonist sharing the patient's room.</summary>
     public class JobDriver_GroupCounsel : JobDriver
     {
         private const int SessionTicks = 3200;

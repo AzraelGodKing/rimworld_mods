@@ -5,7 +5,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// AZR-72 — name a colonist's known flashback triggers only after the
+    /// Name a colonist's known flashback triggers only after the
     /// colony has seen them fire at least once.
     /// </summary>
     public static class TraumaTriggerUtility

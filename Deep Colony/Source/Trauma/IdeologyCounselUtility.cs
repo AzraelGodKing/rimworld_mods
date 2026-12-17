@@ -1,6 +1,6 @@
 namespace DeepColony
 {
-    /// <summary>C03 — Ideology counseling precepts. Fail-open without Ideology.</summary>
+    /// <summary>Ideology counseling precepts. Fail-open without Ideology.</summary>
     public static class IdeologyCounselUtility
     {
         public const string SacredDef = "DC_Precept_CounselingSacred";

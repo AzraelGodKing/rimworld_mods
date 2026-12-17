@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>A05 combat habits + B21 draft penalties (settings-gated).</summary>
+    /// <summary>Combat habits + draft penalties (settings-gated).</summary>
     public static class TraumaCombatUtility
     {
         public static void TickPawn(Pawn pawn)

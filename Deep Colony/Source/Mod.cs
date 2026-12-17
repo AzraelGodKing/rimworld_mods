@@ -63,7 +63,7 @@ namespace DeepColony
                     "DC_Settings_PresetHard".Translate()))
                 settings.ApplyPreset(DeepColonySettings.Preset.Hard);
 
-            // Grouped by system (AZR-622). The Soft/Default/Hard presets set the gameplay
+            // Grouped by system. The Soft/Default/Hard presets set the gameplay
             // values; the Display and Safety switches are left alone.
             Section(listing, "DC_Settings_Section_Perks");
             Check(listing, "DC_Settings_EnablePerks", ref settings.enablePerks);

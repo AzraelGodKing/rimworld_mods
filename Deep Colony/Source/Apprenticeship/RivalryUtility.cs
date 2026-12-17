@@ -10,7 +10,7 @@ namespace DeepColony
         private const int LevelBand = 2;
         // The hourly O(n²) pair sweep is split into slices run every 250 ticks: slice k
         // checks the pairs whose first colonist sits at an index ≡ k (mod 10). Every
-        // pair is still checked once an hour (AZR-665).
+        // pair is still checked once an hour.
         private const int SliceTicks = 250;
         private const int Slices = TickPhaseOffsets.Interval / SliceTicks;
         private static readonly List<Pawn> Scratch = new List<Pawn>();
@@ -79,7 +79,7 @@ namespace DeepColony
                 false);
         }
 
-        // Kept for the inspect line after the one-time message is gone (AZR-666).
+        // Kept for the inspect line after the one-time message is gone.
         private static void NoteRivalSkill(Pawn pawn, Pawn rival, SkillDef skill)
         {
             Comp_DeepColony comp = pawn.TryGetComp<Comp_DeepColony>();

@@ -77,7 +77,7 @@ namespace DeepColony
         }
 
         // Rows depend only on the perk defs and the two visibility settings, so they are
-        // built once instead of every frame (AZR-619).
+        // built once instead of every frame.
         private static List<(SkillDef skill, List<PerkDef> perks)> layout;
         private static bool layoutCapstones;
         private static bool layoutBranching;

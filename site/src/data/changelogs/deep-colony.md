@@ -10,6 +10,7 @@ Player-facing version **2.0.2** (`About.xml` `modVersion`). Stamp `deepcolony2-c
 - **Performance: mentoring** — XP arrives every tick a colonist works, and each gain re-checked whether a mentored apprentice should graduate. Graduation turns on the apprentice's level, so it is now checked when the level changes, plus once an in-game hour for pairs whose lead changed another way. The hour stamp is saved (`graduationCheckTick`) so Multiplayer clients check on the same tick. The skill-lead lookup in that check only runs when no skill is focused.
 - **Performance: untreated trauma alert** — checks the colonist's untreated-since timestamp before looking through their trauma.
 - **Cleanup** — removed six unused interval constants, the unused `TouchAverseUtility.TraitDefName`, four unused private-method parameters, a dead assignment in the family-tree dev tool, and unused `using` lines.
+- **Cleanup (comments)** — ticket-ID prefixes (C12, C18, D01–D24, AZR-65/70/71/73/97/157/622, and the rest) stripped from `Deep Colony/Source` comments. Deleted narrating comments on mentoring (`WorkGiver_BeginMentoring`, `MentorshipUtility`) and the `ModPack` class summary that restated the type name. No gameplay change.
 
 ## [2.0.1]
 

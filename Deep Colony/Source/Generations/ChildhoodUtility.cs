@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>C17 — colony-born kids keep a short "I grew up here" thought into adulthood.</summary>
+    /// <summary>Colony-born kids keep a short "I grew up here" thought into adulthood.</summary>
     public static class ChildhoodUtility
     {
         public static void TryGrant(Pawn pawn)

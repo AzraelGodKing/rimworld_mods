@@ -7,7 +7,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>AZR-71 — export the Legacy tab as a written colony chronicle.</summary>
+    /// <summary>Export the Legacy tab as a written colony chronicle.</summary>
     public static class ChronicleUtility
     {
         public static string BuildText()

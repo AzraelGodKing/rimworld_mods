@@ -8,7 +8,7 @@ using Verse;
 namespace DeepColony.Patches
 {
     /// <summary>
-    /// AZR-157 — newborns fail generation when the mother's pawnkind lists
+    /// Newborns fail generation when the mother's pawnkind lists
     /// skill / work-tag gates a baby cannot meet (HAR copies the mother's kindDef).
     /// Adults are never rewritten.
     ///
@@ -166,7 +166,7 @@ namespace DeepColony.Patches
         }
 
         // object.MemberwiseClone copies every field, base-class private ones included and
-        // whatever the runtime type is (AZR-623). The old GetFields walk missed Def's private
+        // whatever the runtime type is. The old GetFields walk missed Def's private
         // fields. The clone keeps the source's defName, index and shortHash on purpose: it is
         // never registered, and a saved newborn's kindDef must load as the real def.
         private static readonly Func<object, object> memberwiseClone =

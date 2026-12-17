@@ -179,7 +179,7 @@ namespace DeepColony
                 dy += 36f;
             }
 
-            // AZR-310 — per-reason totals between attitude/envoy controls and ledger.
+            // Per-reason totals between attitude/envoy controls and ledger.
             Widgets.Label(new Rect(inner.x, dy, inner.width, 22f), "DC_RepReasonTotals".Translate());
             dy += 22f;
             var gc = GameComp_DeepColony.Instance;

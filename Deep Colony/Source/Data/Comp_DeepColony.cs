@@ -93,10 +93,10 @@ namespace DeepColony
         /// <summary>Past mentor display names for teaching-lineage flavor (newest last).</summary>
         public List<string> teacherLineage = new List<string>();
 
-        /// <summary>Past mentors' thing ids, newest last, for the family tree (AZR-712).</summary>
+        /// <summary>Past mentors' thing ids, newest last, for the family tree.</summary>
         public List<int> pastMentorIds = new List<int>();
 
-        /// <summary>The skill two rivals shared when the rivalry formed, and with whom (AZR-666).</summary>
+        /// <summary>The skill two rivals shared when the rivalry formed, and with whom.</summary>
         public string? lastRivalSkillDefName;
         public int lastRivalId = -1;
 
@@ -484,7 +484,7 @@ namespace DeepColony
             if (perkGatesBackfilled) return;
             if (!DeepColonySettings.Get.enablePerks) return;
             // NPC perks off: visitors and raiders skip the sync and hediffs. The flag stays
-            // unset, so a pawn who later joins gets their perks then (AZR-621).
+            // unset, so a pawn who later joins gets their perks then.
             if (!DeepColonySettings.Get.npcPerks && Pawn?.Faction?.IsPlayer != true) return;
             perkGatesBackfilled = true;
             SyncPerksToSkillLevels(announce: announce);
@@ -721,7 +721,7 @@ namespace DeepColony
 
         // The inspect string runs every frame while the pawn is selected and walks
         // relations, memories and saved ids. Rebuilt every ~120 ticks, or every two
-        // seconds of real time so it still updates while paused (AZR-619).
+        // seconds of real time so it still updates while paused.
         private const int InspectCacheTicks = 120;
         private const float InspectCacheSeconds = 2f;
         [Unsaved] private string? inspectCache;
@@ -863,7 +863,7 @@ namespace DeepColony
             return top == null ? line : line + "\n" + top;
         }
 
-        // Up to three counselors with the most sessions, "Name ×n" (AZR-711).
+        // Up to three counselors with the most sessions, "Name ×n".
         private string? TopCounselorsInspect()
         {
             if (counselCountsByPawn == null || counselCountsByPawn.Count < 2) return null;
@@ -881,7 +881,7 @@ namespace DeepColony
             return "DC_InspectCounselors".Translate(string.Join(", ", parts));
         }
 
-        // Skills climbing back toward their recorded peak learn at double speed (AZR-710).
+        // Skills climbing back toward their recorded peak learn at double speed.
         private string? MuscleMemoryInspect()
         {
             var pawn = Pawn;
@@ -1019,7 +1019,7 @@ namespace DeepColony
             Scribe_Values.Look(ref lastKinDownedTick, "lastKinDownedTick", -1);
             Scribe_Values.Look(ref lastEmptyNestTick, "lastEmptyNestTick", -1);
             Scribe_Values.Look(ref traditionTeachNoted, "traditionTeachNoted", false);
-            // Skip empty ID-keyed collections on save to curb XML bloat (AZR-618).
+            // Skip empty ID-keyed collections on save to curb XML bloat.
             Dictionary<int, int>? reconcileSave = reconcileCountsByPawn;
             Dictionary<int, float>? comfortSave = touchComfortByPawn;
             if (Scribe.mode == LoadSaveMode.Saving)

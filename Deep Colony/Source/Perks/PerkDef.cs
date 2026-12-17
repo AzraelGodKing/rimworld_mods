@@ -15,13 +15,13 @@ namespace DeepColony
         public string prerequisitePerk;
         public HediffDef hediff;
 
-        /// <summary>A02 — mutually exclusive sibling perk defNames (same tier).</summary>
+        /// <summary>Mutually exclusive sibling perk defNames (same tier).</summary>
         public List<string> exclusiveWith;
 
-        /// <summary>A02 — alternate L15 branch; hidden unless branching perks enabled.</summary>
+        /// <summary>Alternate L15 branch; hidden unless branching perks enabled.</summary>
         public bool alternateBranch;
 
-        /// <summary>A01 — L20 capstone; hidden unless capstones enabled.</summary>
+        /// <summary>L20 capstone; hidden unless capstones enabled.</summary>
         public bool capstone;
 
         public bool HasPrerequisite => !prerequisitePerk.NullOrEmpty();

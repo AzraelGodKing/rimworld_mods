@@ -130,12 +130,12 @@ namespace DeepColony
                 patientComp?.NoteCounselingSession();
             }
 
-            // Sustained counseling also eases chronic stress (B04).
+            // Sustained counseling also eases chronic stress.
             if (DeepColonySettings.Get.enableChronicTrauma)
                 TraumaRecoveryUtility.HealChronicFromTherapy(patient);
         }
 
-        /// <summary>B07 — Social skill, opinion, and room quality scale therapy.</summary>
+        /// <summary>Social skill, opinion, and room quality scale therapy.</summary>
         public static float TherapyQualityMultiplier(Pawn counselor, Pawn patient)
         {
             float mult = 1f;
@@ -173,7 +173,7 @@ namespace DeepColony
             return Mathf.Clamp(mult, 0.50f, 2.00f);
         }
 
-        /// <summary>D07 — indoor room with no work benches is a quieter place to talk.</summary>
+        /// <summary>Indoor room with no work benches is a quieter place to talk.</summary>
         public static bool IsQuietCounselRoom(Room room)
         {
             if (room == null || room.PsychologicallyOutdoors) return false;

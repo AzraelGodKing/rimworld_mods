@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>C21 — colony-raised siblings: extra opinion (teach-gap is in MentorshipUtility).</summary>
+    /// <summary>Colony-raised siblings: extra opinion (teach-gap is in MentorshipUtility).</summary>
     public class ThoughtWorker_SiblingBond : ThoughtWorker
     {
         protected override ThoughtState CurrentSocialStateInternal(Pawn pawn, Pawn other)

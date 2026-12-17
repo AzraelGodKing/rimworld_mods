@@ -5,7 +5,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// Lookups over every PerkDef, built once on first use (AZR-621). Perk sync used to
+    /// Lookups over every PerkDef, built once on first use. Perk sync used to
     /// rescan all perks for each perk's exclusivity, which is quadratic in the perk count.
     /// </summary>
     internal static class PerkIndex

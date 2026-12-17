@@ -17,7 +17,7 @@ namespace DeepColony.Patches
             Faction? faction = info.Instigator?.Faction;
             Pawn? instigatorPawn = info.Instigator as Pawn;
 
-            // B13 — betrayal: hurt by someone they liked / former colonist.
+            // Betrayal: hurt by someone they liked / former colonist.
             if (instigatorPawn != null
                 && victim.relations != null
                 && (victim.relations.OpinionOf(instigatorPawn) >= 25
@@ -30,7 +30,6 @@ namespace DeepColony.Patches
                 }
             }
 
-            // A06 specialty routes
             if (IsFireDamage(info, victim) && Rand.Chance(SpecialtyChance)
                 && DC_DefOf.DC_Trauma_Fire != null)
             {

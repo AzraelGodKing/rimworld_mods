@@ -4,7 +4,7 @@ using Verse.AI;
 
 namespace DeepColony
 {
-    /// <summary>D19 — wardens who are family will talk to unwavering kin prisoners.</summary>
+    /// <summary>Wardens who are family will talk to unwavering kin prisoners.</summary>
     public class WorkGiver_FamilyLoyalty : WorkGiver_Scanner
     {
         public override ThingRequest PotentialWorkThingRequest =>

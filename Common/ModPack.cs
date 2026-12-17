@@ -3,9 +3,6 @@ using Verse;
 
 namespace AzraelCommon
 {
-    /// <summary>
-    /// Resolve the running pack that loaded this DLL.
-    /// </summary>
     internal static class ModPack
     {
         /// <summary>

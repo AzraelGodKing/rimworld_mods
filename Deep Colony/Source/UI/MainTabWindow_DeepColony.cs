@@ -15,7 +15,7 @@ namespace DeepColony
     }
 
     /// <summary>
-    /// The single Deep Colony main button (AZR-622). Perks, Legacy, Reputation and
+    /// The single Deep Colony main button. Perks, Legacy, Reputation and
     /// Body &amp; Codex are sub-tabs; a sub-tab hides while its system is off.
     /// </summary>
     public class MainTabWindow_DeepColony : MainTabWindow

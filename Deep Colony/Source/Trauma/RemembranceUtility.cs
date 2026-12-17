@@ -4,7 +4,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>B18 — annual mood day remembering fallen colonists.</summary>
+    /// <summary>Annual mood day remembering fallen colonists.</summary>
     public static class RemembranceUtility
     {
         private const int TicksPerYear = 3600000; // 60 days

@@ -5,7 +5,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>C15 — spend silver or a gift to write a ledger row (still AddFactionDrift).</summary>
+    /// <summary>Spend silver or a gift to write a ledger row (still AddFactionDrift).</summary>
     public static class TributeUtility
     {
         public const int SilverCost = 200;
