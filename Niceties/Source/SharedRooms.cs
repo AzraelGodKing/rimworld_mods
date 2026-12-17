@@ -8,7 +8,7 @@ using Verse.Sound;
 
 namespace Niceties
 {
-    /// <summary>Loaded once at startup instead of looked up every frame (AZR-532).</summary>
+    /// <summary>Loaded once at startup instead of looked up every frame.</summary>
     [StaticConstructorOnStartup]
     internal static class SharedRoomTex
     {
@@ -19,7 +19,7 @@ namespace Niceties
     /// <summary>
     /// Share-room toggle that works on a multi-selection: every selected bed's room is set to
     /// the opposite of the first one's state, once per room. The default grouped toggle flips
-    /// each bed, so two beds in one room cancelled out (AZR-568).
+    /// each bed, so two beds in one room cancelled out.
     /// </summary>
     public class Command_ShareRoom : Command_Toggle
     {
@@ -56,7 +56,7 @@ namespace Niceties
     /// <summary>
     /// A titled colonist whose bed is in a room marked shared (with someone other than a
     /// partner) loses the personal bedroom their title asks for. Vanilla's own alert says the
-    /// bedroom is wrong; this one says the share mark is why (AZR-568).
+    /// bedroom is wrong; this one says the share mark is why.
     /// </summary>
     public class Alert_NicetiesNobleSharedRoom : Alert
     {
@@ -322,9 +322,9 @@ namespace Niceties
         }
 
         /// <summary>
-        /// Skip disturbance only when the disturber owns a bed in the sleeper's room (AZR-567).
+        /// Skip disturbance only when the disturber owns a bed in the sleeper's room.
         /// Visitors and non-roommate colonists still wake the sleeper. Cheap checks run first,
-        /// and the room's owners come from a cache refreshed every 250 ticks (AZR-549).
+        /// and the room's owners come from a cache refreshed every 250 ticks.
         /// </summary>
         internal static bool ShouldSkipDisturbedSleep(Pawn sleeper, Pawn? source)
         {

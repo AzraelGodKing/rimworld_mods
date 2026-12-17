@@ -18,7 +18,7 @@ namespace Niceties
         private static readonly HashSet<string> Warned = new HashSet<string>();
         private static readonly HashSet<string> Missing = new HashSet<string>();
 
-        /// <summary>True when a patch for this feature was skipped; shown in Mod Options (AZR-533).</summary>
+        /// <summary>True when a patch for this feature was skipped; shown in Mod Options.</summary>
         internal static bool Unavailable(string feature) => Missing.Contains(feature);
 
         internal static bool Exists(Type type, string methodName, Type[] args, string feature)

@@ -81,7 +81,7 @@ namespace AzraelCommon
             LongEventHandler.ExecuteWhenFinished(FlushToHub);
             LongEventHandler.ExecuteWhenFinished(() =>
             {
-                // Early load can run before the game/world exists — LetterStack getter NREs. AZR-345.
+                // Early load can run before the game/world exists — LetterStack getter NREs.
                 try
                 {
                     if (Current.Game == null || Find.LetterStack == null)

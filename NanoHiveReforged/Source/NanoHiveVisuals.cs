@@ -5,7 +5,7 @@ using Verse;
 
 namespace NanoHiveReforged
 {
-    // Repair shimmer (AZR-612): a pulsing glow on a hive while it repairs, and a
+    // Repair shimmer: a pulsing glow on a hive while it repairs, and a
     // spark that fades on each thing it repaired in the last cycle. Draw-only:
     // nothing here ticks, saves or uses Rand, so a player who turns it off
     // never desyncs in Multiplayer. Vanilla shaders only, so the same code runs

@@ -36,7 +36,7 @@ namespace Niceties
 
         /// <summary>
         /// Runs from a prefix on <c>CalculateDrawLocs</c>, after the entries are filled and
-        /// before the layout reads them (AZR-547). Settings are read once and the list is
+        /// before the layout reads them. Settings are read once and the list is
         /// rebuilt in one pass. A map group left with no visible colonist gets the same
         /// pawn-less entry vanilla uses for an empty map, so the group count the layout was
         /// given stays right.
@@ -141,7 +141,7 @@ namespace Niceties
 
         /// <summary>
         /// Casket pawns always (when the nicety is on). Growth-vat children and pawns in a
-        /// biosculpter pod or subcore scanner only when their own local option is ticked (AZR-568).
+        /// biosculpter pod or subcore scanner only when their own local option is ticked.
         /// </summary>
         private static bool Hides(Pawn? pawn)
         {
@@ -178,7 +178,7 @@ namespace Niceties
             return thing != null && thing.Spawned ? thing : null;
         }
 
-        /// <summary>Click "+N": a list of the hidden pawns; picking one jumps to their casket (AZR-568).</summary>
+        /// <summary>Click "+N": a list of the hidden pawns; picking one jumps to their casket.</summary>
         private static void OpenRoster()
         {
             List<FloatMenuOption> options = new List<FloatMenuOption>();

@@ -14,7 +14,7 @@ namespace Azrael
         public float factor = 1f;
     }
 
-    /// <summary>A named multiplier a sister mod reads for its own world simulation (AZR-589).</summary>
+    /// <summary>A named multiplier a sister mod reads for its own world simulation.</summary>
     public class TrafficWeight
     {
         public string? key;
@@ -43,7 +43,7 @@ namespace Azrael
         private static Dictionary<StorytellerDef, Dictionary<string, float>>? trafficByStoryteller;
 
         /// <summary>
-        /// Public contract for Living World (AZR-589), read by reflection: the multiplier for
+        /// Public contract for Living World, read by reflection: the multiplier for
         /// <paramref name="key"/> (e.g. "spawnChance") under the running storyteller. 1 when the
         /// storyteller has no table, the key is unknown, or the series weights setting is off.
         /// Deterministic for Multiplayer as long as every player has the host's Azrael settings.

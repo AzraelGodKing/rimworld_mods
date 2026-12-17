@@ -70,14 +70,14 @@ namespace Niceties
             ui = NicetiesUiPrefs.Defaults;
         }
 
-        /// <summary>Per-feature reset, including that feature's UI-only preferences (AZR-656).</summary>
+        /// <summary>Per-feature reset, including that feature's UI-only preferences.</summary>
         public void ResetFeature(NicetiesFeature feature)
         {
             sim.ResetFeature(feature);
             ui.ResetFeature(feature);
         }
 
-        /// <summary>Soft / Default / Hard / Custom for the options label (AZR-293).</summary>
+        /// <summary>Soft / Default / Hard / Custom for the options label.</summary>
         public string ActivePresetLabelKey()
         {
             switch (NicetiesPresets.Active(sim))

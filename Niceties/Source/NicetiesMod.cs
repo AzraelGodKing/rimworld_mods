@@ -10,7 +10,7 @@ namespace Niceties
 
         private static readonly bool[] Expanded = { true, true, true, true, true, true, true };
 
-        /// <summary>Vanilla animals offered as one-click melee caps (AZR-702). Missing defs are skipped.</summary>
+        /// <summary>Vanilla animals offered as one-click melee caps. Missing defs are skipped.</summary>
         private static readonly string[] CapButtons = { "Cat", "Alpaca", "Deer", "Muffalo" };
 
         private Vector2 settingsScroll;
@@ -209,8 +209,8 @@ namespace Niceties
         }
 
         /// <summary>
-        /// Section header: collapse arrow, master toggle, a per-feature reset (AZR-656), and a
-        /// status line when the nicety cannot run here (AZR-533). Returns true when the nested
+        /// Section header: collapse arrow, master toggle, a per-feature reset, and a
+        /// status line when the nicety cannot run here. Returns true when the nested
         /// knobs should be drawn.
         /// </summary>
         private static bool DrawFeature(Listing_Standard listing, NicetiesFeature feature, string labelKey,

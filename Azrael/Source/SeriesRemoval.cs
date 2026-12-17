@@ -100,7 +100,7 @@ namespace Azrael
             return n;
         }
 
-        /// <summary>The one ownership test used for every kind of content (AZR-587).</summary>
+        /// <summary>The one ownership test used for every kind of content.</summary>
         internal static bool Owns(Def? def, string packageId)
         {
             if (def?.modContentPack == null || string.IsNullOrEmpty(packageId))
@@ -461,7 +461,7 @@ namespace Azrael
             }
 
             // Colonists on a map this mod generated (Strata floors), not on any pocket map:
-            // Anomaly and Odyssey pocket maps belong to vanilla (AZR-587).
+            // Anomaly and Odyssey pocket maps belong to vanilla.
             int onModMap = 0;
             foreach (Map map in Find.Maps)
             {
@@ -573,7 +573,7 @@ namespace Azrael
                 }
                 else
                 {
-                    // Map-wide and only undone by hand, so confirm first (AZR-690).
+                    // Map-wide and only undone by hand, so confirm first.
                     RemovalReport confirmed = report;
                     Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                         "Azrael_Removal_Confirm".Translate(confirmed.Deconstructables.Count, confirmed.Display),

@@ -15,12 +15,12 @@ namespace Niceties
 
         /// <summary>
         /// True when this cell leads somewhere else, such as stairs or another map portal.
-        /// A region touching an exit is never closed (AZR-569).
+        /// A region touching an exit is never closed.
         /// </summary>
         bool IsExit(int index);
     }
 
-    /// <summary>Reusable buffers, so a flood fill allocates nothing once warm (AZR-549).</summary>
+    /// <summary>Reusable buffers, so a flood fill allocates nothing once warm.</summary>
     public sealed class EncloseScratch
     {
         internal int[] Visit = new int[0];
@@ -209,7 +209,7 @@ namespace Niceties
 
         /// <summary>
         /// Picks the step-aside cell: nearest by squared distance, ties broken by lower z,
-        /// then lower x, so every machine picks the same cell (AZR-571).
+        /// then lower x, so every machine picks the same cell.
         /// Returns the index into the candidate lists, or -1 when there is none.
         /// </summary>
         public static int PickStepAside(int fromX, int fromZ, List<int> xs, List<int> zs, List<bool> reachable)
