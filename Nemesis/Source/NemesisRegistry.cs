@@ -28,7 +28,7 @@ namespace Nemesis
 
         /// <summary>
         /// Skip harassment while a large hostile force is already on the player map, counting
-        /// every Strata level linked to it, so deep raids in the cellars count too (AZR-556).
+        /// every Strata level linked to it, so deep raids in the cellars count too.
         /// </summary>
         public static bool ShouldDeferActions(Map map)
         {

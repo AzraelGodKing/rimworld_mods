@@ -8,11 +8,11 @@ using Verse.AI.Group;
 namespace Nemesis
 {
     /// <summary>
-    /// Lord for a nemesis assault (AZR-554). The captain hunts the fixation target first (and
+    /// Lord for a nemesis assault. The captain hunts the fixation target first (and
     /// carries them off when kidnap is allowed), escorts guard the captain, and everyone pulls
     /// back once the raid has lost most of its fighters. With an Odyssey shuttle drop the
     /// lord waits for the shuttle to unload the captain, and the retreat goes back to the
-    /// shuttle (AZR-706).
+    /// shuttle.
     /// </summary>
     public class LordJob_NemesisHunt : LordJob
     {
@@ -51,7 +51,6 @@ namespace Nemesis
 
         public int HuntId => huntId;
         public bool Kidnap => kidnap;
-        public NemesisTactic Tactic => tactic;
         public IntVec3 StageCell => stageCell;
 
         /// <summary>The captain holds at the landing point (Commander, until released).</summary>

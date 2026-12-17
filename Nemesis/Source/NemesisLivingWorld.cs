@@ -9,7 +9,7 @@ using Verse;
 namespace Nemesis
 {
     /// <summary>
-    /// Living World listener (AZR-556, AZR-722). Registers on Living World's soft event bus by
+    /// Living World listener. Registers on Living World's soft event bus by
     /// reflection and reacts to two stable kinds, read from ground truth (<c>trueKind</c>):
     /// <list type="bullet">
     /// <item><c>Collapse</c> of a hunt's faction: the nemesis escalates (nothing left to lose)

@@ -55,7 +55,7 @@ namespace Nemesis
         }
     }
 
-    // --- Pawn.Kill: one patch class for every Nemesis hook (AZR-535) ---
+    // --- Pawn.Kill: one patch class for every Nemesis hook ---
 
     /// <summary>
     /// Every Nemesis hook on Pawn.Kill, in one prefix and one postfix, so each death costs one
@@ -351,7 +351,7 @@ namespace Nemesis
     /// <summary>
     /// Generates the <c>Nemesis_HuntSite</c> world object def as a copy of vanilla's Site def
     /// (same class, comps and icons), so hunt camps behave like any site while their defName
-    /// carries "Nemesis" for Living World's tile avoidance (AZR-555). Implied defs get short
+    /// carries "Nemesis" for Living World's tile avoidance. Implied defs get short
     /// hashes and resolve with the rest.
     /// </summary>
     [HarmonyPatch(typeof(DefGenerator), nameof(DefGenerator.GenerateImpliedDefs_PreResolve))]

@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace Nemesis
@@ -34,7 +33,7 @@ namespace Nemesis
 
     /// <summary>
     /// A dossier note, stored as a translation key plus arguments and translated when drawn,
-    /// so notes follow the language setting (AZR-555). An argument that starts with
+    /// so notes follow the language setting. An argument that starts with
     /// <see cref="KeyArg"/> is itself a key; one that starts with <see cref="ThingArg"/> is a
     /// ThingDef name shown by its label. Notes from 1.x saves keep their stored text.
     /// </summary>
@@ -136,7 +135,7 @@ namespace Nemesis
     /// <summary>Persistent signatures for one hunt. Never required to end it.</summary>
     public static class NemesisTells
     {
-        // Every value of each enum, so adding one never needs a hand-kept count (AZR-535).
+        // Every value of each enum, so adding one never needs a hand-kept count.
         private static readonly NemesisVoice[] Voices = (NemesisVoice[])System.Enum.GetValues(typeof(NemesisVoice));
         private static readonly NemesisMark[] Marks = (NemesisMark[])System.Enum.GetValues(typeof(NemesisMark));
         private static readonly NemesisHabit[] Habits = (NemesisHabit[])System.Enum.GetValues(typeof(NemesisHabit));
@@ -246,7 +245,7 @@ namespace Nemesis
                     GenPlace.TryPlaceThing(ThingMaker.MakeThing(NemesisDefOf.Nemesis_CallingCard), cell, map, ThingPlaceMode.Near);
                     break;
                 case NemesisMark.Scrawl:
-                    // Their own art now, not just a note (AZR-536).
+                    // Their own art now, not just a note.
                     FilthMaker.TryMakeFilth(cell, map, NemesisDefOf.Nemesis_Scrawl, 1);
                     break;
                 case NemesisMark.ArrangedCorpse:

@@ -20,7 +20,7 @@ namespace Nemesis
 
         /// <summary>
         /// This game's component. Set in the constructor, so the five Kill patches and the
-        /// other hot hooks no longer scan the game's component list on every call (AZR-535).
+        /// other hot hooks no longer scan the game's component list on every call.
         /// </summary>
         public static GameComponent_Nemesis? Instance
         {
@@ -164,7 +164,7 @@ namespace Nemesis
                 }
             }
 
-            // Fixed cadence: a per-client view (Find.CurrentMap) must never pick the tick (AZR-658).
+            // Fixed cadence: a per-client view (Find.CurrentMap) must never pick the tick.
             if (t % HealthCheckInterval == 0)
                 CheckNemesisHealth(h);
             if (!h.active) return;
@@ -306,7 +306,7 @@ namespace Nemesis
             h.active = true;
             h.truceUntilTick = -1;
             h.nextActionTick = Find.TickManager.TicksGame + 120000;
-            // The truce was a real breather: the captain comes back calmer (AZR-661).
+            // The truce was a real breather: the captain comes back calmer.
             float discount = NemesisMod.Settings?.truceAggressionDiscount ?? 2f;
             h.aggressionLevel = Mathf.Max(1f, h.aggressionLevel - discount);
 
@@ -627,7 +627,7 @@ namespace Nemesis
                 h.nextActionTick = now + 120000;
                 h.ClearCaches();
                 // Freed off-map (traded, another mod): park them like every other escape, so no
-                // stale lord or loose world-pawn state is left (AZR-660). On a map they are mid
+                // stale lord or loose world-pawn state is left. On a map they are mid
                 // escape; KeepPinned catches them once they leave.
                 if (!nemesis.Spawned && nemesis.GetCaravan() == null)
                 {
@@ -709,7 +709,7 @@ namespace Nemesis
                     break;
                 case NemesisEndReason.Captured:
                     // Capture normally resolves through the capture dialog; this covers a
-                    // caller (API, another mod) that ends a hunt as captured directly (AZR-705).
+                    // caller (API, another mod) that ends a hunt as captured directly.
                     Find.LetterStack.ReceiveLetter(
                         "Nemesis_Letter_EndedCapturedTitle".Translate(title),
                         "Nemesis_Letter_EndedCapturedBody".Translate(name),
@@ -881,7 +881,7 @@ namespace Nemesis
 
         /// <summary>
         /// An ion storm on the home map pulls an aggressive nemesis's next move forward to within
-        /// a few hours, once per storm (AZR-556). The move itself is weighted toward force.
+        /// a few hours, once per storm. The move itself is weighted toward force.
         /// </summary>
         private void TryBaitIonStorm(NemesisData h, int now)
         {
@@ -942,7 +942,7 @@ namespace Nemesis
                 caravan *= Mathf.Lerp(1f, pettyMul, 0.5f);
             }
 
-            // Ion-storm baiting (AZR-556): while Stormproof's ion storm has your turrets and
+            // Ion-storm baiting: while Stormproof's ion storm has your turrets and
             // power down, the nemesis goes for force, not petty sabotage.
             if (IonBaitingOn && SoftCompat.IonStormActive(map))
             {
@@ -1136,7 +1136,7 @@ namespace Nemesis
 
             if (Scribe.mode != LoadSaveMode.Saving && saveVersion < CurrentSaveVersion)
             {
-                // 1.x: one hunt in "nemesisData", bounty on the component (AZR-552).
+                // 1.x: one hunt in "nemesisData", bounty on the component.
                 Scribe_Deep.Look(ref legacyData, "nemesisData");
                 Scribe_Values.Look(ref legacyBounty, "bountySilver", 0);
             }

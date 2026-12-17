@@ -36,7 +36,7 @@ namespace Nemesis
             Widgets.BeginScrollView(inRect, ref settingsScroll, viewRect);
             listing.Begin(new Rect(0f, 0f, viewRect.width, 99999f));
 
-            // Presets (AZR-572).
+            // Presets.
             Rect presetRow = listing.GetRect(30f);
             float third = (presetRow.width - 12f) / 3f;
             if (Widgets.ButtonText(new Rect(presetRow.x, presetRow.y, third, 30f), "Nemesis_Settings_PresetRelentless".Translate()))

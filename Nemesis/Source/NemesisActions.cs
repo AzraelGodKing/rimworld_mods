@@ -35,7 +35,7 @@ namespace Nemesis
                     WastePackDrop(data, map);
                     break;
                 case NemesisAction.FakeSignalAmbush:
-                    FakeSignalAmbush(data, map);
+                    FakeSignalAmbush(data);
                     break;
                 case NemesisAction.CaravanHarass:
                     CaravanHarass(data, map);
@@ -185,7 +185,7 @@ namespace Nemesis
             if (injectMissed && nemesis != null && (!nemesis.Spawned || nemesis.Map != map))
             {
                 // The raid group never took them; walk in at the edge with their own assault
-                // lord, or a lordless raider just stands there (AZR-659).
+                // lord, or a lordless raider just stands there.
                 if (RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entry, map, 0f)
                     && NemesisPawnUtil.TrySpawnOnMap(nemesis, map, entry)
                     && nemesis.GetLord() == null && nemesis.Faction != null && !nemesis.Faction.IsPlayer)
@@ -240,9 +240,9 @@ namespace Nemesis
         }
 
         /// <summary>
-        /// The captain leads their own hunt lord (AZR-554) beside a supporting raid run with the
-        /// tactic's strategy. With Odyssey the captain may land by shuttle instead of walking in
-        /// (AZR-706). Public for the dev-mode tactic actions.
+        /// The captain leads their own hunt lord beside a supporting raid run with the
+        /// tactic's strategy. With Odyssey the captain may land by shuttle instead of walking
+        /// in. Public for the dev-mode tactic actions.
         /// </summary>
         public static void NemesisAssault(NemesisData data, Map map, NemesisTactic tactic, bool kidnap,
             bool? forceShuttle = null)
@@ -354,7 +354,7 @@ namespace Nemesis
                 new GlobalTargetInfo(center, map));
         }
 
-        private static void FakeSignalAmbush(NemesisData data, Map map)
+        private static void FakeSignalAmbush(NemesisData data)
         {
             // Stage 1: believable offer. Stage 2 fires from GameComponent after delay.
             data.pendingFakeAmbush = true;

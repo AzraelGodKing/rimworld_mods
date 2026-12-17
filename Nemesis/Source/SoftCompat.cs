@@ -47,7 +47,7 @@ namespace Nemesis
         private static Map? _surfaceMap;
         private static int _surfaceMapTick = int.MinValue / 2;
 
-        // Bound once as typed delegates: no object[] or boxing per call (AZR-535).
+        // Bound once as typed delegates: no object[] or boxing per call.
         private static Func<Map, bool>? _strataIsUnderground;
         private static Func<Map, bool>? _strataIsUpper;
         private static Func<Map, List<Map>>? _strataReachable;
@@ -174,7 +174,7 @@ namespace Nemesis
 
         /// <summary>
         /// Fail-open copy of a hunt epitaph onto Deep Colony's Legacy letters, through its public
-        /// FamilyLetterUtility.RecordNote (no letter), so its own trim and save rules apply (AZR-556).
+        /// FamilyLetterUtility.RecordNote (no letter), so its own trim and save rules apply.
         /// Azrael's series hub looks this method up by name: keep the name.
         /// </summary>
         public static void OfferEpitaphToDeepColony(string title, string body)
@@ -233,34 +233,38 @@ namespace Nemesis
 
             try
             {
-                PawnGenerationRequest req = new PawnGenerationRequest(
-                    kind, faction, PawnGenerationContext.NonPlayer,
-                    forceGenerateNewPawn: true, canGeneratePawnRelations: false);
-                Pawn animal = PawnGenerator.GeneratePawn(req);
-                IntVec3 cell = IntVec3.Invalid;
-                if (near != null && near.Spawned && near.Map == map)
-                    CellFinder.TryFindRandomSpawnCellForPawnNear(near.Position, map, out cell, 3);
-                if (!cell.IsValid)
-                    CellFinder.TryFindRandomEdgeCellWith(c => c.Standable(map) && !c.Fogged(map), map, 0f, out cell);
-                if (!cell.IsValid) return;
-                GenSpawn.Spawn(animal, cell, map);
-
-                Lord? lord = near?.GetLord();
-                if (lord != null)
-                    lord.AddPawn(animal);
-                else
-                {
-                    LordMaker.MakeNewLord(
-                        faction,
-                        new LordJob_AssaultColony(faction, canKidnap: false, canTimeoutOrFlee: true),
-                        map,
-                        new[] { animal });
-                }
+                SpawnEscortBeside(map, faction, kind, near, 3);
             }
             catch (Exception e)
             {
                 Log.Warning("[Nemesis] Mount escort spawn failed (" + kind.defName + "): " + e.Message);
             }
+        }
+
+        /// <summary>
+        /// Generates one escort of <paramref name="kind"/>, spawns it near the captain (else at a
+        /// map edge) and puts it in the captain's lord, or a new assault lord when there is none.
+        /// </summary>
+        private static void SpawnEscortBeside(Map map, Faction faction, PawnKindDef kind, Pawn? near, int radius)
+        {
+            Pawn escort = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                kind, faction, PawnGenerationContext.NonPlayer,
+                forceGenerateNewPawn: true, canGeneratePawnRelations: false));
+            IntVec3 cell = IntVec3.Invalid;
+            if (near != null && near.Spawned && near.Map == map)
+                CellFinder.TryFindRandomSpawnCellForPawnNear(near.Position, map, out cell, radius);
+            if (!cell.IsValid)
+                CellFinder.TryFindRandomEdgeCellWith(c => c.Standable(map) && !c.Fogged(map), map, 0f, out cell);
+            if (!cell.IsValid) return;
+            GenSpawn.Spawn(escort, cell, map);
+
+            Lord? lord = near?.GetLord();
+            if (lord != null)
+                lord.AddPawn(escort);
+            else
+                LordMaker.MakeNewLord(faction,
+                    new LordJob_AssaultColony(faction, canKidnap: false, canTimeoutOrFlee: true),
+                    map, new[] { escort });
         }
 
         private const int WarcasketMinLevel = 5;
@@ -309,23 +313,7 @@ namespace Nemesis
             kind ??= kinds.RandomElement();
             try
             {
-                Pawn casket = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
-                    kind, faction, PawnGenerationContext.NonPlayer,
-                    forceGenerateNewPawn: true, canGeneratePawnRelations: false));
-                IntVec3 cell = IntVec3.Invalid;
-                if (near != null && near.Spawned && near.Map == map)
-                    CellFinder.TryFindRandomSpawnCellForPawnNear(near.Position, map, out cell, 4);
-                if (!cell.IsValid)
-                    CellFinder.TryFindRandomEdgeCellWith(c => c.Standable(map) && !c.Fogged(map), map, 0f, out cell);
-                if (!cell.IsValid) return;
-                GenSpawn.Spawn(casket, cell, map);
-                Lord? lord = near?.GetLord();
-                if (lord != null)
-                    lord.AddPawn(casket);
-                else
-                    LordMaker.MakeNewLord(faction,
-                        new LordJob_AssaultColony(faction, canKidnap: false, canTimeoutOrFlee: true),
-                        map, new[] { casket });
+                SpawnEscortBeside(map, faction, kind, near, 4);
             }
             catch (Exception e)
             {
@@ -389,7 +377,7 @@ namespace Nemesis
 
         private static readonly List<Map> EmptyMaps = new List<Map>();
 
-        /// <summary>Stormproof says an ion storm is running on this map (AZR-556 baiting).</summary>
+        /// <summary>Stormproof says an ion storm is running on this map (baiting).</summary>
         public static bool IonStormActive(Map? map) =>
             map != null && StormproofActive && AzraelCommon.StormproofClient.IonStormActive(map);
 

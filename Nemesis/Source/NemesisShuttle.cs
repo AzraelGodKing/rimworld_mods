@@ -8,7 +8,7 @@ using Verse.AI.Group;
 namespace Nemesis
 {
     /// <summary>
-    /// Odyssey shuttle drop and extract (AZR-706). A captain from a faction that can fly lands
+    /// Odyssey shuttle drop and extract. A captain from a faction that can fly lands
     /// by shuttle, the shuttle waits at the landing spot, and the hunt lord's retreat runs back
     /// to it. Fail-open: any missing def or error falls back to walking in.
     /// </summary>

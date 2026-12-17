@@ -15,7 +15,7 @@ namespace Nemesis
         private Vector2 scrollPos;
 
         // Translated hunt lines, rebuilt when the hunt changes or every RefreshFrames frames,
-        // instead of about twenty Translate calls per frame (AZR-535).
+        // instead of about twenty Translate calls per frame.
         private const int RefreshFrames = 30;
         private int cachedHuntId = -1;
         private int cachedFrame = int.MinValue / 2;
@@ -56,7 +56,7 @@ namespace Nemesis
             leadCost = NemesisInformants.LeadCost(data);
             buyLeadLabel = "Nemesis_Dossier_BuyLead".Translate(leadCost);
             postBountyLabel = "Nemesis_Dossier_PostBounty".Translate(leadCost);
-            // Notes are keys + args, translated here so they follow the language (AZR-555).
+            // Notes are keys + args, translated here so they follow the language.
             noteLines.Clear();
             List<NemesisNote>? notes = data.notes;
             if (notes != null)
@@ -109,7 +109,7 @@ namespace Nemesis
             string name = data.nemesisName ?? "Nemesis_Phrase_Someone".Translate();
             if (!data.active)
             {
-                // Truce (AZR-704): say so, with the countdown, instead of the live-hunt panel.
+                // Truce: say so, with the countdown, instead of the live-hunt panel.
                 int left = Mathf.Max(0, data.truceUntilTick - Find.TickManager.TicksGame);
                 Widgets.Label(new Rect(inRect.x, y, inRect.width, 44f),
                     "Nemesis_Dossier_Truce".Translate(name, left.ToStringTicksToPeriod()));

@@ -419,7 +419,7 @@ namespace Nemesis
         [DebugAction(ActionsCat, "Kidnap attempt (pawn hunts)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void ActionKidnap() => FireAction(NemesisAction.KidnapAttempt);
 
-        // --- Captain tactics (AZR-554) and shuttle (AZR-706) ---
+        // --- Captain tactics and shuttle ---
 
         private static void FireAssault(NemesisTactic tactic, bool? shuttle = null)
         {
@@ -461,7 +461,7 @@ namespace Nemesis
             FireAssault(NemesisTactics.Choose(data), true);
         }
 
-        // --- Hunt camps (AZR-555) ---
+        // --- Hunt camps ---
 
         private static void MakeCamp(bool real)
         {

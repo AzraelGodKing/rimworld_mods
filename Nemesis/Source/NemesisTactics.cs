@@ -4,7 +4,7 @@ using Verse;
 
 namespace Nemesis
 {
-    /// <summary>How a nemesis assault is run (AZR-554). Picked by combat focus.</summary>
+    /// <summary>How a nemesis assault is run. Picked by combat focus.</summary>
     public enum NemesisTactic
     {
         /// <summary>Captain hunts the fixation target alongside a plain supporting raid.</summary>
