@@ -13,8 +13,6 @@ namespace Stormproof
 
     public class CompDroughtCondenser : CompHazardDefender
     {
-        // Optional DLC defs are null when the DLC is absent; AnyConditionActive skips nulls.
-        // Built on first use, after DefOfs are bound.
         private static GameConditionDef[] hazards;
 
         protected override GameConditionDef[] Hazards => hazards ?? (hazards = new[]
