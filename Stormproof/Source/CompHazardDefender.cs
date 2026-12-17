@@ -19,6 +19,8 @@ namespace Stormproof
 
         private CompProperties_HazardDefender Props => (CompProperties_HazardDefender)props;
 
+        // Optional DLC defs are null when the DLC is absent; AnyConditionActive skips nulls.
+        // Subclasses lazy-build this on first use, after DefOfs are bound.
         protected abstract GameConditionDef[] Hazards { get; }
 
         protected abstract bool AllowedInSettings { get; }
