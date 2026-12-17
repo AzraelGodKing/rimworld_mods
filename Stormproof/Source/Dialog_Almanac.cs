@@ -29,7 +29,7 @@ namespace Stormproof
 
         public override Vector2 InitialSize => new Vector2(640f, 560f);
 
-        // Shared by the weather forecaster and the grid monitor (AZR-716). The
+        // Shared by the weather forecaster and the grid monitor. The
         // sparkline needs a forecaster; without one the dialog shows the log only.
         public static Command_Action OpenGizmo(Map map, CompWeatherForecaster forecaster)
         {

@@ -27,7 +27,7 @@ namespace Stormproof
 
         public float zzztChanceFactor = 1f;
 
-        // Storm caller tuning (AZR-718); defaults match the building's 5 days / 12 hours.
+        // Storm caller tuning; defaults match the building's 5 days / 12 hours.
         public float stormCallerCooldownDays = 5f;
         public float stormCallerHours = 12f;
 
@@ -37,7 +37,7 @@ namespace Stormproof
         // Off by default: the dampener's fantasy is buildings only.
         public bool dampenerCoversMechs = false;
 
-        // Defender fields, spire arcs, capacitor glow and weather overlays (AZR-502/499).
+        // Defender fields, spire arcs, capacitor glow and weather overlays.
         public bool visualEffects = true;
         // Photosensitivity: dimmer effects, no pulsing or flashes.
         public bool reducedEffects = false;

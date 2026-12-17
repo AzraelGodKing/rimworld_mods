@@ -49,12 +49,12 @@ namespace Stormproof
             get
             {
                 float sum = 0f;
-                List<CompStormCapacitor> banks = StormproofRegistry.Capacitors.On(parent.Map);
-                for (int i = 0; i < banks.Count; i++)
+                List<CompStormCapacitor> all = StormproofRegistry.Capacitors.On(parent.Map);
+                for (int i = 0; i < all.Count; i++)
                 {
-                    if (banks[i].Net == powerComp.PowerNet)
+                    if (all[i].Net == powerComp.PowerNet)
                     {
-                        sum += banks[i].StoredEnergy;
+                        sum += all[i].StoredEnergy;
                     }
                 }
                 return sum;
@@ -76,15 +76,7 @@ namespace Stormproof
             }
 
             // Fullest bank first; ties keep registry (thing id) order.
-            banks.Clear();
-            List<CompStormCapacitor> all = StormproofRegistry.Capacitors.On(parent.Map);
-            for (int i = 0; i < all.Count; i++)
-            {
-                if (all[i].Net == powerComp.PowerNet)
-                {
-                    banks.Add(all[i]);
-                }
-            }
+            CapacitorOrder.CollectOnNet(parent.Map, powerComp.PowerNet, banks);
             CapacitorOrder.SortFullestFirst(banks);
             float remaining = amount;
             for (int i = 0; i < banks.Count && remaining > 0f; i++)

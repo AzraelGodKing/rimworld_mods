@@ -138,14 +138,7 @@ namespace Stormproof
             float remaining = Props.energyPerStrike;
             // Storm capacitors get first pick: they exist to store strike energy.
             List<CompStormCapacitor> banks = new List<CompStormCapacitor>();
-            List<CompStormCapacitor> all = StormproofRegistry.Capacitors.On(parent.Map);
-            for (int i = 0; i < all.Count; i++)
-            {
-                if (all[i].Net == powerComp.PowerNet)
-                {
-                    banks.Add(all[i]);
-                }
-            }
+            CapacitorOrder.CollectOnNet(parent.Map, powerComp.PowerNet, banks);
             CapacitorOrder.SortMostRoomFirst(banks);
             for (int i = 0; i < banks.Count && remaining > 0f; i++)
             {
@@ -184,7 +177,7 @@ namespace Stormproof
             }
         }
 
-        public override System.Collections.Generic.IEnumerable<Gizmo> CompGetGizmosExtra()
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
             foreach (Gizmo gizmo in base.CompGetGizmosExtra())
             {

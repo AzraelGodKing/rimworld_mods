@@ -60,7 +60,7 @@ namespace Stormproof
             HoldRun = 1,
             HoldShed = 2,
             // Auto, but only reconnects when the forecast says the supply grid
-            // won't fall back to the cutoff within the forecast window (AZR-671).
+            // won't fall back to the cutoff within the forecast window.
             Smart = 3
         }
 
@@ -131,7 +131,7 @@ namespace Stormproof
             }
         }
 
-        // Forecast twin of WantClosed: no storm pre-empt, since that is not predictable.
+        // Forecast twin of the live breaker decision: no storm pre-empt, since that is not predictable.
         internal bool ProjectClosed(bool wasClosed, float fraction, int hourOfDay)
         {
             return DecideClosed(wasClosed, fraction < cutoffFraction, fraction >= ReconnectFraction,
@@ -226,7 +226,7 @@ namespace Stormproof
             }
             if (holdMode == ShedHoldMode.HoldRun)
             {
-                return !wasClosed ? thresholdReconnect : true;
+                return wasClosed || thresholdReconnect;
             }
             if (scheduleEnabled && HourSheds(hourOfDay))
             {
@@ -312,7 +312,7 @@ namespace Stormproof
         // Closed: both sides share one net, so split it by flooding transmitters
         // from each neighbour without crossing this breaker. The side with the
         // most battery capacity is the supply (same rule as SupplyNet).
-        // Three or more sides (AZR-669): when the breaker opens, every non-supply
+        // Three or more sides: when the breaker opens, every non-supply
         // side drops off the supply grid together, so their draws add up to the
         // shed draw. Sides joined by conduit elsewhere flood as one side (their
         // second neighbour finds its transmitters already visited), so a loop is

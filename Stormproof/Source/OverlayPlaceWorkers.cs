@@ -15,7 +15,7 @@ namespace Stormproof
             {
                 return;
             }
-            // A placed building's ring shows its state: off, ready, or working (AZR-502).
+            // A placed building's ring shows its state: off, ready, or working.
             if (thing is ThingWithComps built && built.Spawned && StormproofVisuals.Enabled)
             {
                 GenDraw.DrawRadiusRing(center, radius, RingColor(built));

@@ -5,7 +5,7 @@ using Verse;
 namespace Stormproof
 {
     // Player buildings inside a powered EMP dampener's field shrug off EMP stuns.
-    // With the setting on, so do the colony's own mechanoids (AZR-717).
+    // With the setting on, so do the colony's own mechanoids.
     [HarmonyPatch(typeof(StunHandler), nameof(StunHandler.Notify_DamageApplied))]
     public static class Patch_EmpStun
     {
