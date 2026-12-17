@@ -51,7 +51,6 @@ namespace Stormproof
             flickComp = parent.GetComp<CompFlickable>();
         }
 
-        // tickerType Rare: every 250 ticks.
         public override void CompTickRare()
         {
             base.CompTickRare();

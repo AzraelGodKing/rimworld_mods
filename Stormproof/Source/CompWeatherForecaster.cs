@@ -44,7 +44,6 @@ namespace Stormproof
             }
         }
 
-        // tickerType Rare: every 250 ticks.
         public override void CompTickRare()
         {
             base.CompTickRare();
