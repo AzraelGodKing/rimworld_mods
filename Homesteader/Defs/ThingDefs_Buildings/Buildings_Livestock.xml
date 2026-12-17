@@ -55,4 +55,88 @@
     </researchPrerequisites>
   </ThingDef>
 
+  <!-- ============ Dairy shed (HS-A07, AZR-735) ============ -->
+  <!-- A new def: the removed Homesteader_GoatPen stays removed. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Homesteader_DairyShed</defName>
+    <label>dairy shed</label>
+    <description>A small barn where a couple of dairy animals are kept, fed and milked. Fresh milk is set out beside the shed now and then, ready to be skimmed for cream or churned into butter and cheese.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Homesteader/Buildings/DairyShed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(2,2)</size>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0.9</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>70</WoodLog>
+      <Hay>30</Hay>
+    </costList>
+    <comps>
+      <li Class="Homesteader.CompProperties_HomesteaderSpawner">
+        <thingToSpawn>Milk</thingToSpawn>
+        <spawnCount>10</spawnCount>
+        <spawnIntervalRange>120000~180000</spawnIntervalRange>
+        <spawnMaxAdjacent>40</spawnMaxAdjacent>
+        <spawnForbidden>false</spawnForbidden>
+        <writeTimeLeftToSpawn>true</writeTimeLeftToSpawn>
+        <showMessageIfOwned>true</showMessageIfOwned>
+        <saveKeysPrefix>milk</saveKeysPrefix>
+      </li>
+    </comps>
+    <designationCategory>Production</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsProduction</li>
+    </thingCategories>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>Homesteader_Livestock</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ============ Goose nest (HS-A05, AZR-736) ============ -->
+  <!-- Geese sleep here; while the colony keeps a goose, the nest also raises the farmyard alarm. -->
+  <ThingDef ParentName="AnimalBedFurnitureBase">
+    <defName>Homesteader_GooseNest</defName>
+    <label>goose nest</label>
+    <description>A ring of straw where geese settle for the night. Geese are loud, nosy guards: while the colony keeps at least one goose, strangers who come near the nest set off a honking alarm.</description>
+    <uiOrder>2045</uiOrder>
+    <graphicData>
+      <texPath>Homesteader/Buildings/GooseNest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Hay>15</Hay>
+    </costList>
+    <building>
+      <bed_maxBodySize>0.8</bed_maxBodySize>
+    </building>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <WorkToBuild>150</WorkToBuild>
+      <Mass>2</Mass>
+      <BedRestEffectiveness>0.9</BedRestEffectiveness>
+      <Comfort>0.5</Comfort>
+    </statBases>
+    <researchPrerequisites>
+      <li>Homesteader_Livestock</li>
+    </researchPrerequisites>
+  </ThingDef>
+
 </Defs>

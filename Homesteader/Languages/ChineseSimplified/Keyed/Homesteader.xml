@@ -120,6 +120,9 @@
   <Homesteader_SettingsRainAwareWaterTip>雨水桶和蓄水池在下雨时集水更快，干旱期间停止集水。</Homesteader_SettingsRainAwareWaterTip>
   <Homesteader_SettingsBeesNeedBloom>蜜蜂需要花</Homesteader_SettingsBeesNeedBloom>
   <Homesteader_SettingsBeesNeedBloomTip>蜂箱附近至少要有四株处于生长季、正在开花的作物、草药或观赏植物，才会产出蜂蜜和蜂蜡。</Homesteader_SettingsBeesNeedBloomTip>
+  <Homesteader_SettingsGuardGeese>看门鹅</Homesteader_SettingsGuardGeese>
+  <Homesteader_SettingsGuardGeeseTip>驯养的鹅（以及养着鹅时的鹅窝）会在敌人进入18格范围时嘎嘎报警。每次袭击只提示一次。</Homesteader_SettingsGuardGeeseTip>
+  <Homesteader_GooseAlarm>鹅群嘎嘎大叫：{0}靠近了院子。</Homesteader_GooseAlarm>
   <Homesteader_SpawnerDrought>干旱：无水可集。</Homesteader_SpawnerDrought>
   <Homesteader_SpawnerNoBloom>附近没有开花植物：蜜蜂闲着。</Homesteader_SpawnerNoBloom>
   <Homesteader_SpawnerRain>雨水让它集得更快（速度 {0}）。</Homesteader_SpawnerRain>

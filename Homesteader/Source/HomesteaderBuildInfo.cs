@@ -7,6 +7,6 @@ namespace Homesteader
     /// </summary>
     public static class HomesteaderBuildInfo
     {
-        public const string BuildStamp = "homesteader-2-cleanup";
+        public const string BuildStamp = "homesteader-2-1-farmyard";
     }
 }

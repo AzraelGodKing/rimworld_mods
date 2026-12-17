@@ -49,7 +49,7 @@ Other mods and old saves find Homesteader by these names. Do not rename them.
 | Any `Homesteader_` defName | prefix | Deep Colony |
 
 Spawner progress is saved under `saveKeysPrefix`, so these stay fixed too:
-`eggs` (chicken coop), `honey` and `beeswax` (beehive), `rainwater` (rain barrel),
+`eggs` (chicken coop), `milk` (dairy shed), `honey` and `beeswax` (beehive), `rainwater` (rain barrel),
 `cistern`, `solarstill`, `watertower`.
 
 ## Forced storyteller
