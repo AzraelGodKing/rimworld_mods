@@ -29,7 +29,7 @@ namespace Azrael
             AzraelCommon.UpdateNews.TrySend(
                 ref lastAnnouncedVersion,
                 "azraelgodking.Azrael",
-                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/azrael.md",
+                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/docs/changelogs/azrael.md",
                 "Azrael_UpdateLetterLabel",
                 "Azrael_UpdateLetterFallback",
                 "Azrael_UpdateLetterFooter");

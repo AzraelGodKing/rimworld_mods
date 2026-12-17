@@ -21,7 +21,7 @@ namespace Niceties
         /// <summary>Largest vanilla reference animal at or under the cap, or null if none fit.</summary>
         internal static string? ReferenceAnimalLabel(float cap)
         {
-            // Keyed on the language too: def labels change when the player switches (AZR-550).
+            // Keyed on the language too: def labels change when the player switches.
             if (cap == cachedCap && ReferenceEquals(cachedLanguage, LanguageDatabase.activeLanguage))
             {
                 return cachedLabel;
@@ -61,8 +61,8 @@ namespace Niceties
 
         /// <summary>
         /// Why melee hunters skip this animal, as a translation key, or null if they may hunt it.
-        /// Size uses the animal's real size, so a juvenile is judged by its own size (AZR-550).
-        /// The revenge cap uses the chance the animal turns manhunter when hurt (AZR-568).
+        /// Size uses the animal's real size, so a juvenile is judged by its own size.
+        /// The revenge cap uses the chance the animal turns manhunter when hurt.
         /// </summary>
         internal static string? Refusal(Pawn? prey)
         {
@@ -167,7 +167,7 @@ namespace Niceties
 
     /// <summary>
     /// A hunt-designated animal that melee hunters will skip says so in its inspect pane,
-    /// so a stalled hunt designation has a visible reason (AZR-568).
+    /// so a stalled hunt designation has a visible reason.
     /// </summary>
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetInspectString))]
     internal static class Patch_Pawn_GetInspectString_MeleeHunt

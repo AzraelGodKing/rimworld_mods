@@ -19,7 +19,7 @@ namespace Azrael
         private Vector2 scrollPos;
         private string? notice;
         private float noticeUntil;
-        // Height the page used last frame; the scroll view sizes to it (AZR-687).
+        // Height the page used last frame; the scroll view sizes to it.
         private float lastHeight = 1200f;
         private int lastDrawFrame = -10;
 
@@ -34,7 +34,7 @@ namespace Azrael
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            // A gap in drawn frames means the page was just (re)opened: rescan (AZR-602, AZR-725).
+            // A gap in drawn frames means the page was just (re)opened: rescan.
             if (Time.frameCount - lastDrawFrame > 1)
             {
                 SeriesHub.InvalidateHub();
@@ -196,7 +196,7 @@ namespace Azrael
             }
         }
 
-        /// <summary>Writes the report beside the save folder (AZR-689) and returns the notice to show.</summary>
+        /// <summary>Writes the report beside the save folder and returns the notice to show.</summary>
         private static string WriteReport(string report)
         {
             try

@@ -11,7 +11,7 @@ namespace Niceties
         public bool EnclosesThings;
         public bool EnclosesSelf;
 
-        /// <summary>The first other colonist the wall would trap, for the fail reason (AZR-568).</summary>
+        /// <summary>The first other colonist the wall would trap, for the fail reason.</summary>
         public Pawn? Trapped;
 
         /// <summary>True when finishing would enclose the builder (possibly alone).</summary>
@@ -85,7 +85,7 @@ namespace Niceties
 
             /// <summary>
             /// Any map portal: Strata's stairs (up, down, gravship) subclass <c>MapPortal</c>, as do
-            /// vanilla's pit gates and cave exits, so no Strata reference is needed (AZR-569).
+            /// vanilla's pit gates and cave exits, so no Strata reference is needed.
             /// </summary>
             public bool IsExit(int index)
             {
@@ -124,7 +124,7 @@ namespace Niceties
         /// <summary>
         /// A finished wall only changes flood fills that could reach it. A fill stops at
         /// <see cref="MaxRegionSize"/> cells, so anything cached on another map or further
-        /// away than that stays valid (AZR-701).
+        /// away than that stays valid.
         /// </summary>
         internal static void ClearCacheNear(Map map, IntVec3 cell)
         {
@@ -144,7 +144,7 @@ namespace Niceties
 
         /// <summary>
         /// A region with fewer walkable cells than this counts as closed. 80 by default, so a
-        /// 9×9 room is "open"; Mod Options can raise it for bigger rooms (AZR-568).
+        /// 9×9 room is "open"; Mod Options can raise it for bigger rooms.
         /// </summary>
         private static int MaxRegionSize => NicetiesSim.Settings.leaveAWayOutMaxRoom;
 
@@ -191,7 +191,7 @@ namespace Niceties
             return Compute(target, pawn, GeometryFor(target, allowCache: true));
         }
 
-        /// <summary>Final CompleteConstruction check must not reuse a stale cache (AZR-548).</summary>
+        /// <summary>Final CompleteConstruction check must not reuse a stale cache.</summary>
         internal static OpenBuildsResult WouldEncloseFresh(Thing target, Pawn pawn)
         {
             if (target.Map == null)
@@ -206,7 +206,7 @@ namespace Niceties
 
         /// <summary>
         /// With one wall frame selected, outline the area finishing it would close off,
-        /// so the rule is visible instead of a silent skip (AZR-568).
+        /// so the rule is visible instead of a silent skip.
         /// </summary>
         internal static void DrawEncloseOverlay(Frame frame)
         {
@@ -413,7 +413,7 @@ namespace Niceties
             }
 
             // Prefer ending incompletable and queueing resume+walk so ReadyForNextToil
-            // cannot clobber a mid-toil StartJob (AZR-548).
+            // cannot clobber a mid-toil StartJob.
             Job resume = JobMaker.MakeJob(pawn.CurJob.def, frame);
             Job walk = JobMaker.MakeJob(JobDefOf.Goto, dest);
             walk.ignoreForbidden = true;

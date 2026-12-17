@@ -8,7 +8,7 @@ namespace Niceties
     /// <summary>
     /// Throne rooms are Royalty and altars are Ideology. Both room classes live in
     /// Assembly-CSharp, so the types always load, but there is nothing to patch for
-    /// a player without both DLCs. Prepare skips both patches then (AZR-699).
+    /// a player without both DLCs. Prepare skips both patches then.
     /// </summary>
     internal static class ThroneAltar
     {
@@ -53,7 +53,7 @@ namespace Niceties
                 return;
             }
 
-            // The colony's thrones, not every thing in and around the room (AZR-549).
+            // The colony's thrones, not every thing in and around the room.
             Map? map = room.Map;
             if (map == null)
             {

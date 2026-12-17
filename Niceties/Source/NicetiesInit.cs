@@ -6,8 +6,8 @@ using Verse;
 namespace Niceties
 {
     /// <summary>
-    /// Series convention (AZR-588): the Azrael hub reads <c>Niceties.NicetiesBuildInfo.BuildStamp</c>
-    /// by reflection. The stamp names the build folder (AZR-531).
+    /// Series convention: the Azrael hub reads <c>Niceties.NicetiesBuildInfo.BuildStamp</c>
+    /// by reflection. The stamp names the build folder.
     /// </summary>
     public static class NicetiesBuildInfo
     {

@@ -16,7 +16,7 @@ namespace Niceties
     /// <summary>
     /// Every setting that changes the simulation. A record struct, so copying is an
     /// assignment and equality covers every field: a new field cannot be missed by
-    /// copy, compare or the save snapshot (AZR-533). Start from <see cref="Defaults"/>,
+    /// copy, compare or the save snapshot. Start from <see cref="Defaults"/>,
     /// never from <c>default</c>, which is all-off.
     /// </summary>
     public partial record struct NicetiesSimFlags
@@ -30,7 +30,7 @@ namespace Niceties
         public bool enableSharedRooms;
         public bool enableLeaveAWayOut;
 
-        // Nested knobs. Presets only touch these (AZR-700).
+        // Nested knobs. Presets only touch these.
         public bool apparelQualityScaling;
         public bool apparelCraftingBonus;
         public bool protectCorpseApparel;
@@ -95,7 +95,7 @@ namespace Niceties
                 && Approx(meleeHuntMaxRevengeChance, preset.meleeHuntMaxRevengeChance);
         }
 
-        /// <summary>One nicety back to its defaults: its toggle, knobs and limits (AZR-656).</summary>
+        /// <summary>One nicety back to its defaults: its toggle, knobs and limits.</summary>
         public void ResetFeature(NicetiesFeature feature)
         {
             NicetiesSimFlags d = Defaults;
@@ -208,7 +208,7 @@ namespace Niceties
         }
     }
 
-    /// <summary>Preset knob values. Master toggles are never part of a preset (AZR-700).</summary>
+    /// <summary>Preset knob values. Master toggles are never part of a preset.</summary>
     public static class NicetiesPresets
     {
         public static NicetiesSimFlags Knobs(NicetiesPreset preset)

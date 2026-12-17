@@ -545,7 +545,7 @@ namespace Azrael
         }
 
         /// <summary>
-        /// Series-version mismatch (AZR-688): the mod does not declare the running game version,
+        /// Series-version mismatch: the mod does not declare the running game version,
         /// or it is older than the build this Azrael was tested with.
         /// </summary>
         private static string? MismatchOf(string packageId, ModMetaData meta)

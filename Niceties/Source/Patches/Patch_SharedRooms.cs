@@ -50,7 +50,7 @@ namespace Niceties
 
     /// <summary>
     /// "Bedroom (shared)" wherever the game shows a room's role, such as the room stats
-    /// readout, so the mark is visible without selecting a bed (AZR-703).
+    /// readout, so the mark is visible without selecting a bed.
     /// </summary>
     [HarmonyPatch(typeof(Room), nameof(Room.GetRoomRoleLabel))]
     internal static class Patch_Room_GetRoomRoleLabel

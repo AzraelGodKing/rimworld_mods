@@ -16,7 +16,7 @@ namespace Niceties
         /// 1 = Niceties 1.x (no version key). 2 = Niceties 2.0: adds
         /// <c>wearAnyGenderGenerated</c>, <c>meleeHuntMaxRevengeChance</c>
         /// and <c>leaveAWayOutMaxRoom</c>, and drops the
-        /// weapon-care flag (AZR-551). The added fields default to 1.x behaviour.
+        /// weapon-care flag. The added fields default to 1.x behaviour.
         /// </summary>
         internal const int CurrentSnapshotVersion = 2;
 
@@ -32,7 +32,7 @@ namespace Niceties
         {
             // Until FinalizeInit (or a load) fills the snapshot, patches read Mod Options.
             // On a new game that is the host's own file; a Multiplayer joiner always loads
-            // a save, so starting pawns never depend on a joiner's local options (AZR-653).
+            // a save, so starting pawns never depend on a joiner's local options.
             cachedGame = game;
             cached = this;
         }
@@ -109,7 +109,7 @@ namespace Niceties
 
         /// <summary>
         /// Cached per game. Patches read settings on hot paths, so this avoids a
-        /// <c>Game.GetComponent</c> list scan on every call (AZR-549).
+        /// <c>Game.GetComponent</c> list scan on every call.
         /// </summary>
         public static GameComponent_NicetiesSim? Get()
         {

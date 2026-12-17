@@ -26,8 +26,8 @@ namespace Niceties
                 return;
             }
 
-            // Fail up front when the frame would trap only the builder with no step-aside cell
-            // (AZR-276). Otherwise StepAsideThenRetry ends the job silently and the work giver
+            // Fail up front when the frame would trap only the builder with no step-aside
+            // cell. Otherwise StepAsideThenRetry ends the job silently and the work giver
             // re-issues forever.
             if (enclose.EnclosesBuilder && OpenBuilds.FindSafeSpots(t).Count == 0)
             {
@@ -53,7 +53,7 @@ namespace Niceties
                 return true;
             }
 
-            // Fresh geometry — do not reuse JobOnThing cache across two builders (AZR-548).
+            // Fresh geometry — do not reuse JobOnThing cache across two builders.
             OpenBuildsResult enclose = OpenBuilds.WouldEncloseFresh(__instance, worker);
             if (enclose.EnclosesThings)
             {

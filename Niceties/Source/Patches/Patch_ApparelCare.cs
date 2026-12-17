@@ -65,7 +65,7 @@ namespace Niceties
     /// <summary>
     /// Worn apparel loses HP to the daily <c>Deterioration</c> damage from the apparel
     /// tracker. Equipped weapons never get that damage in vanilla, so 2.0 drops the
-    /// well-kept weapons toggle, which did nothing (AZR-550).
+    /// well-kept weapons toggle, which did nothing.
     /// </summary>
     [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
     internal static class Patch_Thing_TakeDamage_Deterioration
@@ -98,7 +98,7 @@ namespace Niceties
     internal static class Patch_Apparel_GetInspectString
     {
         // The inspect pane asks every frame for the one selected thing; rebuild the line
-        // about once a second instead (AZR-549).
+        // about once a second instead.
         private const int CacheTicks = 60;
         private static int cachedThing = -1;
         private static int cachedTick = int.MinValue;

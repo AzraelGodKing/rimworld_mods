@@ -29,7 +29,7 @@ namespace Niceties
             AzraelCommon.UpdateNews.TrySend(
                 ref lastAnnouncedVersion,
                 "AzraelGodKing.Niceties",
-                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/niceties.md",
+                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/docs/changelogs/niceties.md",
                 "Niceties_UpdateLetterLabel",
                 "Niceties_UpdateLetterFallback",
                 "Niceties_UpdateLetterFooter");

@@ -7,9 +7,9 @@ using Verse;
 namespace Niceties
 {
     /// <summary>
-    /// Wear any gendered cut (AZR-550). 1.x cleared <c>apparel.gender</c> on the shared defs,
+    /// Wear any gendered cut. 1.x cleared <c>apparel.gender</c> on the shared defs,
     /// which also put raiders and traders in cross-gender cuts and had to run before starting
-    /// pawns were generated (AZR-653). 2.0 leaves the defs alone: the gender check answers
+    /// pawns were generated. 2.0 leaves the defs alone: the gender check answers
     /// "fits" for colonists choosing clothes, and the wrong-gender thought is switched off.
     /// Pawn generation keeps the vanilla answer unless "also generated pawns" is on.
     /// </summary>

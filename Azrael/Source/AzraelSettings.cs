@@ -6,7 +6,7 @@ namespace Azrael
     public class AzraelSettings : ModSettings
     {
         /// <summary>
-        /// Series incident pick weights under the Azrael storyteller (AZR-727). Off gives
+        /// Series incident pick weights under the Azrael storyteller. Off gives
         /// plain Azrael pacing: every factor reads 1.
         /// </summary>
         public bool seriesIncidentWeights = true;
