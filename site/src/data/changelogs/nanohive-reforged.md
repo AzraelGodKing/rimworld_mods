@@ -2,6 +2,10 @@
 
 Detailed notes for **NanoHive Reforged** only.
 
+## [Unreleased]
+
+- **Cleanup** — dropped the narrating comment on `DoSettingsWindowContents`.
+
 ## [2.0.1]
 
 Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `nanohive2-cleanup`. No save-format change.

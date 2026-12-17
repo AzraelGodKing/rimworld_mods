@@ -10,7 +10,6 @@ namespace DateNight
 {
     public class DateNightMod : Mod
     {
-        // Set in the Mod constructor, before any def or game code runs.
         public static DateNightSettings Settings { get; private set; } = null!;
 
         public DateNightMod(ModContentPack content) : base(content)

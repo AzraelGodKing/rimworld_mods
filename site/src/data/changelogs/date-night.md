@@ -2,6 +2,10 @@
 
 Detailed notes for **Date Night** only.
 
+## [Unreleased]
+
+- **Cleanup** — empty `DateNightDebug` static constructor gone (`[DebugAction]` does not need `[StaticConstructorOnStartup]`). `Patch_MarriageProposal_Weight` now lives in `HarmonyPatches.cs`. Dropped narrating comments on settings and fleck defs.
+
 ## [2.0.1]
 
 Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `datenight2-cleanup`. No save-format change.
