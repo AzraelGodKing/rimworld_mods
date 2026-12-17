@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- Give combustion generators an exhaust comp. Each is guarded so a missing
-       def (mod not loaded) is silently skipped instead of erroring. -->
+  <!-- Exhaust comps for combustion buildings. This file is the only source:
+       vanilla/DLC stove, smithy, Ideology braziers and darktorches, plus
+       generators, campfires, torch lamps, fire, and Homesteader burners.
+       Each operation is guarded so a missing def is skipped. -->
 
   <!-- Homesteader wood-burning generator -->
   <Operation Class="PatchOperationConditional">
