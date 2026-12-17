@@ -5,7 +5,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// D18 — ex-lovers (and ex-spouses) may get back together. The fourth reunion
+    /// Ex-lovers (and ex-spouses) may get back together. The fourth reunion
     /// marks a toxic relationship that counseling / therapy can ease. Date Night
     /// still owns romance schedules; this only writes vanilla Lover + trauma.
     /// </summary>

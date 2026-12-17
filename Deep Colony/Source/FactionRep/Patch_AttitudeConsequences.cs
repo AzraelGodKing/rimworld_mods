@@ -4,7 +4,7 @@ using Verse;
 
 namespace DeepColony.Patches
 {
-    /// <summary>B12 — attitude consequences for trade, caravans, and raids (settings-gated).</summary>
+    /// <summary>Attitude consequences for trade, caravans, and raids (settings-gated).</summary>
     [HarmonyPatch(typeof(Tradeable), nameof(Tradeable.GetPriceFor))]
     public static class Patch_Tradeable_GetPriceFor_Attitude
     {

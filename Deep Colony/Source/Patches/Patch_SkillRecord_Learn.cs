@@ -10,7 +10,7 @@ namespace DeepColony.Patches
     {
         private const float MentorProximityCells = 8f;
 
-        // Prefix hands the comp to Postfix so the hot path looks it up once (AZR-663).
+        // Prefix hands the comp to Postfix so the hot path looks it up once.
         public struct LearnState
         {
             public int level;

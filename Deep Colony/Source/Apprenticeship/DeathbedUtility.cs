@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>C12 — a dying mentor can finish one last lesson if an apprentice is on the map.</summary>
+    /// <summary>A dying mentor can finish one last lesson if an apprentice is on the map.</summary>
     public static class DeathbedUtility
     {
         public static void NotifyMentorDying(Pawn mentor)

@@ -6,7 +6,7 @@ using Verse.AI.Group;
 namespace DeepColony
 {
     /// <summary>
-    /// D17 — kin on the player map may join or defect. Spouse is the strongest pull;
+    /// Kin on the player map may join or defect. Spouse is the strongest pull;
     /// ex-lovers contribute 0% (they reconcile separately). Non-hostile family recruit
     /// skips the goodwill penalty; hostile kin keep the grudge via FamilyDefect drift.
     /// </summary>

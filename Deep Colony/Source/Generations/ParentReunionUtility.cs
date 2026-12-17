@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>D02 — adult child returning to a map where a parent still lives.</summary>
+    /// <summary>Adult child returning to a map where a parent still lives.</summary>
     public static class ParentReunionUtility
     {
         public static void NotifySpawned(Pawn pawn)

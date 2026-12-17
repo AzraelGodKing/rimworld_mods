@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>B21 — captivity trauma + active Warden work → mood penalty (settings-gated).</summary>
+    /// <summary>Captivity trauma + active Warden work → mood penalty (settings-gated).</summary>
     public class ThoughtWorker_TraumaWarden : ThoughtWorker
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)

@@ -10,7 +10,7 @@ using Verse;
 namespace DeepColony.Patches
 {
     /// <summary>
-    /// AZR-158 / AZR-159 — failed birth can leave labor attached after
+    /// Failed birth can leave labor attached after
     /// HediffWithParents already un-preserved the father. Swallow teardown
     /// exceptions so the mother is not tick-wedged, then roll stuck labor
     /// back to a healthy Hediff_Pregnant (never abort the pregnancy).
@@ -235,7 +235,7 @@ namespace DeepColony.Patches
             }
 
             // Hourly: only pawns on maps or travelling who carry a labor hediff. The full
-            // sweep over every world pawn runs once on load (RecoverStuckLabor) (AZR-619).
+            // sweep over every world pawn runs once on load (RecoverStuckLabor).
             recoveredBuffer.Clear();
             foreach (Pawn pawn in EnumeratePawns(includeWorld: false))
             {

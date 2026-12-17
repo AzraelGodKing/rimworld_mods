@@ -6,7 +6,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// E06–E10 — prison visit, release kin, tradition teach, kin downed beside you,
+    /// Prison visit, release kin, tradition teach, kin downed beside you,
     /// and empty nest.
     /// </summary>
     public static class FamilyEchoUtility
@@ -34,7 +34,7 @@ namespace DeepColony
         }
 
         // Saved by GameComp_DeepColony as flat (pawnId, homeMapId, tick) triples, so a
-        // save taken between a child leaving and the next tick keeps the beat (AZR-629).
+        // save taken between a child leaving and the next tick keeps the beat.
         internal static List<int> ExportPendingLeaves()
         {
             if (pendingLeaves.Count == 0) return null;

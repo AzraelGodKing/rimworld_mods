@@ -4,7 +4,7 @@ using Verse.AI;
 
 namespace DeepColony
 {
-    /// <summary>B05 — short contextual flashbacks while carrying trauma.</summary>
+    /// <summary>Short contextual flashbacks while carrying trauma.</summary>
     public static class FlashbackUtility
     {
         private const int CheckInterval = 2500;

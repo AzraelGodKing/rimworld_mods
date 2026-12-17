@@ -6,7 +6,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// E01–E05 — grandchild born, kin taken/returned, tended by family,
+    /// Grandchild born, kin taken/returned, tended by family,
     /// last of the line / line continues, and step-family.
     /// </summary>
     public static class FamilyLifeUtility
@@ -187,7 +187,7 @@ namespace DeepColony
             }
             catch (InvalidOperationException)
             {
-                // AZR-94 — pawn lists can still mutate on Kill / Recruit / SetFaction,
+                // Pawn lists can still mutate on Kill / Recruit / SetFaction,
                 // not only on the interval tick.
             }
         }

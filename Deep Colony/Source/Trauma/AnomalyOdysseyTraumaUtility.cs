@@ -5,13 +5,13 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>C05 Anomaly horror + C06 Odyssey isolation/crash. DLC-gated defs.</summary>
+    /// <summary>Anomaly horror + Odyssey isolation/crash. DLC-gated defs.</summary>
     public static class AnomalyOdysseyTraumaUtility
     {
         private const int IsolationDays = 5;
 
         // Explicit Odyssey gravship-crash incidents only — never substring "Crash"
-        // (vanilla PsychicEmanatorShipPartCrash / DefoliatorShipPartCrash) (AZR-626).
+        // (vanilla PsychicEmanatorShipPartCrash / DefoliatorShipPartCrash).
         private static readonly string[] OdysseyCrashIncidentNames =
         {
             "MinorGravshipCrash",
@@ -144,7 +144,7 @@ namespace DeepColony
             }
         }
 
-        /// <summary>D06 — returning to a surface map eases Odyssey isolation once.</summary>
+        /// <summary>Returning to a surface map eases Odyssey isolation once.</summary>
         private static void EaseIsolationOnSurface(Map map)
         {
             if (DC_DefOf.DC_Trauma_Isolation == null) return;

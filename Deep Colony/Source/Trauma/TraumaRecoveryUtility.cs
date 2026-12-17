@@ -4,7 +4,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>A08 scars + B06 resilience / post-traumatic growth.</summary>
+    /// <summary>Scars + resilience / post-traumatic growth.</summary>
     public static class TraumaRecoveryUtility
     {
         private const int RecoveriesForSeasoned = 2;
@@ -22,7 +22,7 @@ namespace DeepColony
                 comp.trackedTraumaDefNames.Remove(def.defName);
             TryApplyScar(pawn);
 
-            // B04 — untreated natural expiry can leave chronic stress.
+            // Untreated natural expiry can leave chronic stress.
             if (!fromTherapy && DeepColonySettings.Get.enableChronicTrauma)
                 TryApplyChronic(pawn);
 

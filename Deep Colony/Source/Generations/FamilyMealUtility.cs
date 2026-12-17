@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>D01 — eating a meal in the same room as living kin.</summary>
+    /// <summary>Eating a meal in the same room as living kin.</summary>
     public static class FamilyMealUtility
     {
         private const int CooldownTicks = 120000; // 2 days

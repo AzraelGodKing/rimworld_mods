@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>AZR-65 — noisy bedroom warning (stage 0) then sleep penalty (stage 1).</summary>
+    /// <summary>Noisy bedroom warning (stage 0) then sleep penalty (stage 1).</summary>
     public class ThoughtWorker_NoisyRoom : ThoughtWorker
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)

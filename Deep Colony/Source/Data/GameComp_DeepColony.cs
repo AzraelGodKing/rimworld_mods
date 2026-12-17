@@ -17,13 +17,13 @@ namespace DeepColony
         private Dictionary<int, float> factionDriftBuffer = new Dictionary<int, float>();
         public List<FactionRepLedgerEntry> factionRepLedger = new List<FactionRepLedgerEntry>();
 
-        /// <summary>B10 — thingIDNumber → owner name (heirloom markers).</summary>
+        /// <summary>thingIDNumber → owner name (heirloom markers).</summary>
         private Dictionary<int, string> heirloomOwners = new Dictionary<int, string>();
         private Dictionary<int, string> heirloomEchoPerks = new Dictionary<int, string>();
-        /// <summary>AZR-70 — thingIDNumber → "A → B" carrier history.</summary>
+        /// <summary>thingIDNumber → "A → B" carrier history.</summary>
         private Dictionary<int, string> heirloomLineage = new Dictionary<int, string>();
         private Dictionary<int, int> heirloomLastCarrier = new Dictionary<int, int>();
-        /// <summary>AZR-70 — bed thingIDNumber → dead owner name.</summary>
+        /// <summary>Bed thingIDNumber → dead owner name.</summary>
         private Dictionary<int, string> unclaimedBeds = new Dictionary<int, string>();
 
         private List<int> recentColonistDeathTimestamps = new List<int>();
@@ -42,12 +42,12 @@ namespace DeepColony
         private const int MassacreWindowTicks = 60000;
         private const int MaxLedgerEntries = 240;
 
-        // Save layout version (AZR-624). Saves from before 2.0.0 have no dcSchema and
+        // Save layout version. Saves from before 2.0.0 have no dcSchema and
         // load as 1; FinalizeInit upgrades them once. A new game starts current.
         internal const int CurrentSchema = 2;
         private int dcSchema = CurrentSchema;
 
-        // Session state that used to be lost on save (AZR-629); see FinalizeInit.
+        // Session state that used to be lost on save; see FinalizeInit.
         private List<int>? savedPendingLeaves;
         private List<int>? savedBirthLetters;
 
@@ -228,8 +228,8 @@ namespace DeepColony
                 AnomalyOdysseyTraumaUtility.GameTick();
             }
 
-            // One TicksGame clock (AZR-31). Phased so the hourly sweeps do not
-            // all land on the same tick (AZR-123).
+            // One TicksGame clock. Phased so the hourly sweeps do not
+            // all land on the same tick.
             if (DeepColonySettings.Get.enableTrauma)
             {
                 if (TickPhase.Due(TickPhaseOffsets.TraumaSystems))
@@ -569,7 +569,7 @@ namespace DeepColony
         }
 
         /// <summary>
-        /// One-way upgrade of a pre-2.0.0 save (AZR-624): prune every Deep Colony comp,
+        /// One-way upgrade of a pre-2.0.0 save: prune every Deep Colony comp,
         /// world pawns included, and the funeral set once. Class names, namespaces and
         /// scribe labels are unchanged, so nothing else needs converting. The retired
         /// perk-points fields are already read into throwaway locals by Comp_DeepColony.
@@ -594,7 +594,7 @@ namespace DeepColony
         }
 
         /// <summary>
-        /// Drop destroyed/discarded pawn IDs from comfort and counsel dictionaries (AZR-618).
+        /// Drop destroyed/discarded pawn IDs from comfort and counsel dictionaries.
         /// Daily, and on load, for spawned pawns.
         /// </summary>
         public void PruneIdKeyedCollections()

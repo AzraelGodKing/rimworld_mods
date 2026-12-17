@@ -5,7 +5,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>A17 — personal envoy: Social colonist assigned to a faction for soft goodwill.</summary>
+    /// <summary>Personal envoy: Social colonist assigned to a faction for soft goodwill.</summary>
     public static class FactionEnvoyUtility
     {
         private const int TickInterval = 2500;

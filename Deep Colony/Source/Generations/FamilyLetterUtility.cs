@@ -18,7 +18,7 @@ namespace DeepColony
         }
     }
 
-    /// <summary>C11 — rare family notes on the Legacy tab (capped, not world news).</summary>
+    /// <summary>Rare family notes on the Legacy tab (capped, not world news).</summary>
     public static class FamilyLetterUtility
     {
         private const int MinDaysBetween = 10;

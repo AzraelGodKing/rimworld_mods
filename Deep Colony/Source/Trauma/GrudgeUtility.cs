@@ -4,7 +4,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>B17 — colonists remember which faction caused their trauma.</summary>
+    /// <summary>Colonists remember which faction caused their trauma.</summary>
     public static class GrudgeUtility
     {
         public static void RememberFaction(Pawn pawn, Faction faction)
