@@ -88,8 +88,8 @@ namespace DeepColony
                 return;
             comp.lastFamilyVisitTick = now;
 
-            Gain(prisoner, DC_DefOf.DC_Thought_FamilyPrisonVisit, visitor);
-            Gain(visitor, DC_DefOf.DC_Thought_VisitedKinPrisoner, prisoner);
+            FamilyThoughts.Gain(prisoner, DC_DefOf.DC_Thought_FamilyPrisonVisit, visitor);
+            FamilyThoughts.Gain(visitor, DC_DefOf.DC_Thought_VisitedKinPrisoner, prisoner);
         }
 
         public static void NotifyReleased(Pawn prisoner)
@@ -104,7 +104,7 @@ namespace DeepColony
                 if (colonist.Dead || colonist == prisoner) continue;
                 if (!colonist.IsColonistPlayerControlled) continue;
                 if (!FamilyBeatsUtility.IsFamilyOrEx(colonist, prisoner)) continue;
-                Gain(colonist, DC_DefOf.DC_Thought_KinReleased, prisoner);
+                FamilyThoughts.Gain(colonist, DC_DefOf.DC_Thought_KinReleased, prisoner);
                 if (first == null) first = colonist;
                 count++;
             }
@@ -159,7 +159,7 @@ namespace DeepColony
                 if (comp.lastKinDownedTick >= 0 && now - comp.lastKinDownedTick < DownedCooldownTicks)
                     continue;
                 comp.lastKinDownedTick = now;
-                Gain(witness, DC_DefOf.DC_Thought_KinDownedBeside, victim);
+                FamilyThoughts.Gain(witness, DC_DefOf.DC_Thought_KinDownedBeside, victim);
                 if (first == null) first = witness;
             }
             if (first == null) return;
@@ -263,7 +263,7 @@ namespace DeepColony
                 if (comp.lastEmptyNestTick >= 0 && now - comp.lastEmptyNestTick < EmptyNestCooldownTicks)
                     continue;
                 comp.lastEmptyNestTick = now;
-                Gain(parent, DC_DefOf.DC_Thought_EmptyNest, child);
+                FamilyThoughts.Gain(parent, DC_DefOf.DC_Thought_EmptyNest, child);
                 if (firstParent == null) firstParent = parent;
             }
             if (firstParent == null) return;
@@ -321,9 +321,9 @@ namespace DeepColony
             if (!MatchesTradition(appComp, teacher, skill)) return;
 
             appComp.traditionTeachNoted = true;
-            Gain(apprentice, DC_DefOf.DC_Thought_TraditionTaught, teacher);
+            FamilyThoughts.Gain(apprentice, DC_DefOf.DC_Thought_TraditionTaught, teacher);
             if (teacher != null)
-                Gain(teacher, DC_DefOf.DC_Thought_TraditionTaught, apprentice);
+                FamilyThoughts.Gain(teacher, DC_DefOf.DC_Thought_TraditionTaught, apprentice);
             FamilyLetterUtility.NotifyTraditionTaught(teacher ?? apprentice, apprentice, skill);
         }
 
@@ -436,13 +436,6 @@ namespace DeepColony
                         yield return p;
                 }
             }
-        }
-
-        private static void Gain(Pawn pawn, ThoughtDef def, Pawn other)
-        {
-            if (pawn?.needs?.mood?.thoughts == null || def == null) return;
-            var thought = (Thought_Memory)ThoughtMaker.MakeThought(def);
-            pawn.needs.mood.thoughts.memories.TryGainMemory(thought, other);
         }
     }
 }

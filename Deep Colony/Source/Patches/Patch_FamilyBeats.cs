@@ -18,7 +18,7 @@ namespace DeepColony.Patches
     public static class Patch_Execution_FamilyBeats
     {
         // 1.6 signature: DoExecutionByCut(Pawn executioner, Pawn victim, int bloodPerWeight, bool spawnBlood)
-        public static void Prefix(Pawn executioner, Pawn victim)
+        public static void Prefix(Pawn victim)
         {
             FamilyBeatsUtility.BeginExecution(victim);
         }

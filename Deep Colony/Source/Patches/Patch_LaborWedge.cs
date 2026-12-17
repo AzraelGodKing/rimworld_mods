@@ -87,7 +87,6 @@ namespace DeepColony.Patches
     {
         public static Exception? Finalizer(
             Exception __exception,
-            Pawn_HealthTracker __instance,
             Hediff hediff)
         {
             if (__exception == null || !BirthSafetyNet.Enabled)
@@ -577,7 +576,7 @@ namespace DeepColony.Patches
             {
                 for (int m = 0; m < Find.Maps.Count; m++)
                 {
-                    IReadOnlyList<Pawn>? spawned = null;
+                    IReadOnlyList<Pawn>? spawned;
                     try
                     {
                         spawned = Find.Maps[m]?.mapPawns?.AllPawnsSpawned;
@@ -610,7 +609,7 @@ namespace DeepColony.Patches
                 yield break;
             }
 
-            IEnumerable<Pawn>? world = null;
+            IEnumerable<Pawn>? world;
             try
             {
                 world = Find.WorldPawns?.AllPawnsAlive;

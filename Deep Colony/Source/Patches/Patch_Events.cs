@@ -286,7 +286,7 @@ namespace DeepColony.Patches
     [HarmonyPatch(typeof(PregnancyUtility), nameof(PregnancyUtility.ApplyBirthOutcome))]
     public static class Patch_Pregnancy_ApplyBirthOutcome
     {
-        public static void Postfix(Thing __result, Pawn geneticMother, Pawn father)
+        public static void Postfix(Thing __result)
         {
             try
             {
@@ -335,7 +335,7 @@ namespace DeepColony.Patches
     [HarmonyPatch(typeof(Corpse), nameof(Corpse.Destroy))]
     public static class Patch_Corpse_Destroy_Cremation
     {
-        public static void Prefix(Corpse __instance, DestroyMode mode)
+        public static void Prefix(Corpse __instance)
         {
             if (__instance?.InnerPawn == null) return;
             if (__instance.ParentHolder is Building_Casket) return;

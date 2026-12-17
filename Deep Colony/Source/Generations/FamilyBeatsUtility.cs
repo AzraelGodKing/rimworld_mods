@@ -45,8 +45,8 @@ namespace DeepColony
             if (kin == null) return;
 
             comp.lastHomecomingTick = now;
-            Gain(pawn, DC_DefOf.DC_Thought_KinHomecoming, kin);
-            Gain(kin, DC_DefOf.DC_Thought_KinHomecoming, pawn);
+            FamilyThoughts.Gain(pawn, DC_DefOf.DC_Thought_KinHomecoming, kin);
+            FamilyThoughts.Gain(kin, DC_DefOf.DC_Thought_KinHomecoming, pawn);
             Messages.Message(
                 "DC_KinHomecoming".Translate(
                     pawn.LabelShort.Named("PAWN"),
@@ -97,8 +97,8 @@ namespace DeepColony
             if (!a.IsColonistPlayerControlled && !b.IsColonistPlayerControlled) return;
             if (Find.TickManager != null && Find.TickManager.TicksGame < 600) return;
 
-            Gain(a, DC_DefOf.DC_Thought_BreakupWound, b);
-            Gain(b, DC_DefOf.DC_Thought_BreakupWound, a);
+            FamilyThoughts.Gain(a, DC_DefOf.DC_Thought_BreakupWound, b);
+            FamilyThoughts.Gain(b, DC_DefOf.DC_Thought_BreakupWound, a);
             Messages.Message(
                 "DC_BreakupWound".Translate(
                     a.LabelShort.Named("A"),
@@ -152,7 +152,7 @@ namespace DeepColony
                 if (colonist.Dead || colonist == victim) continue;
                 if (!colonist.IsColonistPlayerControlled) continue;
                 if (!IsFamilyOrEx(colonist, victim)) continue;
-                Gain(colonist, DC_DefOf.DC_Thought_KinDiedOtherSide, victim);
+                FamilyThoughts.Gain(colonist, DC_DefOf.DC_Thought_KinDiedOtherSide, victim);
                 if (first == null) first = colonist;
                 count++;
             }
@@ -181,7 +181,7 @@ namespace DeepColony
                 if (colonist.Dead || colonist == victim) continue;
                 if (!colonist.IsColonistPlayerControlled) continue;
                 if (!IsFamilyOrEx(colonist, victim)) continue;
-                Gain(colonist, DC_DefOf.DC_Thought_KinExecuted, victim);
+                FamilyThoughts.Gain(colonist, DC_DefOf.DC_Thought_KinExecuted, victim);
                 if (DeepColonySettings.Get.enableTrauma && DC_DefOf.DC_Trauma_Betrayal != null)
                     TraumaUtility.ApplyTrauma(colonist, DC_DefOf.DC_Trauma_Betrayal, victim);
                 if (first == null) first = colonist;
@@ -214,7 +214,7 @@ namespace DeepColony
             int n = 0;
             foreach (Pawn kin in InLawsOnMap(spouse, newInLaw))
             {
-                Gain(kin, DC_DefOf.DC_Thought_InLawWelcome, newInLaw);
+                FamilyThoughts.Gain(kin, DC_DefOf.DC_Thought_InLawWelcome, newInLaw);
                 n++;
             }
             return n;
@@ -271,13 +271,6 @@ namespace DeepColony
             if (a?.relations == null || b?.relations == null || def == null) return false;
             return a.relations.DirectRelationExists(def, b)
                 || b.relations.DirectRelationExists(def, a);
-        }
-
-        private static void Gain(Pawn pawn, ThoughtDef def, Pawn other)
-        {
-            if (pawn?.needs?.mood?.thoughts == null || def == null) return;
-            var thought = (Thought_Memory)ThoughtMaker.MakeThought(def);
-            pawn.needs.mood.thoughts.memories.TryGainMemory(thought, other);
         }
     }
 }

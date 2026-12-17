@@ -108,7 +108,7 @@ namespace DeepColony
             Pawn heir = ResolveHeirOnDeath(victim);
             if (heir != null)
             {
-                Gain(heir, DC_DefOf.DC_Thought_Inherited, victim);
+                FamilyThoughts.Gain(heir, DC_DefOf.DC_Thought_Inherited, victim);
                 FamilyLetterUtility.NotifyEstate(victim, heir);
             }
 
@@ -117,7 +117,7 @@ namespace DeepColony
             {
                 if (child == null || child.Dead || child == heir) continue;
                 if (!child.IsColonistPlayerControlled) continue;
-                Gain(child, DC_DefOf.DC_Thought_Disinherited, victim);
+                FamilyThoughts.Gain(child, DC_DefOf.DC_Thought_Disinherited, victim);
             }
         }
 
@@ -177,12 +177,5 @@ namespace DeepColony
         }
 
         private static Pawn FindPawnById(int id) => PawnIdIndex.Find(id);
-
-        private static void Gain(Pawn pawn, ThoughtDef def, Pawn other)
-        {
-            if (pawn?.needs?.mood?.thoughts == null || def == null) return;
-            var thought = (Thought_Memory)ThoughtMaker.MakeThought(def);
-            pawn.needs.mood.thoughts.memories.TryGainMemory(thought, other);
-        }
     }
 }
