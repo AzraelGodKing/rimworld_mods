@@ -5,7 +5,7 @@ using Verse;
 namespace DateNight
 {
     /// <summary>
-    /// Biotech "trying for a baby" Lovin mode (AZR-574). While a couple is trying
+    /// Biotech "trying for a baby" Lovin mode. While a couple is trying
     /// and can conceive, Lovin comes sooner and the short cooldown applies even in
     /// pregnancy-safe mode. It ends by itself once a partner is pregnant.
     /// Without Biotech every check here is false.

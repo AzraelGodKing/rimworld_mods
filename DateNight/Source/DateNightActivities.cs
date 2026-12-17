@@ -61,7 +61,7 @@ namespace DateNight
             {
                 candidates.Add(DateActivity.Picnic);
             }
-            // Biotech: no dancing or long walks while either partner is pregnant (AZR-574).
+            // Biotech: no dancing or long walks while either partner is pregnant.
             bool pregnant = DateNightBaby.IsPregnant(pawn) || DateNightBaby.IsPregnant(partner);
             if (niceOutside && !pregnant)
             {
@@ -113,7 +113,7 @@ namespace DateNight
         }
 
         /// <summary>
-        /// Trait- and passion-weighted pick (AZR-559). Runs inside the couple's
+        /// Trait- and passion-weighted pick. Runs inside the couple's
         /// seeded Rand state, and both partners see the same traits, so both still
         /// resolve the same activity.
         /// </summary>
@@ -144,7 +144,7 @@ namespace DateNight
 
         /// <summary>
         /// Who carries the gift today. Alternates by day so both partners give
-        /// (was always the lower thing id, AZR-559).
+        /// (was always the lower thing id).
         /// </summary>
         public static bool IsGiftGiver(Pawn pawn, Pawn? partner)
         {
@@ -217,9 +217,9 @@ namespace DateNight
             }
 
             // Titled pawns only get meals their title allows; with none, the date
-            // is not a dinner or picnic (AZR-559).
+            // is not a dinner or picnic.
             // Cheap filters and the score first, reach checks last and only until one
-            // passes (AZR-542). Ties break on thing id so every client agrees.
+            // passes. Ties break on thing id so every client agrees.
             Candidates.Clear();
             List<Thing> foods = pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree);
             for (int i = 0; i < foods.Count; i++)
@@ -250,7 +250,7 @@ namespace DateNight
         };
 
         // Sorted by defName (ordinal) so CoreCLR per-process HashSet order cannot
-        // desync Multiplayer clients or change picks between launches (AZR-540).
+        // desync Multiplayer clients or change picks between launches.
         private static ThingDef[]? resolvedGiftDefs;
 
         internal static void InvalidateGiftCache()
@@ -450,7 +450,7 @@ namespace DateNight
         private static readonly List<Building> VenueScratch = new List<Building>();
         private static readonly Comparison<Building> ById = (a, b) => a.thingIDNumber.CompareTo(b.thingIDNumber);
 
-        // Homesteader's harvest maypole is the natural dance floor (soft defName, AZR-574).
+        // Homesteader's harvest maypole is the natural dance floor (soft defName).
         private const string MaypoleDefName = "Homesteader_HarvestMaypole";
         private static readonly Comparison<Building> PreferredThenId = (a, b) =>
         {
@@ -464,7 +464,7 @@ namespace DateNight
         /// asked for the same gather spot three or more times (activity pick, venue,
         /// search root), each a full building scan with reach checks. Now it is
         /// memoised per couple per tick, and reach is only checked in id order
-        /// until one passes (AZR-542).
+        /// until one passes.
         /// </summary>
         private static Building? LowestIdVenue(Pawn pawn, Pawn? partner, VenueKind kind)
         {
@@ -681,7 +681,7 @@ namespace DateNight
         private static readonly List<Zone_Fishing> FishingZones = new List<Zone_Fishing>();
 
         /// <summary>
-        /// Odyssey fishing date (AZR-574): a standable cell beside one of the
+        /// Odyssey fishing date: a standable cell beside one of the
         /// player's fishing zones that both can reach. Zones in id order, cells in
         /// zone order, so every client picks the same cell. Invalid without Odyssey.
         /// </summary>

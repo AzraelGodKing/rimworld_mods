@@ -6,7 +6,7 @@ namespace DateNight
 {
     public class GameComponent_DateNight : GameComponent
     {
-        // Per frame, draw only (AZR-558). A GameComponent, not a new MapComponent,
+        // Per frame, draw only. A GameComponent, not a new MapComponent,
         // so removing the mod adds no unknown class to saved maps.
         public override void GameComponentUpdate()
         {
@@ -14,7 +14,7 @@ namespace DateNight
         }
 
         /// <summary>
-        /// Save layout version (AZR-539). 0 = a 1.x save (key missing), 2 = 2.0.0.
+        /// Save layout version. 0 = a 1.x save (key missing), 2 = 2.0.0.
         /// Bump only when a saved key changes meaning; new keys need no bump.
         /// Saved type names, Scribe keys and the DateActivity enum are a contract:
         /// rename nothing, append enum values only.
@@ -29,7 +29,7 @@ namespace DateNight
         public GameComponent_DateNight(Game game)
         {
             // Persisted statics must not leak thing IDs across colonies/sessions.
-            // A new game never runs ExposeData, so reset everything here (AZR-522).
+            // A new game never runs ExposeData, so reset everything here.
             ResetAllStaticState();
         }
 
@@ -39,7 +39,7 @@ namespace DateNight
             // ephemeral windows; Claims were rebuilt from the save.
             DateNightUtility.ClearEphemeral();
             // Seed flags only for pawns the save did not know, so a schedule change
-            // across the save is still seen as a transition (AZR-523, AZR-539).
+            // across the save is still seen as a transition.
             SeedScheduleFlags();
             UpdateNewsLetter.TrySend(ref lastNewsVersion);
         }
@@ -203,17 +203,17 @@ namespace DateNight
             wasOnLovin.TryGetValue(id, out bool wasLovin);
             wasOnDate.TryGetValue(id, out bool wasDate);
 
+            bool leftLovin = !onLovin && wasLovin;
             if (onLovin && !wasLovin)
             {
                 DateNightUtility.NotifyEnteredLovinSchedule(pawn);
             }
-            else if (!onLovin && wasLovin)
+            else if (leftLovin)
             {
                 DateNightUtility.NotifyLeftLovinSchedule(pawn);
-                DateNightWindows.NotifyLeftSharedSchedule(pawn);
             }
 
-            if (!onDate && wasDate)
+            if (leftLovin || (!onDate && wasDate))
             {
                 DateNightWindows.NotifyLeftSharedSchedule(pawn);
             }

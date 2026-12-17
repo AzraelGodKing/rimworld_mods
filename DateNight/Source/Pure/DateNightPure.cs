@@ -15,11 +15,11 @@ namespace DateNight
         Dance = 6,
         Gift = 7,
         Recreation = 8,
-        // Append only: saves store the number (AZR-559).
+        // Append only: saves store the number.
         Fishing = 9,
     }
 
-    /// <summary>Everything the date quality score looks at (AZR-559).</summary>
+    /// <summary>Everything the date quality score looks at.</summary>
     public struct DateQualityInputs
     {
         public bool special;
@@ -36,7 +36,7 @@ namespace DateNight
         public float impressiveness;
     }
 
-    /// <summary>What a couple likes: either partner has the trait or passion (AZR-559).</summary>
+    /// <summary>What a couple likes: either partner has the trait or passion.</summary>
     public partial struct CoupleTaste
     {
         public bool gourmand;
@@ -50,7 +50,7 @@ namespace DateNight
 
     /// <summary>
     /// Date Night rules with no game types, so Tests/DateNight.Tests can run them
-    /// headless (AZR-575). Game code calls these; keep them free of Verse/Unity.
+    /// headless. Game code calls these; keep them free of Verse/Unity.
     /// </summary>
     public static class DateNightPure
     {
@@ -85,7 +85,7 @@ namespace DateNight
 
         /// <summary>
         /// 2+ is wonderful, -1 or less awkward. Opinion, traits, a fine meal and an
-        /// impressive room joined beauty, weather and luck in 2.0.0 (AZR-559).
+        /// impressive room joined beauty, weather and luck in 2.0.0.
         /// </summary>
         public static int QualityScore(in DateQualityInputs q)
         {
@@ -157,7 +157,7 @@ namespace DateNight
 
         /// <summary>
         /// Distinct, trimmed, ordinal-sorted gift defNames. HashSet order differs
-        /// per process on CoreCLR, so the order never comes from the set (AZR-540).
+        /// per process on CoreCLR, so the order never comes from the set.
         /// </summary>
         public static List<string> OrderedGiftNames(IEnumerable<string?> names)
         {

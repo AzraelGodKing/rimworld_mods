@@ -9,7 +9,7 @@ namespace DateNight
 {
     /// <summary>
     /// Romance panel and "Ask out tonight" buttons on a selected adult colonist
-    /// who has a lover or a ladder partner (AZR-524).
+    /// who has a lover or a ladder partner.
     /// </summary>
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
     public static class Patch_Pawn_GetGizmos_DateNight

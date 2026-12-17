@@ -22,7 +22,7 @@ namespace DateNight
         private static bool bound;
         private static bool logged;
         private static bool active;
-        // Bound once to delegates: no per-call object[] or boxing (AZR-557).
+        // Bound once to delegates: no per-call object[] or boxing.
         // Not [UnsafeAccessorType]: that throws when RJW is not installed.
         private static Func<Pawn, bool>? canFuck;
         private static Func<Pawn, bool>? canBeFucked;
@@ -143,7 +143,7 @@ namespace DateNight
             return byType;
         }
 
-        // Classified once per def / driver type instead of string-searched per call (AZR-542).
+        // Classified once per def / driver type instead of string-searched per call.
         private static readonly System.Collections.Generic.Dictionary<JobDef, bool> SexJobDef =
             new System.Collections.Generic.Dictionary<JobDef, bool>();
         private static readonly System.Collections.Generic.Dictionary<Type, bool> SexDriverType =
@@ -338,7 +338,7 @@ namespace DateNight
     [HarmonyPatch(typeof(JobDriver), nameof(JobDriver.Cleanup))]
     public static class Patch_JobDriver_Cleanup_RjwPrivateTime
     {
-        // Every job end for every pawn runs through Cleanup; skip it without RJW (AZR-542).
+        // Every job end for every pawn runs through Cleanup; skip it without RJW.
         public static bool Prepare()
         {
             return DateNightRjwSoftCompat.Active;

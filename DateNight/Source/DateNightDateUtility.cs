@@ -465,7 +465,7 @@ namespace DateNight
 
         /// <summary>
         /// A good Lovin-window mood, nullified when the pawn's ideoligion disapproves
-        /// of lovin (AZR-574). Checked through the same InitiatedLovin history event
+        /// of lovin. Checked through the same InitiatedLovin history event
         /// vanilla uses, so it follows whatever precepts the ideoligion has.
         /// </summary>
         internal static void TryGainLovinThought(Pawn? pawn, Pawn? other, ThoughtDef? def)

@@ -181,7 +181,7 @@ namespace DateNight
                 ? new Rect(inner.x, inner.y, inner.width - DropWidth, inner.height)
                 : inner;
 
-            // Same fill vanilla gives each assignment, without a raw Unity draw call (AZR-538).
+            // Same fill vanilla gives each assignment, without a raw Unity draw call.
             Widgets.DrawBoxSolid(inner, shown.color);
 
             if (Widgets.ButtonInvisible(main))
@@ -536,7 +536,7 @@ namespace DateNight
     }
 
     /// <summary>
-    /// A run of wonderful dates makes a proposal more likely (AZR-574): +25% per
+    /// A run of wonderful dates makes a proposal more likely: +25% per
     /// wonderful date in a row, up to +100%. A postfix on the weight, no transpiler.
     /// </summary>
     [HarmonyPatch(typeof(InteractionWorker_MarriageProposal), nameof(InteractionWorker_MarriageProposal.RandomSelectionWeight))]

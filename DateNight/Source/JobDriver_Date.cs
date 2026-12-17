@@ -33,9 +33,9 @@ namespace DateNight
         private DateActivity activity = DateActivity.Unresolved;
         private DateActivity coupleActivity = DateActivity.Unresolved;
         private bool giftDelivered;
-        // Ate a fine or lavish meal on this date: counts toward quality (AZR-559).
+        // Ate a fine or lavish meal on this date: counts toward quality.
         private bool ateFineMeal;
-        // Grace while the partner's DateNight_GoOnDate job is starting (AZR-523).
+        // Grace while the partner's DateNight_GoOnDate job is starting.
         private const int PartnerJobGraceTicks = 250;
         private int partnerGraceStartTick = -1;
 
@@ -59,7 +59,7 @@ namespace DateNight
             Scribe_Values.Look(ref coupleActivity, "coupleActivity", DateActivity.Unresolved);
             Scribe_Values.Look(ref giftDelivered, "giftDelivered", false);
             Scribe_Values.Look(ref ateFineMeal, "ateFineMeal", false);
-            // Legacy key from older saves; field removed (AZR-523).
+            // Legacy key from older saves; field removed.
             bool inHangPhaseLegacy = false;
             Scribe_Values.Look(ref inHangPhaseLegacy, "inHangPhase", false);
             Scribe_Values.Look(ref partnerGraceStartTick, "partnerGraceStartTick", -1);
@@ -110,7 +110,7 @@ namespace DateNight
             this.FailOn(() => pawn.Drafted);
             this.FailOn(() => PartnerFailedDateJob());
             // Once a second, not every tick: a ritual or a lost eligibility is not
-            // time-critical, and CanDate walks relations and romance factors (AZR-542).
+            // time-critical, and CanDate walks relations and romance factors.
             this.FailOn(() => pawn.IsHashIntervalTick(60)
                 && (DateNightUtility.IsBusyWithRitual(pawn)
                     || DateNightUtility.IsBusyWithRitual(Partner)
@@ -230,7 +230,7 @@ namespace DateNight
                 }
                 DropUneatenItem();
                 Pawn partner = Partner;
-                // Partner death: grief only — no "date ruined" / venue penalty (AZR-523).
+                // Partner death: grief only — no "date ruined" / venue penalty.
                 if (partner != null && partner.Dead)
                 {
                     return;
@@ -588,7 +588,7 @@ namespace DateNight
             }
             // Thing.Ingested does the eating itself (thoughts, ingestion side effects);
             // vanilla's FinalizeIngest toil then adds the food need and the
-            // NutritionEaten record, so this mirrors that toil (AZR-538).
+            // NutritionEaten record, so this mirrors that toil.
             FoodPreferability preferability = meal.def.ingestible?.preferability ?? FoodPreferability.Undefined;
             float nutrition = meal.Ingested(pawn, wanted);
             if (preferability >= FoodPreferability.MealFine)

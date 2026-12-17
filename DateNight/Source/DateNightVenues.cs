@@ -97,8 +97,7 @@ namespace DateNight
                 fav.notifiedDestroyed = true;
                 Pawn? a = DateNightDateUtility.FindPawnById(fav.pawnA);
                 Pawn? b = DateNightDateUtility.FindPawnById(fav.pawnB);
-                ThoughtDef lost = DateNightDefOf.DateNight_VenueDestroyed
-                    ?? DefDatabase<ThoughtDef>.GetNamedSilentFail("DateNight_VenueDestroyed");
+                ThoughtDef lost = DateNightDefOf.DateNight_VenueDestroyed;
                 if (lost != null)
                 {
                     DateNightDateUtility.TryGainThought(a, b, lost);

@@ -8,7 +8,7 @@ namespace DateNight
             AzraelCommon.UpdateNews.TrySend(
                 ref lastAnnouncedVersion,
                 "azraelgodking.DateNight",
-                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/date-night.md",
+                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/docs/changelogs/date-night.md",
                 "DateNight_UpdateLetterLabel",
                 "DateNight_UpdateLetterFallback",
                 "DateNight_UpdateLetterFooter");
