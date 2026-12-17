@@ -21,15 +21,15 @@ Series-wide soft-compat, Azrael storyteller, and showcase scenario:
 
 ## Phase 1 — Pantry you feel
 
-- [ ] **HS-A01** **Harvest festival** — maypole annual ritual (Ideology-aware, works without); mood, trade attraction, seasonal food. 2.0.0: per-map pantry, trader caravan pull, pumpkin pie / cider feast step, preserves named in the letter. Ideology precept and maypole ritual still open.
+- [x] **HS-A01** **Harvest festival** — maypole annual ritual (Ideology-aware, works without); mood, trade attraction, seasonal food. 2.0.0: per-map pantry, trader caravan pull, pumpkin pie / cider feast step, preserves named in the letter. 2.1.0: Ideology maypole festival precept (Ideology/ folder).
 - [x] **HS-A02** **Well-stocked larder mood** — ThoughtWorker tiered buff from distinct preserved foods in cellars/pantries (2.0.0, 3/6/9 kinds per map)
 - [x] **HS-A03** **Aging** — cheese / cider value tiers over time in cool storage (no ham def exists)
 
 ## Phase 2 — Yard & livestock
 
-- [ ] **HS-A05** **Guard geese** — alarm animal / nest theme; map-edge alert at the farmyard
+- [x] **HS-A05** **Guard geese** — tame geese and goose nests warn of hostiles within 18 cells, one message per raid (2.1.0)
 - [ ] **HS-A06** **Prize livestock** — hidden quality across generations; festival + coop synergy
-- [ ] **HS-A07** **Dairy shed** — periodic milk (companion to chicken coop); new def, not GoatPen
+- [x] **HS-A07** **Dairy shed** — periodic milk (companion to chicken coop); new def, not GoatPen (2.1.0)
 - [x] **HS-A08** Bees need bloom in radius (2.0.0)
 - [ ] **HS-A09** Scarecrow + rare fox-on-coop incident
 

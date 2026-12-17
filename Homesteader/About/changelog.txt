@@ -1,11 +1,10 @@
-2.0.1
-[h1]Homesteader — 2.0.1[/h1]
-[b]Changed[/b]
+2.1.0
+[h1]Homesteader — 2.1.0[/h1]
+[b]Added[/b]
 [list]
-[*] [b]RimWorld 1.7[/b] — built against the stable 1.7 game files.
-[*] [b]Performance[/b] — less work every tick for wellsprings, faster preserving-bill ingredient searches, and pantry rescans spread across maps.
-[*] [b]Fixed[/b] — opening the Pantry tab no longer resets the larder mood's pantry count (Multiplayer).
+[*] [b]Dairy shed[/b] — a 2x2 barn (homestead livestock research) that sets out fresh milk every two to three days, ready for cream, butter and cheese.
+[*] [b]Guard geese[/b] — tame geese honk when hostiles come within 18 cells, one message per raid. A new goose nest bed extends the watch while you keep a goose. Can be turned off in the settings.
+[*] [b]Maypole festival (Ideology)[/b] — a new ritual precept held at the harvest maypole. Without Ideology the yearly festival works as before.
 [/list]
 
-[i]Build stamp (Player.log): homesteader-2-cleanup[/i]
-[i]Full notes: https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/homesteader.md[/i]
+[i]Build stamp (Player.log): homesteader-2-1-farmyard[/i]

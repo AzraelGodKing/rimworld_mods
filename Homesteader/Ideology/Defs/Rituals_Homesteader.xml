@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Maypole festival (HS-A01, AZR-581). Loaded only with Ideology (LoadFolders.xml).
+       Without Ideology the yearly harvest festival letter, trader pull and feast still run. -->
+
+  <RitualObligationTargetFilterDef>
+    <defName>Homesteader_HarvestMaypole</defName>
+    <workerClass>RitualObligationTargetWorker_ThingDef</workerClass>
+    <colonistThingsOnly>true</colonistThingsOnly>
+    <thingDefs>
+      <li>Homesteader_HarvestMaypole</li>
+    </thingDefs>
+  </RitualObligationTargetFilterDef>
+
+  <RitualPatternDef ParentName="CelebrationPartyChat">
+    <defName>Homesteader_MaypoleFestival</defName>
+    <shortDescOverride>maypole festival</shortDescOverride>
+    <descOverride>A harvest gathering around the maypole. Participants weave the ribbons, share the season's food and dance until evening.</descOverride>
+    <ritualObligationTargetFilter>Homesteader_HarvestMaypole</ritualObligationTargetFilter>
+    <ritualBehavior>CelebrationTree</ritualBehavior>
+  </RitualPatternDef>
+
+  <PreceptDef ParentName="FestivalBase">
+    <defName>Homesteader_MaypoleFestival</defName>
+    <label>maypole festival</label>
+    <description>A yearly harvest celebration held at a harvest maypole. Colonists gather around the pole, weave its ribbons and celebrate the year's work together.</description>
+    <ritualPatternBase>Homesteader_MaypoleFestival</ritualPatternBase>
+    <canGenerateAsSpecialPrecept>false</canGenerateAsSpecialPrecept>
+  </PreceptDef>
+
+</Defs>
