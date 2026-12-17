@@ -62,7 +62,7 @@ Shared tile rule (when Living World exists): if a LW war site already occupies a
 - [x] **Rimesis Availability / Missing (design + stub)** — Font owns Availability (`Available` vs busy: AwaitingInvestigation / LocatedCampsite / LocatedSettlement / IncomingRaid / DispatchingRaid / EncounterActive). Nemesis exposes `ShouldReportMissingToRimesis` (`IsNemesisPawn`) for Font to mark Missing; soft-read of Availability via reflection still TBD (fail-open; need Font type/method names). Same spec.
 - [ ] **Rimesis Availability soft-read** — when Font publishes the API, fail-open reflection in `SoftCompat` so Nemesis never steals a busy Rimesis pawn; no hard require.
 - [ ] **Rimesis leader-raid handoff (Font)** — when Nemesis fires a vengeance / “leader” army return, call into Rimesis raid injection so Rimesis combat style/tactics apply. More work than coexistence; not scheduled until Font confirms packageId + public inject surface. (AZR-60 — deferred, blocked on public hook.)
-- [ ] Stormproof: optional ion-storm baiting when aggression is high (still fail-open).
+- [x] Stormproof: optional ion-storm baiting when aggression is high (still fail-open).
 - [ ] Strata: harassment on underground levels via stairs awareness; don’t break pocket maps.
 - [x] Homesteader: target pantry / smokehouse stacks by defName list (AZR-303).
 - [x] Living World: consume `Collapse` / `DecisiveVictory` chronicle signals (see above).

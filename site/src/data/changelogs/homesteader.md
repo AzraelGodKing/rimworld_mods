@@ -11,7 +11,8 @@ Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `homesteader-2
 - **Performance: preserving bills** — whether a bill is a preserving recipe is worked out once per recipe instead of with up to 11 name scans on every ingredient search, and the rot-first sort scores each stack once instead of on both sides of every comparison.
 - **Performance: pantry** — home maps rescan their pantry for the larder mood on their own tick (offset by map id) instead of all on the same tick, and the storage buildings are looked up once instead of on every rescan. Running-water vanities look up their fuel once instead of on every beauty check.
 - **Fixed (Multiplayer)** — opening the Pantry tab cleared the per-map pantry the larder mood reads, so the player who opened it could see a different larder mood until the next refresh. It now only refreshes the tab's own view.
-- **Cleanup** — removed `GetDiscoveredAllergyIds`, the unused `PolyarmoryUtility.TraitDefName`, an allergy roll parameter no caller passed, and unused `using` lines.
+- **Cleanup** — removed `GetDiscoveredAllergyIds`, the unused `PolyarmoryUtility.TraitDefName`, an allergy roll parameter no caller passed, and unused `using` lines. Dropped the empty `Source/RimWorld17/.gitkeep`.
+- **Docs** — Languages README: backstories and the Homesteaders scenario live in `Defs/`, not versioned `1.5/` / `1.6/` folders.
 
 ## [2.0.0]
 
