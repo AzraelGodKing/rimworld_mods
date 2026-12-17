@@ -93,42 +93,42 @@ Source lives in `Stormproof/Source`. The compiled `Stormproof.dll` is produced b
 
 A named hostile becomes a personal antagonist — taunts, false leads, sabotage, and targeted assaults that flee when losing. RimWorld 1.6 / 1.7 (requires [Harmony](https://github.com/pardeike/HarmonyRimWorld)). Foundation by **Dredd (Misakabob)**.
 
-- Site: [nemesis.html](https://azraelgodking.github.io/rimworld_mods/nemesis.html)
+- Site: [azraelsmods.com/rimworld/nemesis](https://azraelsmods.com/rimworld/nemesis)
 - [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3773562126) · [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/Nemesis.zip)
 
 ### Deep Colony
 
 Perk trees, trauma & therapy, apprenticeship, generational inheritance, and living faction reputation. RimWorld 1.6 / 1.7 (requires [Harmony](https://github.com/pardeike/HarmonyRimWorld)).
 
-- Site: [deep-colony.html](https://azraelgodking.github.io/rimworld_mods/deep-colony.html)
+- Site: [azraelsmods.com/rimworld/deep-colony](https://azraelsmods.com/rimworld/deep-colony)
 - [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3773568314) · [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/DeepColony.zip)
 
 ### Date Night
 
 Adds Date and Lovin timetable slots. Date is a walk / table hangout; Lovin still uses a shared double. RimWorld 1.6 / 1.7 (requires [Harmony](https://github.com/pardeike/HarmonyRimWorld)).
 
-- Site: [datenight.html](https://azraelgodking.github.io/rimworld_mods/datenight.html)
+- Site: [azraelsmods.com/rimworld/date-night](https://azraelsmods.com/rimworld/date-night)
 - [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/DateNight.zip)
 
 ### Niceties
 
 Small colony comforts: well-kept apparel, throne-room altars, wear any gendered cut, hide cryptosleep from the colonist bar, melee hunting, shared bedrooms, and leave a way out while building. RimWorld 1.6 / 1.7 (requires [Harmony](https://github.com/pardeike/HarmonyRimWorld)). Soft / Default / Hard presets; each toggle is independent.
 
-- Site: [niceties](https://azraelgodking.github.io/rimworld_mods/niceties)
+- Site: [azraelsmods.com/rimworld/niceties](https://azraelsmods.com/rimworld/niceties)
 - [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/Niceties.zip)
 
 ### NanoHive Reforged
 
 A wall-mounted nanite port that repairs your buildings, items and colonists' gear in range while it has power. Per-hive buttons, a capped repair budget, idle power and soft Multiplayer support. RimWorld 1.6 / 1.7 (no Harmony needed). A faithful-plus rebuild of Nanohive2.
 
-- Site: [nanohive-reforged](https://azraelgodking.github.io/rimworld_mods/nanohive-reforged)
+- Site: [azraelsmods.com/rimworld/nanohive-reforged](https://azraelsmods.com/rimworld/nanohive-reforged)
 - [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/NanoHiveReforged.zip)
 
 ## Installation
 
 A raw git clone has **no** compiled DLLs (they are gitignored). Prefer a packaged zip:
 
-1. Download a mod zip from the [latest GitHub Release](https://github.com/AzraelGodKing/rimworld_mods/releases/latest) or the [GitHub Pages site](https://azraelgodking.github.io/rimworld_mods/). To roll back, pick an older tag on the [Releases](https://github.com/AzraelGodKing/rimworld_mods/releases) page (`downloads-…` snapshots, or `{Mod}-v{version}` shipped builds).
+1. Download a mod zip from the [latest GitHub Release](https://github.com/AzraelGodKing/rimworld_mods/releases/latest) or [azraelsmods.com](https://azraelsmods.com/rimworld). To roll back, pick an older tag on the [Releases](https://github.com/AzraelGodKing/rimworld_mods/releases) page (`downloads-…` snapshots, or `{Mod}-v{version}` shipped builds).
 2. Extract the mod folder into your RimWorld `Mods` directory:
    - Windows: `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods`
    - Linux: `~/.steam/steam/steamapps/common/RimWorld/Mods`
@@ -142,19 +142,17 @@ Safe to add to an existing save. Before removing a mod from a save, deconstruct 
 
 ## Changelogs
 
-Each mod's `About/changelog.txt` is **latest Steam notes only**. Full history is on the [docs site](https://azraelgodking.github.io/rimworld_mods/) changelog section of each mod page (source: `site/src/data/changelogs/`).
+Each mod's `About/changelog.txt` is **latest Steam notes only**. Full history per mod is in [`docs/changelogs/`](docs/changelogs/).
 
 Steam paste: [Homesteader](Homesteader/About/changelog.txt), [Stormproof](Stormproof/About/changelog.txt), [Strata](Strata/About/changelog.txt), [Nemesis](Nemesis/About/changelog.txt), [Deep Colony](Deep%20Colony/About/changelog.txt), [Date Night](DateNight/About/changelog.txt), [Azrael](Azrael/About/changelog.txt), [Living World](LivingWorld/About/changelog.txt), [Niceties](Niceties/About/changelog.txt), [NanoHive Reforged](NanoHiveReforged/About/changelog.txt), [Wave Survival Reforged](WaveSurvivalReforged/About/changelog.txt).
 
 ## Website
 
-Browse the rebuilt docs hub at the [GitHub Pages site](https://azraelgodking.github.io/rimworld_mods/).
+The mod pages and direct downloads live on [azraelsmods.com](https://azraelsmods.com/rimworld), which is built from its own repository. Each mod's Release & Publish run uploads the zip and asks that site to rebuild.
 
-- **Direct downloads:** every listed mod has Steam Workshop **and** GitHub release zip buttons (hub `#downloads` + each mod page) for players who cannot use the Workshop. The rolling [`latest`](https://github.com/AzraelGodKing/rimworld_mods/releases/latest) tag is rebuilt on each relevant push to `main`. Each of those builds also keeps an immutable snapshot (`downloads-YYYY-MM-DD-<sha7>`). Versioned GitHub Releases (`Homesteader-v1.0.2`, …) and optional Nexus uploads are the **Release & Publish** workflow — see [docs/RELEASE.md](docs/RELEASE.md) and [docs/VERSIONING.md](docs/VERSIONING.md).
-- **Steam + Nexus tracker:** the Vue hub pulls on every visit ([`site/src/composables/useStats.js`](site/src/composables/useStats.js)). Steam and Nexus APIs block browser CORS, so the reliable numbers come from [`stats/live.json`](https://raw.githubusercontent.com/AzraelGodKing/rimworld_mods/stats/live.json) — refreshed every 15 minutes by [`.github/workflows/live-stats.yml`](.github/workflows/live-stats.yml) with a force-push to the `stats` branch only (never commits on `main`). [`docs/data/stats-cache.json`](docs/data/stats-cache.json) is last-resort offline fallback (`node scripts/fetch-workshop-stats.js --force`). localStorage paints the last snapshot instantly; it does not skip the live pull.
-- **Admin stats:** unlisted [`docs/admin-stats.html`](docs/admin-stats.html) (`noindex`, not in nav) is a thin reader of the same [`stats/live.json`](https://raw.githubusercontent.com/AzraelGodKing/rimworld_mods/stats/live.json). Passphrase hash lives in [`docs/data/admin-gate.json`](docs/data/admin-gate.json) — rotate by replacing `passphraseSha256`. It does not scrape Steam or r.jina.ai.
-- **Legacy HTML keep-list (AZR-135):** `admin-stats.html`, unlisted `living-world.html`, and `homesteader-catalog.html`. `ledger.html` / `signal.html` / `strata-roadmap.html` redirect to Vue routes.
-- **Accessibility:** skip link, landmarks, focus styles, keyboardable mobile nav, `prefers-reduced-motion`, and live regions for stats.
+- **Direct downloads:** the rolling [`latest`](https://github.com/AzraelGodKing/rimworld_mods/releases/latest) GitHub Release is rebuilt on each relevant push to `main`, and each of those builds keeps an immutable snapshot (`downloads-YYYY-MM-DD-<sha7>`). Versioned GitHub Releases (`Homesteader-v1.0.2`, …) and optional Nexus uploads are the **Release & Publish** workflow — see [docs/RELEASE.md](docs/RELEASE.md) and [docs/VERSIONING.md](docs/VERSIONING.md).
+- **Steam + Nexus stats:** Steam and Nexus APIs block browser CORS, so the numbers come from [`stats/live.json`](https://raw.githubusercontent.com/AzraelGodKing/rimworld_mods/stats/live.json), refreshed every 15 minutes by [`.github/workflows/live-stats.yml`](.github/workflows/live-stats.yml) with a force-push to the `stats` branch only (never commits on `main`). [`docs/data/stats-cache.json`](docs/data/stats-cache.json) is the offline fallback (`node scripts/fetch-workshop-stats.js --force`).
+- **Admin stats:** unlisted [`docs/admin-stats.html`](docs/admin-stats.html) (`noindex`) is a thin reader of the same `stats/live.json`. Passphrase hash lives in [`docs/data/admin-gate.json`](docs/data/admin-gate.json) — rotate by replacing `passphraseSha256`.
 
 ## License
 

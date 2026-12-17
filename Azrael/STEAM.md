@@ -30,7 +30,7 @@ In game (full list: in-game test list in the project files):
 - [ ] Mid-save add does not brick the save.
 
 Publish:
-- [ ] Workshop description and changelog from `About/changelog.txt`; site notes in `site/src/data/changelogs/azrael.md`.
+- [ ] Workshop description and changelog from `About/changelog.txt`; full notes in `docs/changelogs/azrael.md`.
 - [ ] After the Workshop upload, add `About/PublishedFileId.txt` and the Workshop id to `mod.json` and the site's `mods.json` entry.
 - [ ] Release & Publish workflow with mod `azrael` (dry run first).
 

@@ -4,7 +4,7 @@ Player-facing version is `<modVersion>` in each mod's `About/About.xml`. RimWorl
 
 ## When to bump
 
-Bump `modVersion` when you **ship** a Workshop, Nexus, or versioned GitHub release. Replace that mod's `About/changelog.txt` with **only** the new version — first line is `X.Y.Z`, then the Steam notes. Older versions stay in `site/src/data/changelogs/`.
+Bump `modVersion` when you **ship** a Workshop, Nexus, or versioned GitHub release. Replace that mod's `About/changelog.txt` with **only** the new version — first line is `X.Y.Z`, then the Steam notes. Older versions stay in `docs/changelogs/`.
 
 Do **not** bump on every PR. Do **not** bump inside CI. **Release & Publish** reads whatever is already in `About.xml`.
 
