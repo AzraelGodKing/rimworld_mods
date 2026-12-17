@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    // Loaded once on the main thread at startup, not on every gizmo build (AZR-619).
+    // Loaded once on the main thread at startup, not on every gizmo build.
     [StaticConstructorOnStartup]
     internal static class DeepColonyTex
     {

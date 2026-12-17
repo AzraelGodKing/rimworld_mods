@@ -5,7 +5,7 @@ using Verse.AI;
 
 namespace DeepColony
 {
-    /// <summary>C13 — optional prisoner counseling (slow recruit). Does not replace Warden chat.</summary>
+    /// <summary>Optional prisoner counseling (slow recruit). Does not replace Warden chat.</summary>
     public class JobDriver_CounselPrisoner : JobDriver
     {
         private const int SessionTicks = 2800;

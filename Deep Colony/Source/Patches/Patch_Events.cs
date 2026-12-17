@@ -302,7 +302,7 @@ namespace DeepColony.Patches
             }
         }
 
-        // AZR-158 / AZR-159 — swallow so the mother is not tick-wedged, then
+        // Swallow so the mother is not tick-wedged, then
         // restore a healthy pregnancy instead of ending labor with no baby.
         public static Exception? Finalizer(Exception __exception, Pawn geneticMother, Pawn father)
         {
@@ -344,7 +344,7 @@ namespace DeepColony.Patches
         }
     }
 
-    // Public non-virtual wrapper — concrete workers override TryExecuteWorker (AZR-626).
+    // Public non-virtual wrapper — concrete workers override TryExecuteWorker.
     [HarmonyPatch(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute))]
     public static class Patch_IncidentWorker_OdysseyCrash
     {

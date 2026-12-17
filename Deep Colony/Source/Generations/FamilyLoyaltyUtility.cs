@@ -5,7 +5,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// D19 — unwavering prisoners can have Recruitable restored by family only,
+    /// Unwavering prisoners can have Recruitable restored by family only,
     /// and only when both like each other (mutual opinion).
     /// </summary>
     public static class FamilyLoyaltyUtility

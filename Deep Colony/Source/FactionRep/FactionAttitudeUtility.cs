@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>B12 — derive attitude from goodwill + ledger; consequences settings-gated.</summary>
+    /// <summary>Derive attitude from goodwill + ledger; consequences settings-gated.</summary>
     public static class FactionAttitudeUtility
     {
         public static FactionAttitude GetAttitude(Faction faction)

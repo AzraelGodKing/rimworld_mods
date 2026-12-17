@@ -5,7 +5,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// C10 — Strata cave-in / Stormproof ion-storm downs apply existing trauma with a keyed reason.
+    /// Strata cave-in / Stormproof ion-storm downs apply existing trauma with a keyed reason.
     /// </summary>
     public static class DisasterFlavorUtility
     {
@@ -99,7 +99,7 @@ namespace DeepColony
 
         // Strata's gas firestorm ignites rooms full of deep gas, so a pawn burned while
         // still carrying deep gas poisoning was caught in one. Strata has no firestorm
-        // condition to probe (AZR-625: the old Strata_Firestorm lookup never matched).
+        // condition to probe (the old Strata_Firestorm lookup never matched).
         private static bool IsStrataFirestorm(DamageInfo info, Pawn victim)
         {
             if (info.Def != DamageDefOf.Flame && !victim.IsBurning()) return false;

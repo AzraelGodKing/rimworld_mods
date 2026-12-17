@@ -5,7 +5,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>D16 — blood / marriage kin around a pawn (dead included).</summary>
+    /// <summary>Blood / marriage kin around a pawn (dead included).</summary>
     public static class FamilyTreeUtility
     {
         public static bool IsVisibleFor(Pawn pawn)
@@ -52,7 +52,7 @@ namespace DeepColony
             snap.apprentices.AddRange(Apprentices(focus));
             if (comp?.pastMentorIds != null)
             {
-                // Newest first; the current mentor already has its own node (AZR-712).
+                // Newest first; the current mentor already has its own node.
                 for (int i = comp.pastMentorIds.Count - 1; i >= 0; i--)
                 {
                     Pawn past = PawnIdIndex.Find(comp.pastMentorIds[i]);
@@ -93,7 +93,7 @@ namespace DeepColony
             CameraJumper.TryJumpAndSelect(pawn);
         }
 
-        /// <summary>AZR-311 — Label + invisible click → JumpTo, with family-tree tip.</summary>
+        /// <summary>Label + invisible click → JumpTo, with family-tree tip.</summary>
         public static void DrawClickablePawnName(Rect rect, Pawn pawn, string label = null)
         {
             string text = label ?? (pawn != null ? pawn.LabelShortCap : "");

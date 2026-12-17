@@ -5,7 +5,7 @@ using Verse.AI.Group;
 
 namespace DeepColony
 {
-    /// <summary>C18 — burying or burning the body ages violent-loss trauma faster.</summary>
+    /// <summary>Burying or burning the body ages violent-loss trauma faster.</summary>
     public static class FuneralUtility
     {
         private const int EaseTicks = 90000; // 1.5 days of therapy-equivalent aging
@@ -36,7 +36,7 @@ namespace DeepColony
                 MessageTypeDefOf.PositiveEvent);
         }
 
-        /// <summary>C18 leftover / D03 — Ideology funeral ritual (fail-open; Lord.Cleanup).</summary>
+        /// <summary>Ideology funeral ritual (fail-open; Lord.Cleanup).</summary>
         public static void NotifyIdeologyRitual(LordJob lordJob)
         {
             if (!ModsConfig.IdeologyActive) return;
@@ -58,7 +58,7 @@ namespace DeepColony
             return easedCount;
         }
 
-        // Typed: Precept.def is a field, so the old GetProperty("def") never matched (AZR-623).
+        // Typed: Precept.def is a field, so the old GetProperty("def") never matched.
         // A funeral's target is the grave or sarcophagus holding the corpse.
         private static bool LooksLikeFuneralRitual(LordJob lordJob, out Pawn dead)
         {

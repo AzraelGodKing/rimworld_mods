@@ -18,7 +18,6 @@ namespace DeepColony
         public override bool ShouldSkip(Pawn pawn, bool forced = false)
         {
             if (!DeepColonySettings.Get.enableMentoring) return true;
-            // Only skilled pawns with a designated apprentice do this work.
             var comp = pawn.TryGetComp<Comp_DeepColony>();
             return comp == null || pawn.relations.GetDirectRelationsCount(DC_DefOf.DC_MentorOf) == 0;
         }
@@ -36,7 +35,6 @@ namespace DeepColony
             if (!pawn.CanReach(apprentice, PathEndMode.Touch, Danger.Deadly)) return false;
             if (!pawn.CanReserve(apprentice)) return false;
 
-            // Don't mentor if apprentice is in combat or downed
             if (apprentice.InMentalState || apprentice.Downed) return false;
 
             return true;

@@ -7,7 +7,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// Soft Multiplayer support by reflection (AZR-629); no Multiplayer API DLL is
+    /// Soft Multiplayer support by reflection; no Multiplayer API DLL is
     /// shipped or referenced. Every player action that changes the game goes through
     /// <see cref="DeepColonyPlayerCommand.Submit"/>, registered here so Multiplayer runs
     /// it on all clients. Pawn jobs (counselling) are already synced by Multiplayer.

@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>E04 — lasting mood while this colonist is the last blood kin in the colony.</summary>
+    /// <summary>Lasting mood while this colonist is the last blood kin in the colony.</summary>
     public class ThoughtWorker_LastOfTheLine : ThoughtWorker
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)

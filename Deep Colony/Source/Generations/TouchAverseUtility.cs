@@ -6,7 +6,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// F01 / F02 — touch-need traits share a per-person comfort meter with named
+    /// Touch-need traits share a per-person comfort meter with named
     /// tiers. Touch-averse degrees gate romance on a required tier. Touch-starved
     /// is the inverse (needs trusted contact). Date Night still owns schedules.
     /// </summary>
@@ -338,7 +338,7 @@ namespace DeepColony
             {
                 Pawn other = spawned[i];
                 if (!IsHumanlikeAlive(other) || other == pawn) continue;
-                // Only colonists, prisoners, and guests — not raiders/traders (AZR-618).
+                // Only colonists, prisoners, and guests — not raiders/traders.
                 if (!IsColonyRelevant(other)) continue;
                 EnsureSeeded(pawn, other);
                 if (AlreadyLovePartners(pawn, other))
@@ -423,7 +423,7 @@ namespace DeepColony
             return false;
         }
 
-        /// <summary>Drop comfort entries whose pawns are gone or no longer colony-relevant (AZR-618).</summary>
+        /// <summary>Drop comfort entries whose pawns are gone or no longer colony-relevant.</summary>
         public static void PruneComfortEntries(Comp_DeepColony comp)
         {
             if (comp?.touchComfortByPawn == null || comp.touchComfortByPawn.Count == 0) return;

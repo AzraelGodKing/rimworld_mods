@@ -5,7 +5,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// D20–D24 — in-law welcome, kin homecoming, kin dying on the other side,
+    /// In-law welcome, kin homecoming, kin dying on the other side,
     /// breakup wound, and executing family.
     /// </summary>
     public static class FamilyBeatsUtility

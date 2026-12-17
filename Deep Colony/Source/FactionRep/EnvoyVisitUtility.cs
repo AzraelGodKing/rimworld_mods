@@ -5,7 +5,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// C23 — settings-gated envoy visit. Dispatches a goodwill pulse to an allied
+    /// Settings-gated envoy visit. Dispatches a goodwill pulse to an allied
     /// settlement without forming a real caravan (those are easy to get stuck).
     /// </summary>
     public static class EnvoyVisitUtility

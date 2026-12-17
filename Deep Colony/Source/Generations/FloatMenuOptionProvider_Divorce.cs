@@ -4,7 +4,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>AZR-97 — right-click a spouse to dissolve the marriage.</summary>
+    /// <summary>Right-click a spouse to dissolve the marriage.</summary>
     public class FloatMenuOptionProvider_Divorce : FloatMenuOptionProvider
     {
         protected override bool Drafted => false;

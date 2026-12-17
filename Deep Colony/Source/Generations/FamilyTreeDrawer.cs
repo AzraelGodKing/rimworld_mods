@@ -177,7 +177,7 @@ namespace DeepColony
             return y + NodeH;
         }
 
-        // Past mentors who aren't kin get a blue-grey node (AZR-712).
+        // Past mentors who aren't kin get a blue-grey node.
         private static readonly Color PastMentorFill = new Color(0.14f, 0.18f, 0.26f, 0.6f);
 
         internal static void DrawNode(Rect rect, Pawn pawn, Pawn focus, Action<Pawn> onClick)

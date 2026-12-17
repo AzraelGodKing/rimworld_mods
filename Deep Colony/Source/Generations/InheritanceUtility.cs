@@ -226,7 +226,7 @@ namespace DeepColony
             }
         }
 
-        /// <summary>A14 — preferred skill bias from ancestor's highest passion skill.</summary>
+        /// <summary>Preferred skill bias from ancestor's highest passion skill.</summary>
         private static void TryFamilySkillTradition(
             Pawn pawn, List<Pawn> parents, List<string> log)
         {
@@ -267,7 +267,7 @@ namespace DeepColony
             }
         }
 
-        /// <summary>A15 — orphan / no-parent colonist kids pick up a passion from caregiver.</summary>
+        /// <summary>Orphan / no-parent colonist kids pick up a passion from caregiver.</summary>
         private static void TryAdoptivePassionEcho(Pawn pawn, List<string> log)
         {
             if (pawn?.skills == null || pawn.relations == null) return;

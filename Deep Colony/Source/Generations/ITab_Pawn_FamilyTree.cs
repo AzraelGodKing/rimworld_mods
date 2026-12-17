@@ -9,7 +9,7 @@ namespace DeepColony
         private Vector2 scrollPos;
 
         // The tree walks relations of every relative; rebuilt per pawn every ~1 second
-        // of real time instead of every frame (AZR-619).
+        // of real time instead of every frame.
         private const float SnapshotSeconds = 1f;
         private FamilyTreeSnapshot snapCache;
         private Pawn snapPawn;

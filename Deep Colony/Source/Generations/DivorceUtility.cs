@@ -5,7 +5,7 @@ using Verse;
 namespace DeepColony
 {
     /// <summary>
-    /// AZR-97 — player-facing divorce. Adds ExSpouse so D23 breakup wound fires
+    /// Player-facing divorce. Adds ExSpouse so breakup wound fires
     /// once via the existing relation patch. Date Night still owns romance jobs.
     /// </summary>
     public static class DivorceUtility

@@ -8,7 +8,7 @@ namespace DeepColony
     /// <summary>
     /// One thingIDNumber → Pawn lookup for every saved id field (heir, counselor,
     /// comfort and count dictionaries, remembrance, pending leaves). Replaces six
-    /// scanners that each walked every map and world pawn per lookup (AZR-619).
+    /// scanners that each walked every map and world pawn per lookup.
     /// Built on first use in a tick and reused for the rest of that tick; a miss
     /// rebuilds once more in the same tick, for pawns made after the build.
     /// Covers map pawns, world pawns alive or dead, and pawns in caravans and

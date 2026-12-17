@@ -3,7 +3,7 @@ using Verse;
 
 namespace DeepColony
 {
-    /// <summary>C07 — child witnesses get a lighter, shorter thought (not full combat shock).</summary>
+    /// <summary>Child witnesses get a lighter, shorter thought (not full combat shock).</summary>
     public static class ChildRaidUtility
     {
         public static void NotifyDowned(Pawn victim, DamageInfo info)

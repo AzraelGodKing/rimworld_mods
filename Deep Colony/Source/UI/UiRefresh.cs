@@ -4,7 +4,7 @@ namespace DeepColony
 {
     /// <summary>
     /// Real-time throttle for hub rows: lists are rebuilt at most twice a second, or
-    /// at once when the filter key changes, instead of every frame (AZR-619).
+    /// at once when the filter key changes, instead of every frame.
     /// </summary>
     internal struct UiRefresh
     {

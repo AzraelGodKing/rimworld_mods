@@ -316,7 +316,6 @@ namespace DeepColony
 
             if (skill == null)
             {
-                // Pick best lead skill
                 skill = SkillsMentorCanTeach(mentor, apprentice).FirstOrDefault();
             }
 
@@ -372,7 +371,7 @@ namespace DeepColony
             }
         }
 
-        /// <summary>AZR-73 — sessions needed to swap a branch perk under a mentor.</summary>
+        /// <summary>Sessions needed to swap a branch perk under a mentor.</summary>
         public const int RetrainSessionsNeeded = 8;
 
         public static bool RetrainEnabled =>
@@ -473,7 +472,6 @@ namespace DeepColony
                 return;
             }
 
-            // Grant free tier-1 perk
             if (!apprenticeComp.HasPerk(teachable)
                 && apprentice.skills.GetSkill(teachable.skill).Level >= teachable.requiredLevel)
             {
@@ -573,7 +571,7 @@ namespace DeepColony
 
         /// <summary>
         /// Blackboard room x classroom multiplier for an apprentice, cached for about
-        /// 250 ticks: it runs on every active-mentoring XP gain (AZR-663).
+        /// 250 ticks: it runs on every active-mentoring XP gain.
         /// </summary>
         public static float CachedRoomMultiplier(Pawn apprentice)
         {
@@ -616,7 +614,7 @@ namespace DeepColony
             return 1f;
         }
 
-        /// <summary>D04 — two or more apprentices of the same mentor in the room. Call only
+        /// <summary>Two or more apprentices of the same mentor in the room. Call only
         /// when the room already has a blackboard (see CachedRoomMultiplier).</summary>
         private static float ClassroomExtraMultiplier(Pawn apprentice)
         {

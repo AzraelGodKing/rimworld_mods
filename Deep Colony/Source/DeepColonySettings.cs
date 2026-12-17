@@ -48,7 +48,7 @@ namespace DeepColony
         public bool enableEnvoyVisits = false;
         public bool enableApologyTribute = true;
 
-        // Family join / ex-lover reconcile (D17 / D18)
+        // Family join / ex-lover reconcile
         public bool enableFamilyJoin = true;
         public float familyRaidDefectChance = 0.28f;
         public float familyVisitJoinChance = 0.18f;
@@ -63,28 +63,28 @@ namespace DeepColony
         // Fail-open Despicable 2 / RimPacts (not part of Soft/Default/Hard)
         public bool enableDiplomacyCompat = true;
 
-        // F01 touch-averse (not a Hard-only power system)
+        // Touch-averse (not a Hard-only power system)
         public bool enableTouchAverse = true;
         public float touchComfortDays = 4f;
         public float touchComfortThreshold = 0.65f;
 
-        // AZR-65 Quiet Hours (not Hard-only)
+        // Quiet Hours (not Hard-only)
         public bool enableQuietHours = true;
         public float quietHoursIntensity = 1f;
 
-        // AZR-73 mentor retraining (off on Soft/Default)
+        // Mentor retraining (off on Soft/Default)
         public bool enablePerkRetrain = false;
 
-        // AZR-70 estate / wills
+        // Estate / wills
         public bool enableEstate = true;
 
-        // AZR-157 birth safety net (crash fix; not a Soft/Default/Hard power toggle)
+        // Birth safety net (crash fix; not a Soft/Default/Hard power toggle)
         public bool enableBirthSafetyNet = true;
         public bool enableBody = false;
         public bool enableCodex = false;
 
         // Before the Mod constructor runs, reads see one defaults instance instead of a
-        // new throwaway object per call (AZR-622).
+        // new throwaway object per call.
         private static readonly DeepColonySettings Defaults = new DeepColonySettings();
 
         public static DeepColonySettings Get => DeepColonyMod.Settings ?? Defaults;
@@ -249,7 +249,7 @@ namespace DeepColony
 
         /// <summary>
         /// Every setting back to its default: the Default preset for gameplay, plus the
-        /// Display and Safety switches the presets leave alone (B7: the Default preset
+        /// Display and Safety switches the presets leave alone (the Default preset
         /// used to reset those too).
         /// </summary>
         public void ResetToDefaults()

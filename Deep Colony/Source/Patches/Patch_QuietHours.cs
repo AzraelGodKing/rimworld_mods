@@ -5,7 +5,7 @@ using Verse;
 
 namespace DeepColony.Patches
 {
-    /// <summary>AZR-65 — noisy rooms drain rest while sleeping.</summary>
+    /// <summary>Noisy rooms drain rest while sleeping.</summary>
     [HarmonyPatch(typeof(Need_Rest), nameof(Need_Rest.NeedInterval))]
     public static class Patch_Need_Rest_QuietHours
     {
