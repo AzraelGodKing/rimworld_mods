@@ -66,7 +66,6 @@ namespace NanoHiveReforged
             return "NanoHive_SettingsCategory".Translate();
         }
 
-        // Written once by WriteSettings() when the window closes, not every frame.
         public override void DoSettingsWindowContents(Rect inRect)
         {
             var list = new Listing_Standard();
