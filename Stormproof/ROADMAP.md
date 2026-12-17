@@ -34,8 +34,8 @@ Do not implement the other mod's systems here. `StormproofCompatApi` (API v2) is
 - [x] **Strata** (AZR-496, AZR-503): freight-lift brownout, storm surge on unpumped seep floods, surface forecast on the seismograph. Flood logic stays in Strata.
 - [x] **Nemesis** (AZR-496): EMP sabotage respects live dampener cover; a ready surge protector blocks the extra Zzzt.
 - [x] **Deep Colony** (AZR-496): ion-storm trauma reads `IonStormActive`.
-- [ ] **Homesteader HS-S02**: drought inspect on wells / cisterns. Drought condenser stays Stormproof; Homesteader only reads the drought.
-- [ ] **Nemesis**: high-aggression baiting during an ion storm (Nemesis owns the hunt; `IonStormStarted` / `IonStormEnded` are there for it).
+- [x] **Homesteader HS-S02**: drought inspect on rain barrels / cisterns (Homesteader 2.0.0). Drought condenser stays Stormproof; Homesteader only reads the drought. Wells draw on demand and keep working in a drought.
+- [x] **Nemesis**: high-aggression baiting during an ion storm (Nemesis owns the hunt; `IonStormStarted` / `IonStormEnded` are there for it).
 
 ---
 
