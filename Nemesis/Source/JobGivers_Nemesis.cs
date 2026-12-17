@@ -8,7 +8,7 @@ namespace Nemesis
 {
     /// <summary>
     /// The captain's first pick under <c>Nemesis_HuntTarget</c>: when the lord allows kidnap and
-    /// the fixation target is down, carry them off the map (AZR-554). Vanilla kidnap takes any
+    /// the fixation target is down, carry them off the map. Vanilla kidnap takes any
     /// downed colonist; this one only takes the target.
     /// </summary>
     public class JobGiver_NemesisKidnapTarget : ThinkNode_JobGiver

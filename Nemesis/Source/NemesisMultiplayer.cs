@@ -7,7 +7,7 @@ using Verse;
 namespace Nemesis
 {
     /// <summary>
-    /// Soft Multiplayer support by reflection (AZR-553); no Multiplayer API DLL is shipped
+    /// Soft Multiplayer support by reflection; no Multiplayer API DLL is shipped
     /// or referenced. Every player action that changes a hunt goes through
     /// <see cref="NemesisPlayerCommand"/>, registered here so Multiplayer runs it on all
     /// clients. Comms console replies are a job, which Multiplayer already syncs.

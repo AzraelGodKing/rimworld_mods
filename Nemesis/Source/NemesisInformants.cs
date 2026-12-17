@@ -41,7 +41,7 @@ namespace Nemesis
             Map? home = SoftCompat.PreferHarassmentMap(map ?? Find.AnyPlayerHomeMap);
             if (roll == 0)
             {
-                // A real lead: a camp where the nemesis waits (AZR-555).
+                // A real lead: a camp where the nemesis waits.
                 if (NemesisHuntSites.TryCreateCamp(data, real: true, home))
                     message = "Nemesis_Intel_Camp".Translate(data.lastKnownTileLabel ?? "—", cost);
                 else
@@ -99,7 +99,7 @@ namespace Nemesis
         /// <summary>
         /// 0 real camp, 1 gear, 2 raid warning, 3 false lead (a camp without the nemesis). A posted bounty buys better informants:
         /// a 600-silver bounty cuts the false-lead weight from 1 to 0.2 and doubles the tile
-        /// weight (AZR-662).
+        /// weight.
         /// </summary>
         private static int RollLead(NemesisData data)
         {
@@ -117,7 +117,7 @@ namespace Nemesis
 
         /// <summary>
         /// A hunt that ends in the colony's favour pays the bounty out to the informants who
-        /// helped; any other end returns it by drop pod (AZR-657). Called before the hunt's
+        /// helped; any other end returns it by drop pod. Called before the hunt's
         /// bounty is cleared.
         /// </summary>
         public static void SettleBounty(NemesisData? data, bool won)

@@ -103,7 +103,7 @@ namespace Nemesis
             else if (existing.Severity != sev)
             {
                 existing.Severity = sev;
-                // The aura scales with level; redraw the cached pawn (AZR-536).
+                // The aura scales with level; redraw the cached pawn.
                 pawn.Drawer?.renderer?.SetAllGraphicsDirty();
             }
         }
@@ -275,7 +275,7 @@ namespace Nemesis
             {
                 SetQuality(worn[i], quality);
                 // Upgraded gear takes the combat focus colour, so a veteran captain is readable
-                // at a glance (AZR-536). Only dyeable apparel.
+                // at a glance. Only dyeable apparel.
                 if (tint && worn[i].TryGetComp<CompColorable>() != null)
                     worn[i].SetColor(color, reportFailure: false);
             }
@@ -476,7 +476,7 @@ namespace Nemesis
 
         /// <summary>
         /// Soft escorts beside the captain: the remembered mount animal, and a VFE Pirates
-        /// warcasket for a high-level Destroyer or Survivor (AZR-554).
+        /// warcasket for a high-level Destroyer or Survivor.
         /// </summary>
         public static void TrySpawnSoftEscorts(Map map, Faction faction, NemesisData data, Pawn? near)
         {

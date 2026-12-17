@@ -12,15 +12,15 @@ namespace Nemesis
         public float woundedEscapeChance = 0.12f;
         public int truceDurationDays = 30;
         public int maxEscapes = 4;
-        /// <summary>Hunts that may run at once, at most one per hostile faction (AZR-537).</summary>
+        /// <summary>Hunts that may run at once, at most one per hostile faction.</summary>
         public int maxConcurrentHunts = 2;
-        /// <summary>Escapes before each further escape costs colony mood (AZR-707).</summary>
+        /// <summary>Escapes before each further escape costs colony mood.</summary>
         public int escapeMoodThreshold = 2;
-        /// <summary>Health fraction at which a cornered nemesis is subdued instead of fleeing (AZR-707).</summary>
+        /// <summary>Health fraction at which a cornered nemesis is subdued instead of fleeing.</summary>
         public float subdueHealth = 0.45f;
-        /// <summary>Aggression taken off when a truce ends (AZR-661).</summary>
+        /// <summary>Aggression taken off when a truce ends.</summary>
         public float truceAggressionDiscount = 2f;
-        /// <summary>Days after a hunt starts before another may start (AZR-572).</summary>
+        /// <summary>Days after a hunt starts before another may start.</summary>
         public float huntCooldownDays = 3f;
 
         public float maxAggressionCap = 0.6f;
@@ -48,7 +48,7 @@ namespace Nemesis
         public bool enableShuttleDrops = true;
         public bool enableNemesisVisuals = true;
 
-        // Sister mods (AZR-556)
+        // Sister mods
         public bool livingWorldCollapseEscalates = true;
         public bool enableIonStormBaiting = true;
 
@@ -98,7 +98,7 @@ namespace Nemesis
         }
 
         /// <summary>
-        /// Relentless and Slow-burn presets (AZR-572): trigger odds, hunt caps, pacing and the
+        /// Relentless and Slow-burn presets: trigger odds, hunt caps, pacing and the
         /// threat-heavy action weights. Everything else keeps its current value. Default is
         /// <see cref="ResetToDefaults"/>.
         /// </summary>

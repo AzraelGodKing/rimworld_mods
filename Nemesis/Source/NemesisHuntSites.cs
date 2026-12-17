@@ -9,7 +9,7 @@ using Verse.AI.Group;
 namespace Nemesis
 {
     /// <summary>
-    /// Hunt camps on the world map (AZR-555). A bought lead places a camp of the nemesis's
+    /// Hunt camps on the world map. A bought lead places a camp of the nemesis's
     /// faction near their nearest settlement. On a real lead the nemesis waits there and joins
     /// the camp's defenders when your caravan arrives; on a false lead the camp holds only their
     /// people and a calling card. Camps use the <c>Nemesis_HuntSite</c> world object def, so

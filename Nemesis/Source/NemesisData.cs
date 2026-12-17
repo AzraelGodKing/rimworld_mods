@@ -118,14 +118,14 @@ namespace Nemesis
         public PlanetTile lastKnownTile = PlanetTile.Invalid;
         public string? lastKnownTileLabel;
 
-        // Hunt camp from a bought lead (AZR-555). Real camps hold the nemesis; false ones don't.
+        // Hunt camp from a bought lead. Real camps hold the nemesis; false ones don't.
         public Site? campSite;
         public bool campIsReal;
         public bool campVisited;
 
-        /// <summary>Last tick an ion storm pulled this hunt's next move forward (AZR-556).</summary>
+        /// <summary>Last tick an ion storm pulled this hunt's next move forward.</summary>
         public int lastIonBaitTick = -GenDate.TicksPerDay;
-        /// <summary>Silver the player posted against this hunt (AZR-657).</summary>
+        /// <summary>Silver the player posted against this hunt.</summary>
         public int bountySilver;
         public string? lastGearSeen;
         public List<NemesisNote> notes = new List<NemesisNote>();
@@ -135,7 +135,7 @@ namespace Nemesis
         [Unsaved] public Pawn? cachedTarget;
 
         // Tick of the last full pawn scan that found nobody, so a missing pawn costs at most
-        // one scan of every map and world pawn per MissRescanTicks (AZR-535).
+        // one scan of every map and world pawn per MissRescanTicks.
         [Unsaved] public int nemesisMissTick = int.MinValue / 2;
         [Unsaved] public int targetMissTick = int.MinValue / 2;
 

@@ -6,12 +6,12 @@ using Verse;
 namespace Nemesis
 {
     /// <summary>
-    /// Draws the Nemesis aura from <c>Nemesis_BattleHardened</c> (AZR-536): it grows and
+    /// Draws the Nemesis aura from <c>Nemesis_BattleHardened</c>: it grows and
     /// brightens from level 1 to 8, and is hidden when the visuals setting is off or the pawn
     /// is dead. Everything else is vanilla render-tree drawing.
     /// </summary>
     /// <remarks>
-    /// AZR-742: never draw this MoteGlow node while vanilla is baking the shared pawn texture
+    /// Never draw this MoteGlow node while vanilla is baking the shared pawn texture
     /// atlas (<see cref="PawnRenderFlags.Cache"/> / <see cref="PawnRenderFlags.DrawNow"/>).
     /// Atlas blit uses immediate <c>DrawMeshNow</c> (MaterialPropertyBlock is ignored), and an
     /// oversized additive glow can bleed into neighbouring atlas cells or throw mid-bake and

@@ -77,7 +77,7 @@ namespace Nemesis
 
         /// <summary>
         /// Game tick of the last nemesis raid or assault (any hunt), or a large negative number.
-        /// A storyteller can space its own big threats around it (AZR-556).
+        /// A storyteller can space its own big threats around it.
         /// </summary>
         public static int LastHuntThreatTick => GameComponent_Nemesis.Instance?.LastThreatTick ?? -9999999;
 
