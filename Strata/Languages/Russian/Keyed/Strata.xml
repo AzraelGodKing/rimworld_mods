@@ -83,10 +83,8 @@
   <Strata_Settings_GasSystemWarning>Внимание: газовая система может вызывать лаги на больших или многоуровневых колониях. Включайте только если нужна симуляция атмосферы/дыма.</Strata_Settings_GasSystemWarning>
   <Strata_Settings_PollutantGases>Загрязняющие газы</Strata_Settings_PollutantGases>
   <Strata_Settings_PollutantGasesDesc>Дым, метан, карманы глубинного газа, споры, пар, чёрная сырость и прочие вредные примеси. Выключение очищает их, отключает выброс/сток/вред и скрывает на оверлее газа. Ниже — сила отравления дымом, когда это включено.</Strata_Settings_PollutantGasesDesc>
-  <Strata_Settings_AutoTagExhaust>Автопометка известных горелок</Strata_Settings_AutoTagExhaust>
-  <Strata_Settings_AutoTagExhaustDesc>Добавляет дымовые компоненты только к списку ванили/DLC (топливная плита и кузница, идеологические жаровни и тёмные факелы). Генераторы, костры и горелки Homesteader всё равно патчатся XML. Выключение не сканирует здания других модов.</Strata_Settings_AutoTagExhaustDesc>
   <Strata_Settings_VerboseLogging>Подробный лог</Strata_Settings_VerboseLogging>
-  <Strata_Settings_VerboseLoggingDesc>Пишет дополнительные диагностики Strata в Player.log (совместимость, генерация карт, посадка/взлёт гравикорабля, автопометка дыма). По умолчанию выкл.</Strata_Settings_VerboseLoggingDesc>
+  <Strata_Settings_VerboseLoggingDesc>Пишет дополнительные диагностики Strata в Player.log (совместимость, генерация карт, посадка/взлёт гравикорабля). По умолчанию выкл.</Strata_Settings_VerboseLoggingDesc>
   <Strata_Settings_SmokeSeverity>Сила отравления дымом: {0} (как быстро густой дым вредит пешкам)</Strata_Settings_SmokeSeverity>
   <Strata_Settings_UndergroundGas>Подземный газ</Strata_Settings_UndergroundGas>
   <Strata_Settings_UndergroundGasDesc>Газовые угрозы глубин: при копке могут вскрыться карманы зловонного глубинного газа, возможны руины. Запечатанные лестницы всё равно содержат газ.</Strata_Settings_UndergroundGasDesc>

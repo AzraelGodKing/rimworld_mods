@@ -43,7 +43,8 @@ namespace Strata
         private const float MaxOverlayAlpha = 0.42f;
         private const float MinOverlayAlpha = 0.04f;
 
-        public static bool OffThreadEnabled => StrataOffThreadWork.OffThreadAtmosphereEnabled;
+        public static bool OffThreadEnabled =>
+            StrataMod.Settings?.OffThreadAtmosphereActive != false;
 
         // A2: fill density planes from snapshotted room cells.
         public static void FillPlanesParallel(

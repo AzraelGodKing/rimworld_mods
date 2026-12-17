@@ -90,10 +90,8 @@
   <Strata_Settings_GasSystemWarning>Opt-in: gas simulation is OFF by default. Enable only if you want atmospheric/smoke simulation — it can cost TPS on large or multi-level colonies.</Strata_Settings_GasSystemWarning>
   <Strata_Settings_PollutantGases>Pollutant gases</Strata_Settings_PollutantGases>
   <Strata_Settings_PollutantGasesDesc>Smoke, methane, deep gas pockets, spores, steam, black damp, and other harmful extras. Turning this off clears them, skips emit/drain/harm, and hides them on the gas overlay. Smoke inhalation severity below applies when this is on.</Strata_Settings_PollutantGasesDesc>
-  <Strata_Settings_AutoTagExhaust>Auto-tag known burners</Strata_Settings_AutoTagExhaust>
-  <Strata_Settings_AutoTagExhaustDesc>Add smoke comps to a named vanilla/DLC list (fueled stove and smithy, Ideology braziers and darktorches). Generators, campfires, and Homesteader burners are patched in XML either way. Off never scans other mods' buildings.</Strata_Settings_AutoTagExhaustDesc>
   <Strata_Settings_VerboseLogging>Verbose log</Strata_Settings_VerboseLogging>
-  <Strata_Settings_VerboseLoggingDesc>Writes extra Strata diagnostics to Player.log (compat, map gen, gravship land/takeoff, exhaust auto-tag). Off by default.</Strata_Settings_VerboseLoggingDesc>
+  <Strata_Settings_VerboseLoggingDesc>Writes extra Strata diagnostics to Player.log (compat, map gen, gravship land/takeoff). Off by default.</Strata_Settings_VerboseLoggingDesc>
   <Strata_Settings_SmokeSeverity>Smoke inhalation severity: {0} (how fast pawns are harmed by thick smoke)</Strata_Settings_SmokeSeverity>
   <Strata_Settings_UndergroundGas>Underground gas</Strata_Settings_UndergroundGas>
   <Strata_Settings_UndergroundGasDesc>Gas hazards of the deep: excavation can breach pockets of foul deep gas, and sunken ruin sites can appear. Sealed stairwells always contain gas either way.</Strata_Settings_UndergroundGasDesc>
