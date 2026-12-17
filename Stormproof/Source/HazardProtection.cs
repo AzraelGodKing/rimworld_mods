@@ -128,7 +128,7 @@ namespace Stormproof
 
     // Buildings that jump from idle nameplate draw to activePowerConsumption
     // while their triggering hazard is on. Grid forecasts must use this, not
-    // Props.PowerConsumption alone (AZR-319).
+    // Props.PowerConsumption alone.
     public interface IHazardPowerRamp
     {
         float ForecastDrawWatts { get; }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -124,7 +125,7 @@ namespace Stormproof
             return s;
         }
 
-        public override System.Collections.Generic.IEnumerable<Gizmo> CompGetGizmosExtra()
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
             foreach (Gizmo gizmo in base.CompGetGizmosExtra())
             {

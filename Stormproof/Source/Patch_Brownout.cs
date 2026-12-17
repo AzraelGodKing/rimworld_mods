@@ -14,7 +14,7 @@ namespace Stormproof
 
         public static float For(Thing thing)
         {
-            // Settings first: with brownout off, no lookups at all (AZR-713).
+            // Settings first: with brownout off, no lookups at all.
             if (!StormproofMod.Settings.enableBrownout || thing?.Map == null)
             {
                 return 0f;

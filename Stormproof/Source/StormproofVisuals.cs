@@ -6,7 +6,7 @@ using Verse;
 
 namespace Stormproof
 {
-    // Defender fields, spire arcs, capacitor glow and weather overlays (AZR-502/499).
+    // Defender fields, spire arcs, capacitor glow and weather overlays.
     // Everything here is drawn per frame for the map on screen and never ticks.
     // Vanilla shaders only, so the same code runs on 1.6 and 1.7.
     [StaticConstructorOnStartup]

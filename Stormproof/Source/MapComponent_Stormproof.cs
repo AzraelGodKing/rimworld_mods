@@ -13,6 +13,8 @@ namespace Stormproof
         // Bump when a saved field changes meaning, and migrate in ExposeData.
         private const int CurrentSaveSchema = 2;
 
+        // Map.GetComponent walks every map component; patches on hot paths ask
+        // for the same map over and over, so remember the last answer.
         private static MapComponent_Stormproof lastComp;
 
         private int wearCursor;
@@ -46,8 +48,6 @@ namespace Stormproof
         {
         }
 
-        // Map.GetComponent walks every map component; patches on hot paths ask
-        // for the same map over and over, so remember the last answer.
         // Live spire and pylon arcs; visual only, never saved.
         internal readonly List<StormproofVisuals.Arc> Arcs = new List<StormproofVisuals.Arc>();
 
@@ -305,7 +305,7 @@ namespace Stormproof
             }
         }
 
-        // Static pylon shocks on raiders (AZR-670).
+        // Static pylon shocks on raiders.
         public void NotePylonZap()
         {
             AlmanacEntry e = LiveLedger();
@@ -316,7 +316,7 @@ namespace Stormproof
             }
         }
 
-        // Ion storm EMP bursts that hit this map (AZR-670).
+        // Ion storm EMP bursts that hit this map.
         public void NoteEmpBurst()
         {
             AlmanacEntry e = LiveLedger();
@@ -419,7 +419,7 @@ namespace Stormproof
             wearCursor = i;
         }
 
-        // AZR-672: once per map, nudge a powered colony that meets its first
+        // Once per map, nudge a powered colony that meets its first
         // lightning with no storm spire and no surge protector.
         private void CheckUndefended()
         {

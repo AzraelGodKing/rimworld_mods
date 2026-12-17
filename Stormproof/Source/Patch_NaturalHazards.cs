@@ -46,14 +46,14 @@ namespace Stormproof
     [HarmonyPatch(typeof(GameCondition_NoSunlight), nameof(GameCondition_NoSunlight.SkyTarget))]
     public static class Patch_NoSunlight_SkyTarget
     {
-        public static void Postfix(GameCondition_NoSunlight __instance, Map map, ref SkyTarget? __result) =>
+        public static void Postfix(Map map, ref SkyTarget? __result) =>
             SkyRestoreUtility.RestoreSky(map, ref __result);
     }
 
     [HarmonyPatch(typeof(GameCondition_VolcanicWinter), nameof(GameCondition_VolcanicWinter.SkyTarget))]
     public static class Patch_VolcanicWinter_SkyTarget
     {
-        public static void Postfix(GameCondition_VolcanicWinter __instance, Map map, ref SkyTarget? __result) =>
+        public static void Postfix(Map map, ref SkyTarget? __result) =>
             SkyRestoreUtility.RestoreSky(map, ref __result);
     }
 

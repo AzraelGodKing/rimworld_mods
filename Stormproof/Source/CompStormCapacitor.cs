@@ -17,6 +17,20 @@ namespace Stormproof
 
     internal static class CapacitorOrder
     {
+        /// <summary>Clears <paramref name="into"/> and fills it with the map's banks on <paramref name="net"/>, in registry order.</summary>
+        internal static void CollectOnNet(Map map, PowerNet net, List<CompStormCapacitor> into)
+        {
+            into.Clear();
+            List<CompStormCapacitor> all = StormproofRegistry.Capacitors.On(map);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (all[i].Net == net)
+                {
+                    into.Add(all[i]);
+                }
+            }
+        }
+
         // Stable insertion sort (lists are a handful of banks): fullest first,
         // equal charge keeps thing-id order, so every machine drains the same bank.
         internal static void SortFullestFirst(List<CompStormCapacitor> banks) =>

@@ -9,7 +9,7 @@ namespace Stormproof
         public GameComponent_UpdateNews(Game game)
         {
             // New Game object: drop stale registry refs left from a previous
-            // session that exited to the main menu without despawning (AZR-322).
+            // session that exited to the main menu without despawning.
             // Must run in the ctor (before map PostSpawnSetup), not FinalizeInit.
             StormproofRegistry.Clear();
         }
@@ -32,7 +32,7 @@ namespace Stormproof
             AzraelCommon.UpdateNews.TrySend(
                 ref lastAnnouncedVersion,
                 "AzraelGodKing.Stormproof",
-                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/stormproof.md",
+                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/docs/changelogs/stormproof.md",
                 "Stormproof_UpdateLetterLabel",
                 "Stormproof_UpdateLetterFallback",
                 "Stormproof_UpdateLetterFooter");
