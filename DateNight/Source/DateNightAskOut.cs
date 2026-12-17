@@ -29,7 +29,7 @@ namespace DateNight
     }
 
     /// <summary>
-    /// "Ask out tonight" (AZR-524): one date at the next free evening hour for
+    /// "Ask out tonight": one date at the next free evening hour for
     /// both partners, without painting Date on the schedule. Saved as
     /// <c>dateNightPlannedDates</c>. <see cref="Plan"/> and <see cref="Cancel"/>
     /// are the only entry points from UI, so Multiplayer syncs just those two.

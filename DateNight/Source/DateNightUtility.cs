@@ -15,7 +15,7 @@ namespace DateNight
         // Stable rendezvous bed per couple for the current Lovin window (no claim churn).
         // Ephemeral — cleared on new/load game (not scribed); thing IDs reset across colonies.
         // Holds the bed itself, not its id: the old id cache scanned every colonist
-        // bed to find it again, every 60 ticks per Lovin pawn (AZR-542).
+        // bed to find it again, every 60 ticks per Lovin pawn.
         private static readonly Dictionary<long, RendezvousEntry> RendezvousBeds = new Dictionary<long, RendezvousEntry>();
         private const int ReachRecheckTicks = 250;
 
@@ -122,7 +122,7 @@ namespace DateNight
         }
 
         // Defs and types never change after load, so each name is classified once
-        // instead of string-searched on every check (AZR-542).
+        // instead of string-searched on every check.
         private static readonly Dictionary<DutyDef, bool> RitualDuty = new Dictionary<DutyDef, bool>();
         private static readonly Dictionary<JobDef, bool> LovinJobDef = new Dictionary<JobDef, bool>();
         private static readonly Dictionary<System.Type, bool> LovinDriverType = new Dictionary<System.Type, bool>();
@@ -585,7 +585,7 @@ namespace DateNight
             }
 
             ThoughtDef? thought = DateNightDefOf.DateNight_PrivateTime;
-            // An ideoligion that disapproves of lovin gives no good mood for it (AZR-574).
+            // An ideoligion that disapproves of lovin gives no good mood for it.
             if (thought != null && DateNightHooks.IdeologyAllowsLovin(pawn))
             {
                 pawn.needs.mood.thoughts.memories.TryGainMemory(thought);

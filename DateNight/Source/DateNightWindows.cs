@@ -20,7 +20,7 @@ namespace DateNight
         {
             List<BedClaim>? list = null;
             // Saved since 2.0.0 so a window open across a save still awards
-            // made-it / stood-up when it closes (AZR-539). 1.x saves have none.
+            // made-it / stood-up when it closes. 1.x saves have none.
             List<SocialWindow>? windows = null;
             if (Scribe.mode == LoadSaveMode.Saving)
             {
@@ -69,7 +69,7 @@ namespace DateNight
         public static void NotifyScheduleTick(Pawn pawn, bool onLovin, bool onDate)
         {
             // Most colonists are on neither slot most of the day; they only matter
-            // here while a window they opened is still waiting to close (AZR-542).
+            // here while a window they opened is still waiting to close.
             if (!onLovin && !onDate && !HasWindow(pawn.thingIDNumber))
             {
                 return;

@@ -9,7 +9,7 @@ using Verse;
 namespace DateNight
 {
     /// <summary>
-    /// Niceties shared rooms (AZR-574). Niceties owns bed assignment in a room it
+    /// Niceties shared rooms. Niceties owns bed assignment in a room it
     /// marked as shared, so Date Night's Lovin-window bed claim stays out of those
     /// rooms; the couple still uses the bed, it just is not reassigned.
     /// No-op without Niceties.

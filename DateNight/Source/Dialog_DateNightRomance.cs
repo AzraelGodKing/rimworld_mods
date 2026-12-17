@@ -7,7 +7,7 @@ using Verse;
 namespace DateNight
 {
     /// <summary>
-    /// Romance info panel (AZR-524): the stored data that used to be reachable
+    /// Romance info panel: the stored data that used to be reachable
     /// only through dev logging. Read-only, so nothing here needs syncing.
     /// </summary>
     public class Dialog_DateNightRomance : Window

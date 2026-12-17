@@ -6,7 +6,7 @@ using Verse;
 namespace DateNight
 {
     /// <summary>
-    /// Per-tick lookups shared by every Date Night system (AZR-542).
+    /// Per-tick lookups shared by every Date Night system.
     /// The colonist list and id map are built once per game tick; the love
     /// partner is resolved once per pawn per tick; the full world-pawn map is
     /// only built when an id is not a colonist (prune sweeps, old bonds).

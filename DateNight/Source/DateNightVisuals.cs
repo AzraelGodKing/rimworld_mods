@@ -9,7 +9,7 @@ using Verse.AI;
 namespace DateNight
 {
     /// <summary>
-    /// Date flecks, venue glows and the "our spot" ring (AZR-558).
+    /// Date flecks, venue glows and the "our spot" ring.
     /// Glows and rings are drawn per frame for the map on screen only: no Rand,
     /// no game state touched, so Multiplayer clients cannot drift. Vanilla
     /// shaders only (MoteGlow), so the same code runs on 1.6 and 1.7.

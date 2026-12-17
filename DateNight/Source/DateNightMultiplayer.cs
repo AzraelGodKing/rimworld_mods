@@ -7,7 +7,7 @@ using Verse;
 namespace DateNight
 {
     /// <summary>
-    /// Soft Multiplayer support by reflection (AZR-560); no Multiplayer API DLL is
+    /// Soft Multiplayer support by reflection; no Multiplayer API DLL is
     /// shipped or referenced. Every UI action that changes the game goes through
     /// one of the methods registered here, so Multiplayer runs it on all clients.
     /// Without Multiplayer this is a no-op.

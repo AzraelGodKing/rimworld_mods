@@ -80,7 +80,7 @@ namespace LivingWorld
             {
                 return;
             }
-            if (!faction.defeated && SettlementCount(faction) > 0)
+            if (!faction.defeated && LivingWorldWorldStats.SettlementCount(faction) > 0)
             {
                 return;
             }
@@ -293,7 +293,7 @@ namespace LivingWorld
                 if (CountWars(comp) >= maxWars)
                 {
                     pair.intensity = System.Math.Min(3, pair.intensity + 1);
-                    return Skirmish(comp, pair, a, b);
+                    return Skirmish(comp, a, b);
                 }
                 pair.tone = FactionRelationTone.War;
                 pair.intensity = System.Math.Max(1, pair.intensity);
@@ -310,7 +310,7 @@ namespace LivingWorld
             if (outcome == LivingWorldRules.TensionOutcome.Skirmish)
             {
                 pair.intensity = System.Math.Min(3, pair.intensity + 1);
-                return Skirmish(comp, pair, a, b);
+                return Skirmish(comp, a, b);
             }
             return false;
         }
@@ -399,7 +399,6 @@ namespace LivingWorld
 
         private static bool Skirmish(
             GameComponent_LivingWorld comp,
-            FactionPairState pair,
             Faction a,
             Faction b)
         {
@@ -684,10 +683,8 @@ namespace LivingWorld
             {
                 return false;
             }
-            return SettlementCount(f) >= 1;
+            return LivingWorldWorldStats.SettlementCount(f) >= 1;
         }
-
-        private static int SettlementCount(Faction f) => LivingWorldWorldStats.SettlementCount(f);
 
         private static Settlement PickSettlementOf(Faction f)
         {
@@ -695,7 +692,7 @@ namespace LivingWorld
             {
                 return null;
             }
-            int count = SettlementCount(f);
+            int count = LivingWorldWorldStats.SettlementCount(f);
             if (count == 0)
             {
                 return null;

@@ -13,9 +13,9 @@ namespace DateNight
         public int dates;
         public int lastDateTick = -1;
         public ThoughtDef? lastQuality;
-        /// <summary>Wonderful dates in a row; feeds the proposal weight (AZR-574).</summary>
+        /// <summary>Wonderful dates in a row; feeds the proposal weight.</summary>
         public int wonderfulStreak;
-        /// <summary>Biotech "trying for a baby" Lovin mode (AZR-574).</summary>
+        /// <summary>Biotech "trying for a baby" Lovin mode.</summary>
         public bool tryingForBaby;
 
         public void ExposeData()

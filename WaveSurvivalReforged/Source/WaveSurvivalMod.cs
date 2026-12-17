@@ -118,7 +118,7 @@ namespace WaveSurvivalReforged
             }
 
             list.GapLine();
-            WaveSurvivalComponent waves = Current.Game == null ? null : WaveSurvivalComponent.Instance;
+            WaveSurvivalComponent waves = WaveSurvivalComponent.Instance;
             if (waves?.Run != null)
                 list.Label("WSR_SettingsCurrentRun".Translate(("WSR_Preset_" + waves.Run.preset).Translate()));
             else

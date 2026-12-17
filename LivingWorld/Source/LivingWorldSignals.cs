@@ -22,7 +22,7 @@ namespace LivingWorld
         public delegate void WorldEventHandler(WorldEvent ev);
 
         /// <summary>
-        /// Kinds sibling mods can rely on (Homesteader HS1, Nemesis N3, Deep Colony DC1).
+        /// Kinds sibling mods can rely on (Homesteader, Nemesis, Deep Colony).
         /// Enum members are saved by name: never rename or remove one.
         /// </summary>
         public static readonly IReadOnlyList<WorldEventKind> StableHookKinds = new[]

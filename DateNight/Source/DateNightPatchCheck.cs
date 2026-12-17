@@ -10,7 +10,7 @@ using Verse.AI;
 namespace DateNight
 {
     /// <summary>
-    /// One startup line that says whether every Date Night patch landed (AZR-538).
+    /// One startup line that says whether every Date Night patch landed.
     /// A renamed or removed target on a new game build shows up here by name
     /// instead of as a silent missing feature.
     /// </summary>

@@ -7,7 +7,7 @@ using Verse;
 
 namespace DateNight
 {
-    /// <summary>Searchable list of ingestible ThingDefs for the gift list (AZR-524).</summary>
+    /// <summary>Searchable list of ingestible ThingDefs for the gift list.</summary>
     public class Dialog_DateNightGiftPicker : Window
     {
         private readonly Action<ThingDef> onPick;

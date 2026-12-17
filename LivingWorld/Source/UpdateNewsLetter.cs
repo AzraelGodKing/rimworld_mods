@@ -7,7 +7,7 @@
             AzraelCommon.UpdateNews.TrySend(
                 ref lastAnnouncedVersion,
                 "azraelgodking.livingworld",
-                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/living-world.md",
+                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/docs/changelogs/living-world.md",
                 "LivingWorld_UpdateLetterLabel",
                 "LivingWorld_UpdateLetterFallback",
                 "LivingWorld_UpdateLetterFooter");

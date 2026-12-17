@@ -5,7 +5,7 @@ using Verse;
 namespace DateNight
 {
     /// <summary>
-    /// Public API for sister mods (Deep Colony) and anyone else (AZR-574).
+    /// Public API for sister mods (Deep Colony) and anyone else.
     /// Call through reflection or a soft reference; every method is safe to call
     /// with null or dead pawns and outside a game.
     /// </summary>
