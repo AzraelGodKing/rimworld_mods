@@ -16,7 +16,7 @@ namespace Homesteader
     {
         /// <summary>Settings window, on close: the save's gameplay settings.</summary>
         public static void SetGameplay(bool spoilageTriage, float allergyFlareIntensity, float favoriteFoodMoodFactor,
-            float coopEggIntervalFactor, bool enableKatsEffect, bool larderMood, bool rainAwareWater, bool beesNeedBloom)
+            float coopEggIntervalFactor, bool enableKatsEffect, bool larderMood, bool rainAwareWater, bool beesNeedBloom, bool guardGeese)
         {
             GameComponent_HomesteaderGameplay? save = GameComponent_HomesteaderGameplay.Instance;
             if (save == null)
@@ -33,6 +33,7 @@ namespace Homesteader
             next.larderMood = larderMood;
             next.rainAwareWater = rainAwareWater;
             next.beesNeedBloom = beesNeedBloom;
+            next.guardGeese = guardGeese;
             save.Set(next);
         }
 

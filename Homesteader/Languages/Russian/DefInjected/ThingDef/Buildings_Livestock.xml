@@ -4,4 +4,10 @@
   <Homesteader_ChickenCoop.label>курятник</Homesteader_ChickenCoop.label>
   <Homesteader_ChickenCoop.description>Курятник, выстланный соломой, чтобы небольшая стая неслась. Яйца появляются рядом по своему расписанию — держите рядом кормовую кашу и гнездовые ящики, чтобы куры были счастливее.</Homesteader_ChickenCoop.description>
 
+  <Homesteader_DairyShed.label>молочный сарай</Homesteader_DairyShed.label>
+  <Homesteader_DairyShed.description>Небольшой хлев, где держат, кормят и доят пару молочных животных. Время от времени рядом с сараем появляется свежее молоко — из него снимают сливки, сбивают масло и делают сыр.</Homesteader_DairyShed.description>
+
+  <Homesteader_GooseNest.label>гусиное гнездо</Homesteader_GooseNest.label>
+  <Homesteader_GooseNest.description>Кольцо из соломы, где гуси устраиваются на ночь. Гуси — шумные и любопытные сторожа: пока в колонии есть хотя бы один гусь, чужаки рядом с гнездом поднимают гогочущую тревогу.</Homesteader_GooseNest.description>
+
 </LanguageData>

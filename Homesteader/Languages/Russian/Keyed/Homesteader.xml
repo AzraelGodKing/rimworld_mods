@@ -120,6 +120,9 @@
   <Homesteader_SettingsRainAwareWaterTip>Дождевые бочки и цистерны наполняются быстрее в дождь и перестают собирать воду во время засухи.</Homesteader_SettingsRainAwareWaterTip>
   <Homesteader_SettingsBeesNeedBloom>Пчёлам нужны цветы</Homesteader_SettingsBeesNeedBloom>
   <Homesteader_SettingsBeesNeedBloomTip>Ульи дают мёд и воск, только если рядом не меньше четырёх цветущих культур, трав или декоративных растений в сезон роста.</Homesteader_SettingsBeesNeedBloomTip>
+  <Homesteader_SettingsGuardGeese>Гуси-сторожа</Homesteader_SettingsGuardGeese>
+  <Homesteader_SettingsGuardGeeseTip>Ручные гуси, а пока в колонии есть гусь — и гусиные гнёзда, гогочут, когда враги подходят ближе чем на 18 клеток. Одно сообщение на набег.</Homesteader_SettingsGuardGeeseTip>
+  <Homesteader_GooseAlarm>Гуси подняли гогот: {0} у самого двора.</Homesteader_GooseAlarm>
   <Homesteader_SpawnerDrought>Засуха: собирать нечего.</Homesteader_SpawnerDrought>
   <Homesteader_SpawnerNoBloom>Рядом ничего не цветёт: пчёлы бездельничают.</Homesteader_SpawnerNoBloom>
   <Homesteader_SpawnerRain>Дождь наполняет быстрее (скорость {0}).</Homesteader_SpawnerRain>

@@ -38,6 +38,9 @@ namespace Homesteader
         /// <summary>Beehives need flowering plants nearby (HS-A08).</summary>
         public bool beesNeedBloom = true;
 
+        /// <summary>Tame geese and goose nests warn of hostiles nearby (HS-A05).</summary>
+        public bool guardGeese = true;
+
         public void ExposeData()
         {
             Scribe_Values.Look(ref spoilageTriage, "spoilageTriage", defaultValue: true);
@@ -48,6 +51,7 @@ namespace Homesteader
             Scribe_Values.Look(ref larderMood, "larderMood", defaultValue: true);
             Scribe_Values.Look(ref rainAwareWater, "rainAwareWater", defaultValue: true);
             Scribe_Values.Look(ref beesNeedBloom, "beesNeedBloom", defaultValue: true);
+            Scribe_Values.Look(ref guardGeese, "guardGeese", defaultValue: true);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 Clamp();
@@ -75,7 +79,8 @@ namespace Homesteader
                 && enableKatsEffect == o.enableKatsEffect
                 && larderMood == o.larderMood
                 && rainAwareWater == o.rainAwareWater
-                && beesNeedBloom == o.beesNeedBloom;
+                && beesNeedBloom == o.beesNeedBloom
+                && guardGeese == o.guardGeese;
         }
     }
 
@@ -195,6 +200,10 @@ namespace Homesteader
                 "Homesteader_SettingsBeesNeedBloom".Translate(),
                 ref edit.beesNeedBloom,
                 "Homesteader_SettingsBeesNeedBloomTip".Translate());
+            listing.CheckboxLabeled(
+                "Homesteader_SettingsGuardGeese".Translate(),
+                ref edit.guardGeese,
+                "Homesteader_SettingsGuardGeeseTip".Translate());
             listing.GapLine();
 
             listing.Label("Homesteader_SettingsDisplayHeader".Translate());
@@ -266,7 +275,8 @@ namespace Homesteader
                         pendingSave.enableKatsEffect,
                         pendingSave.larderMood,
                         pendingSave.rainAwareWater,
-                        pendingSave.beesNeedBloom);
+                        pendingSave.beesNeedBloom,
+                        pendingSave.guardGeese);
                 }
             }
             else

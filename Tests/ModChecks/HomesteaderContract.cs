@@ -42,6 +42,7 @@ namespace Azrael.ModChecks
         static readonly (string DefName, string Prefix)[] FrozenSpawnerKeys =
         {
             ("Homesteader_ChickenCoop", "eggs"),
+            ("Homesteader_DairyShed", "milk"),
             ("Homesteader_Beehive", "honey"),
             ("Homesteader_Beehive", "beeswax"),
             ("Wellspring_RainBarrel", "rainwater"),

@@ -4,4 +4,10 @@
   <Homesteader_ChickenCoop.label>鸡舍</Homesteader_ChickenCoop.label>
   <Homesteader_ChickenCoop.description>铺着干草的鸡舍，让一小群鸡持续下蛋。鸡蛋会按自己的节奏出现在鸡舍旁——附近备好饲料糊和巢箱，母鸡会更开心。</Homesteader_ChickenCoop.description>
 
+  <Homesteader_DairyShed.label>奶棚</Homesteader_DairyShed.label>
+  <Homesteader_DairyShed.description>一座小棚屋，饲养、喂食并挤奶两头奶畜。棚旁会不时摆出新鲜牛奶，可撇成奶油，或搅成黄油、压成奶酪。</Homesteader_DairyShed.description>
+
+  <Homesteader_GooseNest.label>鹅窝</Homesteader_GooseNest.label>
+  <Homesteader_GooseNest.description>一圈干草，鹅在这里过夜。鹅是吵闹又好奇的看守：只要殖民地养着至少一只鹅，靠近鹅窝的陌生人就会引来一阵嘎嘎的警报。</Homesteader_GooseNest.description>
+
 </LanguageData>
