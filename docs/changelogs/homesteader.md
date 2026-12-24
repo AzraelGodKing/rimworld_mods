@@ -2,6 +2,10 @@
 
 Detailed notes for Homesteader only.
 
+## [Unreleased]
+
+- **Cleanup** — the update letter's "full notes" link points at `docs/changelogs/homesteader.md` (the old site path is gone). Forced-storyteller `Apply()` swaps `storyteller.def` in place and calls `Notify_DefChanged()`, matching Azrael, so incident history survives. Living World flavor registers through `LivingWorldCompatApi.Register`. No save-format change.
+
 ## [2.0.1]
 
 Player-facing version **2.0.1** (`About.xml` `modVersion`). Stamp `homesteader-2-cleanup`. No save-format change.

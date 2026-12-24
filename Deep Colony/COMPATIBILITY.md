@@ -9,7 +9,7 @@ Deep Colony 2.0.0 ships one source for RimWorld 1.6 and 1.7. Every bridge below 
 | Mod | How Deep Colony connects | 1.6 | 1.7 |
 |---|---|---|---|
 | Harmony (`brrainz.harmony`) | Required dependency. | Required | Required |
-| Living World | Reflection on `LivingWorldSignals.Register` and the `WorldEvent` fields `kind`, `seenByPlayer`, `factionAId`, `factionBId`. Living World's own compat API will replace this once it is released. | Untested | Untested |
+| Living World | Registers through `LivingWorldCompatApi.Register` (fail-open) and reads the frozen `WorldEvent` fields `kind`, `seenByPlayer`, `factionAId`, `factionBId`. | Untested | Untested |
 | Nemesis (`AzraelGodKing.Nemesis`) | `Nemesis.NemesisCompatApi.IsNemesisPawn`, bound once to a delegate. When the nemesis kills a colonist, close colonists gain the "hunted" trauma naming the nemesis and a grudge against its faction. | Untested | Untested |
 | Stormproof (`AzraelGodKing.Stormproof`) | Stormproof's compat API (`IonStormActive`) for ion-storm and dry-lightning downs. | Untested | Untested |
 | Strata (`AzraelGodKing.Strata`) | Crush damage under a roof counts as a cave-in. The `Strata_GasInhalation` hediff marks deep-gas downs, and flame damage on a gas-poisoned pawn marks a gas firestorm. | Untested | Untested |

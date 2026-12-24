@@ -8,11 +8,11 @@ using Verse;
 namespace Homesteader
 {
     /// <summary>
-    /// Living World flavor (HS-S01, AZR-722): when the colony hears of a famine or
+    /// Living World flavor (HS-S01): when the colony hears of a famine or
     /// sees war refugees, homesteaders remark on their own stores. Messages only, no
-    /// game state. Registered by reflection like Deep Colony's consumer, so nothing
-    /// changes without Living World. Living World raises events inside the sim tick,
-    /// so the pantry rescan here runs on every Multiplayer client alike.
+    /// game state. Registers through <c>LivingWorldCompatApi.Register</c> by reflection,
+    /// so nothing changes without Living World. Living World raises events inside the
+    /// sim tick, so the pantry rescan here runs on every Multiplayer client alike.
     /// </summary>
     internal static class LivingWorldFlavor
     {
@@ -38,10 +38,18 @@ namespace Homesteader
 
         private static void Register()
         {
-            Type? signals = AccessTools.TypeByName("LivingWorld.LivingWorldSignals");
-            Type? worldEvent = AccessTools.TypeByName("LivingWorld.WorldEvent");
-            MethodInfo? register = signals == null ? null : AccessTools.DeclaredMethod(signals, "Register");
-            if (worldEvent == null || register == null || register.GetParameters().Length != 1)
+            Type? api = AccessTools.TypeByName("LivingWorld.LivingWorldCompatApi");
+            MethodInfo? register = api == null ? null : AccessTools.DeclaredMethod(api, "Register");
+            ParameterInfo[]? pars = register?.GetParameters();
+            if (pars == null || pars.Length != 1)
+            {
+                return;
+            }
+
+            Type handlerType = pars[0].ParameterType;
+            ParameterInfo[]? invokePars = handlerType.GetMethod("Invoke")?.GetParameters();
+            Type? worldEvent = invokePars != null && invokePars.Length == 1 ? invokePars[0].ParameterType : null;
+            if (worldEvent == null)
             {
                 return;
             }
@@ -57,11 +65,11 @@ namespace Homesteader
             }
 
             MethodInfo onEvent = AccessTools.Method(typeof(LivingWorldFlavor), nameof(OnEvent));
-            Delegate handler = Delegate.CreateDelegate(register.GetParameters()[0].ParameterType, onEvent);
-            register.Invoke(null, new object[] { handler });
+            Delegate handler = Delegate.CreateDelegate(handlerType, onEvent);
+            register!.Invoke(null, new object[] { handler });
         }
 
-        // Matches LivingWorld.LivingWorldSignals.WorldEventHandler(WorldEvent).
+        // Matches LivingWorldCompatApi.Register(WorldEventHandler).
         private static void OnEvent(object ev)
         {
             if (ev == null || !(seenField!.GetValue(ev) is bool seen) || !seen)
