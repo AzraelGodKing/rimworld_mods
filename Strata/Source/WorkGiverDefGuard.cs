@@ -8,9 +8,9 @@ namespace Strata
     /// <summary>
     /// WorkGiverDef.get_Worker() calls Activator.CreateInstance(giverClass) and throws
     /// ArgumentNullException when giverClass is null (XML named a type the loaded DLL
-    /// does not contain). AZR-747: Workshop Strata 4.2.0 on 1.7 shipped a stale DLL, so
-    /// Strata_DeepSurvey and vanilla/Hospitality job search threw every tick. Scrub those
-    /// defs from work-type lists once, and never touch .Worker without a giverClass check.
+    /// does not contain). A stale 1.7 DLL made Strata_DeepSurvey and vanilla/Hospitality
+    /// job search throw every tick. Scrub those defs from work-type lists once, and
+    /// never touch .Worker without a giverClass check.
     /// </summary>
     public static class WorkGiverDefGuard
     {
@@ -70,8 +70,7 @@ namespace Strata
             string pack = def.modContentPack?.Name ?? "unknown mod";
             Log.Warning("[Strata] WorkGiverDef '" + def.defName + "' from " + pack
                 + " has no giverClass (type missing from the loaded DLL). Skipping it so job"
-                + " search does not throw. If this is Strata_DeepSurvey on RimWorld 1.7,"
-                + " update Strata past Workshop 4.2.0 — that upload shipped a stale 1.7 DLL.");
+                + " search does not throw.");
         }
     }
 }
