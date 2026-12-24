@@ -29,7 +29,7 @@ namespace Homesteader
             AzraelCommon.UpdateNews.TrySend(
                 ref lastAnnouncedVersion,
                 "AzraelGodKing.Homesteader",
-                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/homesteader.md",
+                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/docs/changelogs/homesteader.md",
                 "Homesteader_UpdateLetterLabel",
                 "Homesteader_UpdateLetterFallback",
                 "Homesteader_UpdateLetterFooter");
