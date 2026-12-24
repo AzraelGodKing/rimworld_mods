@@ -149,6 +149,8 @@ link_workspace_mods() {
   link_mod "$WORKSPACE_ROOT/Deep Colony" "Deep Colony"
   link_mod "$WORKSPACE_ROOT/Azrael" Azrael
   link_mod "$WORKSPACE_ROOT/Niceties" Niceties
+  link_mod "$WORKSPACE_ROOT/WaveSurvivalReforged" WaveSurvivalReforged
+  link_mod "$WORKSPACE_ROOT/NanoHiveReforged" NanoHiveReforged
 }
 
 write_mods_config() {
@@ -177,6 +179,8 @@ write_mods_config() {
     <li>azraelgodking.DateNight</li>
     <li>AzraelGodKing.Niceties</li>
     <li>azraelgodking.Azrael</li>
+    <li>AzraelGodKing.WaveSurvivalReforged</li>
+    <li>azraelgodking.nanohivereforged</li>
   </activeMods>
   <knownExpansions>
     <li>ludeon.rimworld.royalty</li>
