@@ -11,10 +11,10 @@ namespace Azrael.ModChecks
 {
     /// <summary>
     /// XML Class="Mod.Type" must resolve in every versioned DLL that game version
-    /// can load. AZR-741: Workshop Stormproof 2.0.1 shipped Patches that name
+    /// can load. Workshop Stormproof 2.0.1 shipped Patches that name
     /// StatPart_Brownout while both Assemblies folders held the same pre-2.0 DLL
     /// that still used Harmony workbench brownout and lacked the type.
-    /// AZR-745: same for Strata 4.0.0 on 1.7, where most missing types were
+    /// Same for Strata 4.0.0 on 1.7, where most missing types were
     /// element text (compClass, placeWorkers, giverClass, driverClass) rather than
     /// Class attributes.
     /// Runs against Assemblies on disk after CI builds them (before pack_mod.sh).
@@ -29,7 +29,7 @@ namespace Azrael.ModChecks
             RegexOptions.Compiled);
 
         // Type names written as element text: <compClass>, <thingClass>,
-        // <workerClass>, <placeWorkers><li>, etc. AZR-745: Workshop Strata 4.0.0
+        // <workerClass>, <placeWorkers><li>, etc. Workshop Strata 4.0.0
         // shipped a 1.7 DLL without CompMagmaVent / PlaceWorker_OnMagmaVent /
         // CompLostDiary, which only appear this way and slipped past ClassAttr.
         static readonly Regex ElementText = new Regex(
@@ -39,7 +39,7 @@ namespace Azrael.ModChecks
         [Fact]
         public void ModXmlClassesExistInEachVersionDll()
         {
-            string repo = FindRepoRoot();
+            string repo = Suite.FindRepoRoot();
             Assert.False(string.IsNullOrEmpty(repo), "Could not find repo root (no Common/SafePatchAll.cs).");
 
             var errors = new List<string>();
@@ -77,7 +77,7 @@ namespace Azrael.ModChecks
                 {
                     errors.Add(folder + ": 1.6 and 1.7 " + assembly
                         + ".dll are byte-identical — each version needs its own build "
-                        + "(Workshop AZR-741 shipped one stale DLL in both folders)");
+                        + "(Workshop Stormproof 2.0.1 shipped one stale DLL in both folders)");
                 }
 
                 foreach ((string label, string path) in present)
@@ -203,19 +203,6 @@ namespace Azrael.ModChecks
             {
                 return ha.ComputeHash(sa).SequenceEqual(hb.ComputeHash(sb));
             }
-        }
-
-        static string FindRepoRoot()
-        {
-            string dir = AppContext.BaseDirectory;
-            for (int i = 0; i < 10 && !string.IsNullOrEmpty(dir); i++)
-            {
-                if (File.Exists(Path.Combine(dir, "Common", "SafePatchAll.cs")))
-                    return dir;
-                dir = Directory.GetParent(dir)?.FullName;
-            }
-            string cwd = Directory.GetCurrentDirectory();
-            return File.Exists(Path.Combine(cwd, "Common", "SafePatchAll.cs")) ? cwd : null;
         }
     }
 }

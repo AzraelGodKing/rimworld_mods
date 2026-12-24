@@ -8,7 +8,7 @@ using Xunit;
 namespace Azrael.ModChecks
 {
     /// <summary>
-    /// AZR-462: [UnsafeAccessor] names are strings the compiler never checks;
+    /// [UnsafeAccessor] names are strings the compiler never checks;
     /// a wrong one only fails with MissingFieldException / MissingMethodException
     /// the first time the game calls it. Every accessor in a built 1.7 DLL must
     /// name a field or method that exists on its target type in the 1.7 refs
