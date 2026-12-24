@@ -25,7 +25,7 @@
 
   <!-- Foul deep gas: heavier than air, so it pools on the level it leaks
        into instead of riding shafts upward. Uncapped vents keep pressure up;
-       without a source it slowly bleeds off (AZR-354 cavern fills). -->
+       without a source it slowly bleeds off. -->
   <Strata.StrataGasDef>
     <defName>Strata_DeepGas</defName>
     <label>deep gas</label>

@@ -21,7 +21,7 @@
     </thingCategories>
   </ThingDef>
 
-  <!-- Nemesis_Scrawl (AZR-536): the Scrawl mark, painted where the nemesis struck. -->
+  <!-- Nemesis_Scrawl: the Scrawl mark, painted where the nemesis struck. -->
   <ThingDef ParentName="BaseFilth">
     <defName>Nemesis_Scrawl</defName>
     <label>scrawled mark</label>

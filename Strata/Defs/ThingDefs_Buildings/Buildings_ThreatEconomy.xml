@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ============ Seismograph station (AZR-271) ============ -->
+  <!-- ============ Seismograph station ============ -->
   <ThingDef ParentName="BuildingBase">
     <defName>Strata_Seismograph</defName>
     <label>seismograph station</label>
@@ -47,7 +47,7 @@
     </researchPrerequisites>
   </ThingDef>
 
-  <!-- ============ Collapse trap (AZR-273) ============ -->
+  <!-- ============ Collapse trap ============ -->
   <ThingDef ParentName="BuildingBase">
     <defName>Strata_CollapseTrap</defName>
     <label>collapse trap</label>
@@ -95,7 +95,7 @@
     </researchPrerequisites>
   </ThingDef>
 
-  <!-- ============ Sound-dampening wall (AZR-272) ============ -->
+  <!-- ============ Sound-dampening wall ============ -->
   <ThingDef ParentName="BuildingBase">
     <defName>Strata_SoundDampeningWall</defName>
     <label>sound-dampening wall</label>
