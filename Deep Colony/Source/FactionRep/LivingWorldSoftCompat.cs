@@ -32,13 +32,13 @@ namespace DeepColony
 
         private static void TryRegister()
         {
-            Type signals = AccessTools.TypeByName("LivingWorld.LivingWorldSignals");
-            if (signals == null)
+            Type api = AccessTools.TypeByName("LivingWorld.LivingWorldCompatApi");
+            if (api == null)
             {
                 return;
             }
 
-            MethodInfo register = AccessTools.DeclaredMethod(signals, "Register");
+            MethodInfo register = AccessTools.DeclaredMethod(api, "Register");
             if (register == null)
             {
                 return;
@@ -51,7 +51,8 @@ namespace DeepColony
             }
 
             Type handlerType = pars[0].ParameterType;
-            Type worldEventType = AccessTools.TypeByName("LivingWorld.WorldEvent");
+            ParameterInfo[] invokePars = handlerType.GetMethod("Invoke")?.GetParameters();
+            Type worldEventType = invokePars != null && invokePars.Length == 1 ? invokePars[0].ParameterType : null;
             if (worldEventType == null)
             {
                 return;
@@ -72,7 +73,7 @@ namespace DeepColony
             Log.Message("[DeepColony] Registered Living World goodwill consumer (fail-open).");
         }
 
-        // Must match LivingWorld.LivingWorldSignals.WorldEventHandler(WorldEvent).
+        // Must match LivingWorldCompatApi.Register(WorldEventHandler).
         private static void OnLivingWorldEvent(object ev)
         {
             try
