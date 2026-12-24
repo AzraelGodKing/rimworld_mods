@@ -38,7 +38,7 @@ namespace Strata
         {
             if (!Powered)
             {
-                reason = "The elevator has no power.";
+                reason = "Strata_Reason_ElevatorNoPower".Translate();
                 return false;
             }
             return base.IsEnterable(out reason);

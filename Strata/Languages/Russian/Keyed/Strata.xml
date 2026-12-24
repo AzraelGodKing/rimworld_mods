@@ -14,6 +14,12 @@
   <Strata_LevelCap_GravshipMax>Лимит уровней гравикорабля: не более {0} уровня выше и {0} уровня ниже палубы корабля. Включите «Безлимитные уровни» в настройках Strata или посадите корабль и копайте с этажа колонии.</Strata_LevelCap_GravshipMax>
   <Strata_LevelCap_BottomOfWorld>Это магматический слой, дно мира. Копать ниже нельзя.</Strata_LevelCap_BottomOfWorld>
   <Strata_MagmaNeedsResearch>Следующий уровень вниз — магматический слой. Изучите глубокое бурение, чтобы докопаться до него.</Strata_MagmaNeedsResearch>
+  <Strata_InvalidMap>Недействительная карта.</Strata_InvalidMap>
+  <Strata_DigDownNotFromUpper>Копайте вниз с поверхности или подземного уровня — не с верхнего этажа.</Strata_DigDownNotFromUpper>
+  <Strata_BuildUpNotFromUnderground>Стройте башенную лестницу на поверхности (или верхнем этаже), не под землёй.</Strata_BuildUpNotFromUnderground>
+  <Strata_RequiresDiggingDownResearch>Нужно исследование «копка вниз», чтобы открыть первый подземный уровень.</Strata_RequiresDiggingDownResearch>
+  <Strata_RequiresDeepExcavationResearch>Нужно исследование «глубокая выемка», чтобы копать ниже первого подземного уровня.</Strata_RequiresDeepExcavationResearch>
+  <Strata_RequiresBuildingUpResearch>Нужно исследование «строительство вверх», чтобы открыть первый верхний уровень.</Strata_RequiresBuildingUpResearch>
   <Strata_MagmaLetterTitle>Дно мира</Strata_MagmaLetterTitle>
   <Strata_MagmaLetterText>Ваши шахтёры пробились к магматическому слою. Глубже копать некуда: ниже только расплавленная порода.\n\nТемпература породы здесь {0}. Колонистам нужно охлаждение, чтобы жить и работать тут, а всё горючее рядом с магмой рано или поздно загорится.\n\nИщите:\n- Магматические жерла: постройте на одном геотермальный отвод и получите огромное количество бесплатной энергии (и много тепла).\n- Жилы обсидиана рядом с магмой: добывайте обсидиан, прочный и красивый строительный камень.</Strata_MagmaLetterText>
   <Strata_MagmaVentCapped>Закрыто геотермальным отводом.</Strata_MagmaVentCapped>
@@ -338,6 +344,11 @@
   <Strata_FluidTie_WaitingBelow>Связь: ожидает открытия уровня ниже</Strata_FluidTie_WaitingBelow>
 
   <!-- Caged birds / canaries -->
+  <Strata_Cage_OccupantBird>птица</Strata_Cage_OccupantBird>
+  <Strata_Cage_OccupantCanary>шахтная канарейка</Strata_Cage_OccupantCanary>
+  <Strata_Cage_EmptyInspect>Пусто — посадите ближайшую {0}.</Strata_Cage_EmptyInspect>
+  <Strata_Cage_EmptyInspectSustain>Пусто — посадите ручную {0} поблизости. Голод поддерживается, пока в клетке (настройка мода).</Strata_Cage_EmptyInspectSustain>
+  <Strata_Cage_EmptyInspectFeed>Пусто — посадите ручную {0} поблизости и положите корм в клетку.</Strata_Cage_EmptyInspectFeed>
   <Strata_Cage_AlreadyHolds>{0} уже содержит {1}.</Strata_Cage_AlreadyHolds>
   <Strata_Cage_Assigned>{0} теперь в {1}.</Strata_Cage_Assigned>
   <Strata_Cage_Released>{0} покинул(а) {1}.</Strata_Cage_Released>
@@ -362,6 +373,7 @@
   <Strata_Canary_EmptyInspect>Пусто — посадите ближайшую шахтную канарейку или приобретите ({0} сена).</Strata_Canary_EmptyInspect>
   <Strata_Canary_Distressed>Канарейка в бедствии — {0} (проветрите, пока колонисты не заболели).</Strata_Canary_Distressed>
   <Strata_Canary_AirSafe> Пока воздух выглядит безопасным.</Strata_Canary_AirSafe>
+  <Strata_Canary_BadAir>скверный воздух</Strata_Canary_BadAir>
   <Strata_CageFood_Full>Запас еды {0} полон.</Strata_CageFood_Full>
   <Strata_CageFood_NoFood>Рядом нет корма для птиц, чтобы пополнить {0}.</Strata_CageFood_NoFood>
   <Strata_CageFood_Stocked>{0} пополнено: {1}.</Strata_CageFood_Stocked>
@@ -397,6 +409,8 @@
   <!-- Stairwell inspect -->
   <Strata_StairwellNotOpen>Уровень ниже: ещё не открыт</Strata_StairwellNotOpen>
   <Strata_StairwellExcavated>Уровень ниже: выкопан</Strata_StairwellExcavated>
+  <Strata_StairwellNotOpenAbove>Уровень выше: ещё не открыт</Strata_StairwellNotOpenAbove>
+  <Strata_StairwellRoofDeck>Уровень выше: крыша</Strata_StairwellRoofDeck>
   <Strata_StairwellDigHint>Выберите «Копать вниз», чтобы назначить шахту; колонисты должны закончить проходку, прежде чем откроется уровень ниже.</Strata_StairwellDigHint>
 
   <!-- O₂ pump inspect -->
@@ -513,6 +527,8 @@
   <Strata_Enter_ElevatorDownToShip>На лифте вниз на корабль</Strata_Enter_ElevatorDownToShip>
   <Strata_Entering_ElevatorDownToShip>спускается на лифте на корабль</Strata_Entering_ElevatorDownToShip>
   <Strata_Reason_StairwellSealed>Лестница запечатана.</Strata_Reason_StairwellSealed>
+  <Strata_Reason_ElevatorNoPower>У лифта нет питания.</Strata_Reason_ElevatorNoPower>
+  <Strata_Reason_WayUpCollapsed>Путь наверх обрушился.</Strata_Reason_WayUpCollapsed>
 
   <!-- AZR-268 inspect strings -->
   <Strata_Inspect_OreHoistDriven>Бадья: управляется подъёмником на уровне выше</Strata_Inspect_OreHoistDriven>

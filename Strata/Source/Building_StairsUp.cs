@@ -114,7 +114,7 @@ namespace Strata
             Map dest = GetOtherMap();
             if (dest == null || dest.Disposed || !Find.Maps.Contains(dest))
             {
-                reason = "The way up has collapsed.";
+                reason = "Strata_Reason_WayUpCollapsed".Translate();
                 return false;
             }
             if (EntranceValid)

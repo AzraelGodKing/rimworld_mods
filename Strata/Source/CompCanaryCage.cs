@@ -27,7 +27,7 @@ namespace Strata
         public bool NeedsAttention =>
             (HasLiveBird && distressed) || (contained != null && contained.Dead);
 
-        protected override string OccupantNoun => "mine canary";
+        protected override string OccupantNoun => "Strata_Cage_OccupantCanary".Translate();
 
         protected override bool CanAccept(Pawn pawn) =>
             StrataCanaryBirdUtility.IsMineCanary(pawn);
@@ -147,7 +147,7 @@ namespace Strata
             }
             distressed = false;
             threatGas = gas;
-            string gasLabel = gas?.label ?? "bad air";
+            string gasLabel = gas?.label ?? "Strata_Canary_BadAir".Translate();
             Pawn victim = contained;
             StrataCagedBirdRegistry.Unregister(victim);
             victim.Kill(null);
@@ -261,7 +261,7 @@ namespace Strata
         {
             if (distressed)
             {
-                string gas = threatGas?.label ?? "bad air";
+                string gas = threatGas?.label ?? "Strata_Canary_BadAir".Translate();
                 return "Strata_Canary_Distressed".Translate(gas);
             }
             string feeding = StrataCagedBirdUtility.FeedingInspectHint(parent, contained);

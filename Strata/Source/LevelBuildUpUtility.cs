@@ -38,12 +38,12 @@ namespace Strata
             reason = null;
             if (map == null)
             {
-                reason = "Invalid map.";
+                reason = "Strata_InvalidMap".Translate();
                 return false;
             }
             if (StrataMapUtility.IsUnderground(map))
             {
-                reason = "Build the tower stairwell on the surface (or an upper floor), not underground.";
+                reason = "Strata_BuildUpNotFromUnderground".Translate();
                 return false;
             }
             if (MapHasOpenLevelAbove(map, ignore))
@@ -56,7 +56,7 @@ namespace Strata
             }
             if (!DebugSettings.godMode && !IsBuildingUpResearchFinished())
             {
-                reason = "Requires building up research to open the first upper level.";
+                reason = "Strata_RequiresBuildingUpResearch".Translate();
                 return false;
             }
             return true;
