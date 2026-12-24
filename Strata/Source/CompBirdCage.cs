@@ -14,7 +14,7 @@ namespace Strata
 
     public class CompBirdCage : CompCagedBirdBase
     {
-        protected override string OccupantNoun => "bird";
+        protected override string OccupantNoun => "Strata_Cage_OccupantBird".Translate();
 
         protected override bool CanAccept(Pawn pawn) =>
             StrataCanaryBirdUtility.IsAssignableBird(pawn);
@@ -50,7 +50,7 @@ namespace Strata
 
         protected override string EmptyInspectExtra() =>
             UsesSustainMode
-                ? "Empty — assign a nearby tame bird. Hunger is sustained while caged (mod setting)."
-                : "Empty — assign a nearby tame bird and stock food in the cage.";
+                ? "Strata_Cage_EmptyInspectSustain".Translate(OccupantNoun)
+                : "Strata_Cage_EmptyInspectFeed".Translate(OccupantNoun);
     }
 }

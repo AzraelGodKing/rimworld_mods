@@ -48,12 +48,12 @@ namespace Strata
             reason = null;
             if (map == null)
             {
-                reason = "Invalid map.";
+                reason = "Strata_InvalidMap".Translate();
                 return false;
             }
             if (StrataMapUtility.IsUpperLevel(map))
             {
-                reason = "Dig down from the surface or an underground level — not from an upper floor.";
+                reason = "Strata_DigDownNotFromUpper".Translate();
                 return false;
             }
             if (MapHasOpenLevelBelow(map, ignore))
@@ -68,14 +68,14 @@ namespace Strata
             {
                 if (!DebugSettings.godMode && !IsDiggingDownResearchFinished())
                 {
-                    reason = "Requires digging down research to open the first underground level.";
+                    reason = "Strata_RequiresDiggingDownResearch".Translate();
                     return false;
                 }
                 return true;
             }
             if (!DebugSettings.godMode && !IsDeepExcavationResearchFinished())
             {
-                reason = "Requires deep excavation research to dig below the first underground level.";
+                reason = "Strata_RequiresDeepExcavationResearch".Translate();
                 return false;
             }
             if (!DebugSettings.godMode && MagmaLayer.NextLevelBelowIsMagma(map) && !MagmaLayer.IsResearchFinished())
