@@ -6,7 +6,7 @@ name: Build mod DLLs
 # On main (and workflow_dispatch): pack download zips with injected DLLs and publish
 # them to the rolling "latest" GitHub Release for the docs site buttons.
 # Also cuts an immutable prerelease tag downloads-YYYY-MM-DD-<sha7> so old zips stay
-# downloadable (AZR-50). Assemblies/*.dll stay gitignored — zips are never committed.
+# downloadable. Assemblies/*.dll stay gitignored — zips are never committed.
 
 on:
   push:
@@ -27,6 +27,7 @@ on:
       - "Tests/**"
       - "scripts/pack_mod.sh"
       - "scripts/validate_mods.py"
+      - "scripts/check_built_mod.py"
       - ".gitattributes"
       - "**/*.xml"
       - ".github/workflows/build-mods.yml"
@@ -47,6 +48,7 @@ on:
       - "Tests/**"
       - "scripts/pack_mod.sh"
       - "scripts/validate_mods.py"
+      - "scripts/check_built_mod.py"
       - ".gitattributes"
       - "**/*.xml"
       - ".github/workflows/build-mods.yml"
