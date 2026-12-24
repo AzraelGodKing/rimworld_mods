@@ -8,7 +8,7 @@ using Xunit;
 namespace Azrael.ModChecks
 {
     /// <summary>
-    /// Homesteader's frozen names (AZR-562, AZR-544). Sibling mods find Homesteader
+    /// Homesteader's frozen names. Sibling mods find Homesteader
     /// by these defNames and class names, and saves keep spawner progress under these
     /// saveKeysPrefix values. Renaming any of them breaks a sibling or resets saves.
     /// The same list, with who uses each name, is in Homesteader/COMPATIBILITY.md.
@@ -57,8 +57,8 @@ namespace Azrael.ModChecks
         [Fact]
         public void FrozenNamesStay()
         {
-            string repo = FindRepoRoot();
-            Assert.False(repo == null, "Could not find repo root (no Common/SafePatchAll.cs).");
+            string repo = Suite.FindRepoRoot();
+            Assert.False(string.IsNullOrEmpty(repo), "Could not find repo root (no Common/SafePatchAll.cs).");
             string mod = Path.Combine(repo, "Homesteader");
 
             List<XElement> defs = Directory.GetFiles(mod, "*.xml", SearchOption.AllDirectories)
@@ -90,18 +90,6 @@ namespace Azrael.ModChecks
                 errors.Add("Homesteader.ScenPart_ForcedStoryteller moved or renamed (Source/ScenPart_ForcedStoryteller.cs)");
 
             Assert.True(errors.Count == 0, string.Join("\n  ", errors));
-        }
-
-        static string FindRepoRoot()
-        {
-            string dir = AppContext.BaseDirectory;
-            for (int i = 0; i < 10 && dir != null; i++)
-            {
-                if (File.Exists(Path.Combine(dir, "Common", "SafePatchAll.cs")))
-                    return dir;
-                dir = Directory.GetParent(dir)?.FullName;
-            }
-            return null;
         }
     }
 }

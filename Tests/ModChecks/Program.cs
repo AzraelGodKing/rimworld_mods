@@ -227,7 +227,7 @@ namespace Azrael.ModChecks
             }
         }
 
-        // Azrael classes and scribe labels that 1.6 saves reference (AZR-605). Renaming any of
+        // Azrael classes and scribe labels that 1.6 saves reference. Renaming any of
         // these breaks loading a Deep Homestead save; keep them frozen.
         static readonly (string File, string Needle)[] AzraelSaveSurface =
         {

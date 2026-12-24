@@ -12,10 +12,6 @@ namespace Strata.Tests
     // every name 3.8.3 wrote must still be read somewhere in the source.
     public class SaveCompatTests
     {
-        // Names that were renamed or dropped on purpose, each with code that
-        // still reads the old name (or ignores it safely). Empty so far.
-        private static readonly HashSet<string> Migrated = new HashSet<string>();
-
         private static readonly Regex ScribeKey =
             new Regex(@"Scribe_\w+\.Look\w*\(\s*(?:ref\s+)?[^,]+,\s*""([^""]+)""");
 
@@ -52,7 +48,7 @@ namespace Strata.Tests
             {
                 string[] parts = line.Split(' ');
                 bool present = parts[0] == "key" ? keys.Contains(parts[1]) : classes.Contains(parts[1]);
-                if (!present && !Migrated.Contains(line))
+                if (!present)
                 {
                     missing.Add(line);
                 }
