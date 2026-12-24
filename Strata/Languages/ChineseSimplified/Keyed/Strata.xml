@@ -15,6 +15,12 @@
   <Strata_LevelCap_GravshipMax>重力飞船楼层上限：飞船堆叠仅允许甲板上下各 {0} 层。请在 Strata 设置中启用「无限楼层」，或着陆后从殖民地楼层继续挖掘。</Strata_LevelCap_GravshipMax>
   <Strata_LevelCap_BottomOfWorld>这里是岩浆层，世界的底部。无法再向下挖掘。</Strata_LevelCap_BottomOfWorld>
   <Strata_MagmaNeedsResearch>下一层是岩浆层。研究「深层钻探」后才能挖到那里。</Strata_MagmaNeedsResearch>
+  <Strata_InvalidMap>无效地图。</Strata_InvalidMap>
+  <Strata_DigDownNotFromUpper>请从地表或地下层向下挖掘 — 不能从上层向下挖。</Strata_DigDownNotFromUpper>
+  <Strata_BuildUpNotFromUnderground>请在地表（或上层）建造塔式楼梯井，不要建在地下。</Strata_BuildUpNotFromUnderground>
+  <Strata_RequiresDiggingDownResearch>需要完成「向下挖掘」研究才能打开第一层地下。</Strata_RequiresDiggingDownResearch>
+  <Strata_RequiresDeepExcavationResearch>需要完成「深层挖掘」研究才能挖到第一层地下以下。</Strata_RequiresDeepExcavationResearch>
+  <Strata_RequiresBuildingUpResearch>需要完成「向上建造」研究才能打开第一层上层。</Strata_RequiresBuildingUpResearch>
   <Strata_MagmaLetterTitle>世界的底部</Strata_MagmaLetterTitle>
   <Strata_MagmaLetterText>你的矿工已经挖穿到岩浆层。这是任何人能挖到的最深处：下面只有熔岩。\n\n这里的岩石温度为 {0}。殖民者需要降温才能在此生活和工作，放在岩浆池旁边的可燃物迟早会起火。\n\n留意：\n- 岩浆喷口：在上面建造地热井，可获得大量免费电力（以及大量热量）。\n- 岩浆池旁的黑曜石矿脉：开采获得黑曜石，一种坚固而美观的建筑石材。</Strata_MagmaLetterText>
   <Strata_MagmaVentCapped>已被地热井封住。</Strata_MagmaVentCapped>
@@ -339,6 +345,11 @@
   <Strata_FluidTie_WaitingBelow>连接：等待打开下方楼层</Strata_FluidTie_WaitingBelow>
 
   <!-- Caged birds / canaries -->
+  <Strata_Cage_OccupantBird>鸟</Strata_Cage_OccupantBird>
+  <Strata_Cage_OccupantCanary>矿用金丝雀</Strata_Cage_OccupantCanary>
+  <Strata_Cage_EmptyInspect>空笼 — 放入附近的{0}。</Strata_Cage_EmptyInspect>
+  <Strata_Cage_EmptyInspectSustain>空笼 — 放入附近一只驯服的{0}。笼养期间饥饿由模组设置维持。</Strata_Cage_EmptyInspectSustain>
+  <Strata_Cage_EmptyInspectFeed>空笼 — 放入附近一只驯服的{0}，并在笼中存放食物。</Strata_Cage_EmptyInspectFeed>
   <Strata_Cage_AlreadyHolds>{0} 已装有一只 {1}。</Strata_Cage_AlreadyHolds>
   <Strata_Cage_Assigned>{0} 现已放入 {1}。</Strata_Cage_Assigned>
   <Strata_Cage_Released>{0} 已离开 {1}。</Strata_Cage_Released>
@@ -363,6 +374,7 @@
   <Strata_Canary_EmptyInspect>空笼 — 放入附近矿用金丝雀，或获取一只（{0} 干草）。</Strata_Canary_EmptyInspect>
   <Strata_Canary_Distressed>金丝雀不适 — {0}（在殖民者生病前通风）。</Strata_Canary_Distressed>
   <Strata_Canary_AirSafe> 目前空气看起来安全。</Strata_Canary_AirSafe>
+  <Strata_Canary_BadAir>污浊空气</Strata_Canary_BadAir>
   <Strata_CageFood_Full>{0} 的食物储存已满。</Strata_CageFood_Full>
   <Strata_CageFood_NoFood>附近没有可装入 {0} 的鸟食。</Strata_CageFood_NoFood>
   <Strata_CageFood_Stocked>已为 {0} 装入 {1}。</Strata_CageFood_Stocked>
@@ -398,6 +410,8 @@
   <!-- Stairwell inspect -->
   <Strata_StairwellNotOpen>下层：尚未打开</Strata_StairwellNotOpen>
   <Strata_StairwellExcavated>下层：已开挖</Strata_StairwellExcavated>
+  <Strata_StairwellNotOpenAbove>上层：尚未打开</Strata_StairwellNotOpenAbove>
+  <Strata_StairwellRoofDeck>上层：屋顶甲板</Strata_StairwellRoofDeck>
   <Strata_StairwellDigHint>选择「向下挖掘」以指定竖井；殖民者必须完成开凿后，下层才会开放。</Strata_StairwellDigHint>
 
   <!-- O₂ pump inspect -->
@@ -438,7 +452,7 @@
 
   <Strata_PlaySettings_SupportOverlayTip>Strata：支撑叠加\n标出厚岩顶下超出承重或支柱范围的开挖格。塌方优先落在这些格子。</Strata_PlaySettings_SupportOverlayTip>
 
-  <!-- AZR-271 seismograph -->
+  <!-- seismograph -->
   <Strata_Seismograph_Unpowered>Seismograph offline — needs power.</Strata_Seismograph_Unpowered>
   <Strata_Seismograph_Tremor>Tremor risk: {0}</Strata_Seismograph_Tremor>
   <Strata_Seismograph_CaveIn>Cave-in risk: {0}</Strata_Seismograph_CaveIn>
@@ -457,13 +471,13 @@
   <Strata_Alert_Seismograph_Label>Seismograph warning</Strata_Alert_Seismograph_Label>
   <Strata_Alert_Seismograph_Explanation>A powered seismograph station is reading high tremor, cave-in, or infestation pressure on its floor. Check the inspect pane and shore, quiet the mine, or prepare for bugs.</Strata_Alert_Seismograph_Explanation>
 
-  <!-- AZR-272 noise infestation settings -->
+  <!-- noise infestation settings -->
   <Strata_Settings_NoiseInfestation>Noise attracts infestations</Strata_Settings_NoiseInfestation>
   <Strata_Settings_NoiseInfestationDesc>Mining and powered machinery underground build a noise meter that raises infestation chance. Sound-dampening floors/walls and thick-walled rooms reduce it. Off disables the mechanic.</Strata_Settings_NoiseInfestationDesc>
   <Strata_Settings_NoiseInfestationScale>Noise infestation strength: {0}</Strata_Settings_NoiseInfestationScale>
   <Strata_Settings_NoiseHalfLife>Noise half-life (hours quiet): {0}</Strata_Settings_NoiseHalfLife>
 
-  <!-- AZR-273 collapse trap -->
+  <!-- collapse trap -->
   <Strata_CollapseTrap_Armed>Armed — hostiles adjacent will drop the roof.</Strata_CollapseTrap_Armed>
   <Strata_CollapseTrap_Disarmed>Disarmed.</Strata_CollapseTrap_Disarmed>
   <Strata_CollapseTrap_Spent>Already triggered.</Strata_CollapseTrap_Spent>
@@ -477,14 +491,14 @@
   <Strata_CollapseTrap_NeedUnderground>Collapse traps only work underground.</Strata_CollapseTrap_NeedUnderground>
   <Strata_CollapseTrap_NeedThickRoof>Needs thick rock roof.</Strata_CollapseTrap_NeedThickRoof>
 
-  <!-- AZR-274 stack panel -->
+  <!-- stack panel -->
   <Strata_StackPanel_Title>Stack</Strata_StackPanel_Title>
   <Strata_StackPanel_Empty>No linked levels.</Strata_StackPanel_Empty>
   <Strata_StackPanel_Counts>{0} / {1}</Strata_StackPanel_Counts>
   <Strata_StackPanel_ClickTip>Click to jump the camera.</Strata_StackPanel_ClickTip>
   <Strata_StackPanel_SurfaceShort>S</Strata_StackPanel_SurfaceShort>
 
-  <!-- AZR-267 portal enter / sealed -->
+  <!-- portal enter / sealed -->
   <Strata_Enter_GoDownstairs>下楼</Strata_Enter_GoDownstairs>
   <Strata_Entering_GoDownstairs>正在下楼</Strata_Entering_GoDownstairs>
   <Strata_Enter_GoUpstairs>上楼</Strata_Enter_GoUpstairs>
@@ -514,8 +528,10 @@
   <Strata_Enter_ElevatorDownToShip>乘电梯下行返回飞船</Strata_Enter_ElevatorDownToShip>
   <Strata_Entering_ElevatorDownToShip>正在乘电梯下行返回飞船</Strata_Entering_ElevatorDownToShip>
   <Strata_Reason_StairwellSealed>楼梯井已密封。</Strata_Reason_StairwellSealed>
+  <Strata_Reason_ElevatorNoPower>电梯没有电力。</Strata_Reason_ElevatorNoPower>
+  <Strata_Reason_WayUpCollapsed>向上的通道已坍塌。</Strata_Reason_WayUpCollapsed>
 
-  <!-- AZR-268 inspect strings -->
+  <!-- inspect strings -->
   <Strata_Inspect_OreHoistDriven>吊斗：由上层吊车驱动</Strata_Inspect_OreHoistDriven>
   <Strata_Inspect_OreHoistLinked>吊斗：已连接另一楼层的伙伴吊车</Strata_Inspect_OreHoistLinked>
   <Strata_Inspect_OreHoistNeedPortal>吊斗：请建在楼梯井或电梯 {0} 格以内</Strata_Inspect_OreHoistNeedPortal>

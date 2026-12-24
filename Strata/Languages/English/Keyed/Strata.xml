@@ -15,6 +15,12 @@
   <Strata_LevelCap_GravshipMax>Gravship level cap: ship stacks are limited to {0} level above and {0} level below the ship deck. Enable Unlimited levels in Strata settings, or land and dig from a colony floor.</Strata_LevelCap_GravshipMax>
   <Strata_LevelCap_BottomOfWorld>This is the magma layer, the bottom of the world. Nothing can be dug below it.</Strata_LevelCap_BottomOfWorld>
   <Strata_MagmaNeedsResearch>The next level down is the magma layer. Research deep bore to dig down to it.</Strata_MagmaNeedsResearch>
+  <Strata_InvalidMap>Invalid map.</Strata_InvalidMap>
+  <Strata_DigDownNotFromUpper>Dig down from the surface or an underground level — not from an upper floor.</Strata_DigDownNotFromUpper>
+  <Strata_BuildUpNotFromUnderground>Build the tower stairwell on the surface (or an upper floor), not underground.</Strata_BuildUpNotFromUnderground>
+  <Strata_RequiresDiggingDownResearch>Requires digging down research to open the first underground level.</Strata_RequiresDiggingDownResearch>
+  <Strata_RequiresDeepExcavationResearch>Requires deep excavation research to dig below the first underground level.</Strata_RequiresDeepExcavationResearch>
+  <Strata_RequiresBuildingUpResearch>Requires building up research to open the first upper level.</Strata_RequiresBuildingUpResearch>
   <Strata_MagmaLetterTitle>The bottom of the world</Strata_MagmaLetterTitle>
   <Strata_MagmaLetterText>Your miners have broken through to the magma layer. This is as deep as anyone can dig: below lies only molten rock.\n\nThe rock here sits at {0}. Colonists need cooling to live and work down here, and anything flammable left next to a magma pool will catch fire.\n\nLook for:\n- Magma vents: build a geothermal tap on one for a huge amount of free power (and a lot of heat).\n- Obsidian seams beside the pools: mine them for obsidian, a tough and beautiful building stone.</Strata_MagmaLetterText>
   <Strata_MagmaVentCapped>Capped by a geothermal tap.</Strata_MagmaVentCapped>
@@ -348,6 +354,11 @@
   <Strata_FluidTie_WaitingBelow>Tie: waiting for the level below to be opened</Strata_FluidTie_WaitingBelow>
 
   <!-- Caged birds / canaries -->
+  <Strata_Cage_OccupantBird>bird</Strata_Cage_OccupantBird>
+  <Strata_Cage_OccupantCanary>mine canary</Strata_Cage_OccupantCanary>
+  <Strata_Cage_EmptyInspect>Empty — assign a nearby {0}.</Strata_Cage_EmptyInspect>
+  <Strata_Cage_EmptyInspectSustain>Empty — assign a nearby tame {0}. Hunger is sustained while caged (mod setting).</Strata_Cage_EmptyInspectSustain>
+  <Strata_Cage_EmptyInspectFeed>Empty — assign a nearby tame {0} and stock food in the cage.</Strata_Cage_EmptyInspectFeed>
   <Strata_Cage_AlreadyHolds>{0} already holds a {1}.</Strata_Cage_AlreadyHolds>
   <Strata_Cage_Assigned>{0} is now in {1}.</Strata_Cage_Assigned>
   <Strata_Cage_Released>{0} left {1}.</Strata_Cage_Released>
@@ -372,6 +383,7 @@
   <Strata_Canary_EmptyInspect>Empty — assign a nearby mine canary or acquire one ({0} hay).</Strata_Canary_EmptyInspect>
   <Strata_Canary_Distressed>Canary distressed — {0} (ventilate before colonists sicken).</Strata_Canary_Distressed>
   <Strata_Canary_AirSafe> Air looks safe for now.</Strata_Canary_AirSafe>
+  <Strata_Canary_BadAir>bad air</Strata_Canary_BadAir>
   <Strata_CageFood_Full>{0} food storage is full.</Strata_CageFood_Full>
   <Strata_CageFood_NoFood>No bird food within reach to stock {0}.</Strata_CageFood_NoFood>
   <Strata_CageFood_Stocked>Stocked {0} with {1}.</Strata_CageFood_Stocked>
@@ -404,9 +416,11 @@
   <Strata_AncientStairwellLetterTitle>Ancient stairwell</Strata_AncientStairwellLetterTitle>
   <Strata_AncientStairwellLetterText>Carved steps sink into the rock not far from your landing zone. They look stable enough to descend — and the stone below can be mined out into rooms — but there is no power tie through the shaft. Wire each level on its own, or build a modern stairwell or shaft conduit if you want grids to pool.</Strata_AncientStairwellLetterText>
 
-  <!-- Stairwell inspect strings (Bug fix: were hardcoded English) -->
+  <!-- Stairwell inspect strings -->
   <Strata_StairwellNotOpen>Level below: not yet opened</Strata_StairwellNotOpen>
   <Strata_StairwellExcavated>Level below: excavated</Strata_StairwellExcavated>
+  <Strata_StairwellNotOpenAbove>Level above: not yet opened</Strata_StairwellNotOpenAbove>
+  <Strata_StairwellRoofDeck>Level above: roof deck</Strata_StairwellRoofDeck>
   <Strata_StairwellDigHint>Select Dig down to designate a dig shaft; colonists must finish carving it before the level below opens.</Strata_StairwellDigHint>
 
   <!-- O₂ pump inspect strings (Bug fix: were hardcoded English) -->
@@ -447,7 +461,7 @@
 
   <Strata_PlaySettings_SupportOverlayTip>Strata: support overlay\nHighlights excavated cells under thick rock that are past a roof holder or shoring pillar. Cave-ins prefer those cells.</Strata_PlaySettings_SupportOverlayTip>
 
-  <!-- AZR-271 seismograph -->
+  <!-- seismograph -->
   <Strata_Seismograph_Unpowered>Seismograph offline — needs power.</Strata_Seismograph_Unpowered>
   <Strata_Seismograph_Tremor>Tremor risk: {0}</Strata_Seismograph_Tremor>
   <Strata_Seismograph_CaveIn>Cave-in risk: {0}</Strata_Seismograph_CaveIn>
@@ -466,13 +480,13 @@
   <Strata_Alert_Seismograph_Label>Seismograph warning</Strata_Alert_Seismograph_Label>
   <Strata_Alert_Seismograph_Explanation>A powered seismograph station is reading high tremor, cave-in, or infestation pressure on its floor. Check the inspect pane and shore, quiet the mine, or prepare for bugs.</Strata_Alert_Seismograph_Explanation>
 
-  <!-- AZR-272 noise infestation settings -->
+  <!-- noise infestation settings -->
   <Strata_Settings_NoiseInfestation>Noise attracts infestations</Strata_Settings_NoiseInfestation>
   <Strata_Settings_NoiseInfestationDesc>Mining and powered machinery underground build a noise meter that raises infestation chance. Sound-dampening floors/walls and thick-walled rooms reduce it. Off disables the mechanic.</Strata_Settings_NoiseInfestationDesc>
   <Strata_Settings_NoiseInfestationScale>Noise infestation strength: {0}</Strata_Settings_NoiseInfestationScale>
   <Strata_Settings_NoiseHalfLife>Noise half-life (hours quiet): {0}</Strata_Settings_NoiseHalfLife>
 
-  <!-- AZR-273 collapse trap -->
+  <!-- collapse trap -->
   <Strata_CollapseTrap_Armed>Armed — hostiles adjacent will drop the roof.</Strata_CollapseTrap_Armed>
   <Strata_CollapseTrap_Disarmed>Disarmed.</Strata_CollapseTrap_Disarmed>
   <Strata_CollapseTrap_Spent>Already triggered.</Strata_CollapseTrap_Spent>
@@ -486,7 +500,7 @@
   <Strata_CollapseTrap_NeedUnderground>Collapse traps only work underground.</Strata_CollapseTrap_NeedUnderground>
   <Strata_CollapseTrap_NeedThickRoof>Needs thick rock roof.</Strata_CollapseTrap_NeedThickRoof>
 
-  <!-- AZR-274 stack panel -->
+  <!-- stack panel -->
   <Strata_StackPanel_Title>Stack</Strata_StackPanel_Title>
   <Strata_StackPanel_Empty>No linked levels.</Strata_StackPanel_Empty>
   <Strata_StackPanel_Counts>{0} / {1}</Strata_StackPanel_Counts>
@@ -494,7 +508,7 @@
   <Strata_StackPanel_SurfaceShort>S</Strata_StackPanel_SurfaceShort>
 
 
-  <!-- AZR-267 portal enter / sealed -->
+  <!-- portal enter / sealed -->
   <Strata_Enter_GoDownstairs>Go downstairs</Strata_Enter_GoDownstairs>
   <Strata_Entering_GoDownstairs>going downstairs</Strata_Entering_GoDownstairs>
   <Strata_Enter_GoUpstairs>Go upstairs</Strata_Enter_GoUpstairs>
@@ -524,8 +538,10 @@
   <Strata_Enter_ElevatorDownToShip>Take elevator down to the ship</Strata_Enter_ElevatorDownToShip>
   <Strata_Entering_ElevatorDownToShip>taking the elevator down to the ship</Strata_Entering_ElevatorDownToShip>
   <Strata_Reason_StairwellSealed>The stairwell is sealed.</Strata_Reason_StairwellSealed>
+  <Strata_Reason_ElevatorNoPower>The elevator has no power.</Strata_Reason_ElevatorNoPower>
+  <Strata_Reason_WayUpCollapsed>The way up has collapsed.</Strata_Reason_WayUpCollapsed>
 
-  <!-- AZR-268 inspect strings -->
+  <!-- inspect strings -->
   <Strata_Inspect_OreHoistDriven>Skip: driven by the hoist on the level above</Strata_Inspect_OreHoistDriven>
   <Strata_Inspect_OreHoistLinked>Skip: linked to partner hoist on another level</Strata_Inspect_OreHoistLinked>
   <Strata_Inspect_OreHoistNeedPortal>Skip: build within {0} tiles of a stairwell or elevator</Strata_Inspect_OreHoistNeedPortal>

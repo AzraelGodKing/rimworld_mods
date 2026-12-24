@@ -95,10 +95,10 @@ namespace Strata
 
         protected override string LevelInspectState()
         {
-            string state = "Level above: not yet opened";
+            string state = "Strata_StairwellNotOpenAbove".Translate();
             if (PocketMapExists)
             {
-                state = "Level above: roof deck";
+                state = "Strata_StairwellRoofDeck".Translate();
                 if (exit != null && exit.Spawned)
                 {
                     Room above = exit.Position.GetRoom(exit.Map);

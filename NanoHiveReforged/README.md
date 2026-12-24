@@ -43,6 +43,6 @@ No local RimWorld install is needed. Both projects reference the game through Nu
 | Project | Game | Target | Output |
 |---|---|---|---|
 | `NanoHiveReforged.csproj` | 1.6 (`1.6.4871`) | `net472` | `1.6/Assemblies/` |
-| `NanoHiveReforged.1.7.csproj` | 1.7 (`1.7.4998-unstable`) | `net10.0` (needs the .NET 10 SDK) | `1.7/Assemblies/` |
+| `NanoHiveReforged.1.7.csproj` | 1.7 (`1.7.5028`) | `net10.0` (needs the .NET 10 SDK) | `1.7/Assemblies/` |
 
 Both link `Common/ModPack.cs` and `Common/ModVersionLog.cs` (no Harmony). CI builds both and runs the headless mod checks. DLLs are not in git, so rebuild both (or take the 1.7 DLL from CI) before a Workshop upload.

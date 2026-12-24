@@ -1,4 +1,3 @@
-using RimWorld;
 using Verse;
 
 namespace Strata
@@ -12,33 +11,12 @@ namespace Strata
 
         public override string EnteringString => "Strata_Entering_ElevatorUp".Translate();
 
-        public bool Powered
-        {
-            get
-            {
-                CompPowerTrader power = GetComp<CompPowerTrader>();
-                if (power == null)
-                {
-                    return true;
-                }
-                if (!power.PowerOn)
-                {
-                    return false;
-                }
-                PowerNet net = power.PowerNet;
-                if (net == null)
-                {
-                    return false;
-                }
-                return net.CurrentEnergyGainRate() >= 0f || net.CurrentStoredEnergy() > 1f;
-            }
-        }
+        public bool Powered => ElevatorPowerUtility.Powered(this);
 
         public override bool IsEnterable(out string reason)
         {
-            if (!Powered)
+            if (!ElevatorPowerUtility.IsEnterable(this, out reason))
             {
-                reason = "The elevator has no power.";
                 return false;
             }
             return base.IsEnterable(out reason);

@@ -16,7 +16,7 @@ This page lists what Nemesis 2.0.0 works with, how each integration works, and w
 | Deep Colony (`azraelgodking.DeepColony`) | Untested | Untested | Hunt epitaphs are copied to Deep Colony's Legacy letters through its public `FamilyLetterUtility.RecordNote` (no letter popup), so Deep Colony applies its own trim and save rules. Nemesis never writes Deep Colony state directly. | Without Deep Colony, epitaphs stay in the Nemesis dossier only. | Not yet |
 | Living World (`azraelgodking.livingworld`) | Untested | Untested | Registers a handler on Living World's soft event bus (`LivingWorldCompatApi.Register`, else `LivingWorldSignals.Register`) and reads ground truth (`trueKind`). **Collapse** of a hunt's faction: aggression +2 and a move within a day, or with the setting off, the hunt goes quiet for 15 days. **DecisiveVictory:** a winning hunt faction adds +0.5 aggression; a losing one delays the next move by a day. Hunt camps use the `Nemesis_HuntSite` world object def, and Living World keeps its war sites off any tile with a "Nemesis" world object. | Without Living World, nothing registers. | Not yet |
 | Azrael (`azraelgodking.Azrael`) | Untested | Untested | The hub reads `GameComponent_Nemesis.Instance`, `IsEngaged`, `FindNemesisPawn()` and `NemesisBuildInfo.BuildStamp`. For new code use `NemesisCompatApi` (below), including `LastHuntThreatTick` to space big threats around nemesis raids. | Without Azrael, nothing changes. | Not yet |
-| Rimesis, Back For Vengeance | Untested | Untested | A pawn carrying a Rimesis or BFV hediff is never made a nemesis, so two antagonist mods never claim the same pawn. `NemesisCompatApi.WouldClaim` and `ShouldReportMissingToRimesis` are there for them. The Rimesis leader-raid handoff (AZR-60) waits on a public Rimesis hook. | No markers found means no exclusion. | Not yet |
+| Rimesis, Back For Vengeance | Untested | Untested | A pawn carrying a Rimesis or BFV hediff is never made a nemesis, so two antagonist mods never claim the same pawn. `NemesisCompatApi.ShouldReportMissingToRimesis` and `IsNemesisPawn` are there for them. The Rimesis leader-raid handoff waits on a public Rimesis hook. | No markers found means no exclusion. | Not yet |
 
 ## DLCs
 
@@ -32,7 +32,7 @@ This page lists what Nemesis 2.0.0 works with, how each integration works, and w
 
 | Mod | 1.6 | 1.7 | Integration point | Fail-open behaviour | Last tested |
 |---|---|---|---|---|---|
-| Harmony (`brrainz.harmony`) | Required | Required | Each patch class is applied on its own (`SafePatchAll`). All `Pawn.Kill` hooks are one prefix and one postfix. Patches bind game arguments by position, checked against the 1.6.4871 and 1.7.4998 reference assemblies. | A failed patch logs an error and only its feature stops. | Not yet |
+| Harmony (`brrainz.harmony`) | Required | Required | Each patch class is applied on its own (`SafePatchAll`). All `Pawn.Kill` hooks are one prefix and one postfix. Patches bind game arguments by position, checked against the 1.6.4871 and 1.7.5028 reference assemblies. | A failed patch logs an error and only its feature stops. | Not yet |
 | Vanilla Factions Expanded - Pirates (`OskarPotocki.VFE.Pirates`) | Untested | Untested | A level 5+ Destroyer or Survivor captain brings one warcasket (any humanlike pawn kind with "Warcasket" in its defName, preferring their own faction's). | Without VFE Pirates, no warcasket. | Not yet |
 | Giddy-Up | Untested | Untested | Mount escorts are plain faction animals that fight beside the captain; with Giddy-Up they are better mounts. | Without it, the animal still fights. | Not yet |
 
@@ -58,4 +58,4 @@ Presets in the settings: **Relentless**, **Default** and **Slow-burn**. A new hu
 
 ## For modders
 
-`Nemesis.NemesisCompatApi` (`ApiVersion` 2) is the supported surface. Resolve it by name, check `ApiVersion >= 2`, and bind delegates once. Members: `HasActiveHunt`, `EngagedHuntCount`, `ActiveNemesisPawn`, `EngagedNemesisPawns()`, `IsNemesisPawn(Pawn)`, `WouldClaim(Pawn)`, `ShouldReportMissingToRimesis(Pawn)`, `LastHuntThreatTick`, `ClearAllHunts()`.
+`Nemesis.NemesisCompatApi` (`ApiVersion` 2) is the supported surface. Resolve it by name, check `ApiVersion >= 2`, and bind delegates once. Members: `HasActiveHunt`, `EngagedHuntCount`, `ActiveNemesisPawn`, `EngagedNemesisPawns()`, `IsNemesisPawn(Pawn)`, `ShouldReportMissingToRimesis(Pawn)`, `LastHuntThreatTick`, `ClearAllHunts()`.

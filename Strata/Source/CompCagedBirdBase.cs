@@ -50,7 +50,7 @@ namespace Strata
 
         protected virtual string EmptyInspectExtra()
         {
-            return $"Empty — assign a nearby {OccupantNoun}.";
+            return "Strata_Cage_EmptyInspect".Translate(OccupantNoun);
         }
 
         protected virtual string OccupiedInspectExtra()
