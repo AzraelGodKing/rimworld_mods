@@ -5,6 +5,7 @@ Detailed notes for Deep Colony only.
 ## [Unreleased]
 
 - **Cleanup** — the mood-memory helper copied into four family utilities (estate, family beats, family life, family echo) is one `FamilyThoughts.Gain`. The faction lookup copied into the envoy, Living World and player-command code is one `FactionEnvoyUtility.FindFaction`. The 13 null-collection guards repeated in `ExposeData` and `FinalizeInit` are one `EnsureCollections`. Unused Harmony parameters dropped from seven patches (Harmony binds by name, so the patches are unchanged). The update letter's "full notes" link points at `docs/changelogs/deep-colony.md`. No gameplay or save change.
+- **Cleanup** — Living World goodwill consumer registers through `LivingWorldCompatApi.Register` instead of `LivingWorldSignals.Register`. Event fields are still the frozen `WorldEvent` names. No gameplay or save change.
 
 ## [2.0.2]
 

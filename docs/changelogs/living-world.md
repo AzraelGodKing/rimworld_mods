@@ -4,6 +4,7 @@
 
 - **Cleanup** — `Skirmish` no longer takes a pair it never read, the one-line `SettlementCount` forwarder is gone, and sibling ticket codes are out of the `StableHookKinds` comment. The update letter's "full notes" link points at `docs/changelogs/living-world.md`. No gameplay change.
 - **Cleanup** — empty `LivingWorldDebug` static constructor gone (`[DebugAction]` does not need `[StaticConstructorOnStartup]`).
+- **Docs** — Homesteader HS1 flavor is live (registers through `LivingWorldCompatApi.Register`). Deep Colony's goodwill consumer uses the same API. `LivingWorldSignals` stays the internal bus.
 
 ## [1.0.1]
 
