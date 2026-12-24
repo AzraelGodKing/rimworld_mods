@@ -13,7 +13,7 @@
     <tendable>false</tendable>
     <initialSeverity>1</initialSeverity>
     <maxSeverity>8</maxSeverity>
-    <!-- Nemesis aura (AZR-536): a red glow behind the body, larger and brighter with each
+    <!-- Nemesis aura: a red glow behind the body, larger and brighter with each
          level. The worker scales it by severity and hides it when the setting is off. -->
     <renderNodeProperties>
       <li>
