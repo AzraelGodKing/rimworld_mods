@@ -32,7 +32,7 @@ This page lists what Nemesis 2.0.0 works with, how each integration works, and w
 
 | Mod | 1.6 | 1.7 | Integration point | Fail-open behaviour | Last tested |
 |---|---|---|---|---|---|
-| Harmony (`brrainz.harmony`) | Required | Required | Each patch class is applied on its own (`SafePatchAll`). All `Pawn.Kill` hooks are one prefix and one postfix. Patches bind game arguments by position, checked against the 1.6.4871 and 1.7.4998 reference assemblies. | A failed patch logs an error and only its feature stops. | Not yet |
+| Harmony (`brrainz.harmony`) | Required | Required | Each patch class is applied on its own (`SafePatchAll`). All `Pawn.Kill` hooks are one prefix and one postfix. Patches bind game arguments by position, checked against the 1.6.4871 and 1.7.5028 reference assemblies. | A failed patch logs an error and only its feature stops. | Not yet |
 | Vanilla Factions Expanded - Pirates (`OskarPotocki.VFE.Pirates`) | Untested | Untested | A level 5+ Destroyer or Survivor captain brings one warcasket (any humanlike pawn kind with "Warcasket" in its defName, preferring their own faction's). | Without VFE Pirates, no warcasket. | Not yet |
 | Giddy-Up | Untested | Untested | Mount escorts are plain faction animals that fight beside the captain; with Giddy-Up they are better mounts. | Without it, the animal still fights. | Not yet |
 
