@@ -1,0 +1,122 @@
+{
+  "lastFetched": "2026-12-26T11:57:19.193Z",
+  "mods": {
+    "homesteader": {
+      "name": "Homesteader",
+      "publishedFileId": "3759238501",
+      "title": "Homesteader",
+      "subscriptions": 528,
+      "favorited": 99,
+      "views": 5638,
+      "lifetime_subscriptions": 886,
+      "lifetime_favorited": 111,
+      "nexus_downloads": 594,
+      "nexus_endorsements": 7
+    },
+    "stormproof": {
+      "name": "Stormproof",
+      "publishedFileId": "3760021127",
+      "title": "Stormproof",
+      "subscriptions": 466,
+      "favorited": 63,
+      "views": 2329,
+      "lifetime_subscriptions": 734,
+      "lifetime_favorited": 75,
+      "nexus_downloads": 426,
+      "nexus_endorsements": 10
+    },
+    "strata": {
+      "name": "Strata",
+      "publishedFileId": "3762844292",
+      "title": "Strata",
+      "subscriptions": 2914,
+      "favorited": 645,
+      "views": 17736,
+      "lifetime_subscriptions": 4803,
+      "lifetime_favorited": 723,
+      "nexus_downloads": 517,
+      "nexus_endorsements": 3
+    },
+    "nemesis": {
+      "name": "Nemesis",
+      "publishedFileId": "3773562126",
+      "title": "Nemesis",
+      "subscriptions": 366,
+      "favorited": 71,
+      "views": 3262,
+      "lifetime_subscriptions": 627,
+      "lifetime_favorited": 86,
+      "nexus_downloads": 135,
+      "nexus_endorsements": 1
+    },
+    "deep-colony": {
+      "name": "Deep Colony",
+      "publishedFileId": "3773568314",
+      "title": "Deep Colony",
+      "subscriptions": 354,
+      "favorited": 111,
+      "views": 3991,
+      "lifetime_subscriptions": 593,
+      "lifetime_favorited": 122,
+      "nexus_downloads": 491,
+      "nexus_endorsements": 7
+    },
+    "date-night": {
+      "name": "Date Night",
+      "publishedFileId": "3774158903",
+      "title": "Date Night",
+      "subscriptions": 619,
+      "favorited": 91,
+      "views": 3086,
+      "lifetime_subscriptions": 877,
+      "lifetime_favorited": 101,
+      "nexus_downloads": 227,
+      "nexus_endorsements": 5
+    },
+    "niceties": {
+      "name": "Niceties",
+      "publishedFileId": "3794727164",
+      "title": "Niceties",
+      "subscriptions": 80,
+      "favorited": 23,
+      "views": 1248,
+      "lifetime_subscriptions": 136,
+      "lifetime_favorited": 25,
+      "nexus_downloads": 71,
+      "nexus_endorsements": 0
+    },
+    "nanohive-reforged": {
+      "name": "NanoHive Reforged",
+      "publishedFileId": "3688108379",
+      "title": "NanoHive Reforged",
+      "subscriptions": 36,
+      "favorited": 5,
+      "views": 194,
+      "lifetime_subscriptions": 49,
+      "lifetime_favorited": 5,
+      "nexus_downloads": 0,
+      "nexus_endorsements": 0
+    },
+    "wave-survival-reforged": {
+      "name": "Wave Survival Reforged",
+      "publishedFileId": "3821001515",
+      "title": "Wave Survival Reforged",
+      "subscriptions": 57,
+      "favorited": 12,
+      "views": 485,
+      "lifetime_subscriptions": 98,
+      "lifetime_favorited": 13,
+      "nexus_downloads": 0,
+      "nexus_endorsements": 0
+    }
+  },
+  "site_total": {
+    "subscriptions": 5420,
+    "favorited": 1120,
+    "views": 37969,
+    "lifetime_subscriptions": 8803,
+    "lifetime_favorited": 1261,
+    "nexus_downloads": 2461,
+    "nexus_endorsements": 33
+  }
+}
