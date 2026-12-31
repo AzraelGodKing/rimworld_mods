@@ -63,18 +63,18 @@ namespace Azrael
 
         internal const string AzraelPackageId = "azraelgodking.Azrael";
 
-        // Series versions this Azrael build was tested with (the 2026-11 release wave). An older
-        // sister build gets a hub warning so mixed waves are spotted before a bug report.
+        // Series versions this Azrael build was tested with (current shipped About.xml).
+        // An older sister build gets a hub warning so mixed waves are spotted before a bug report.
         private static readonly Dictionary<string, string> TestedWith = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            { "AzraelGodKing.Homesteader", "2.0.0" },
-            { "AzraelGodKing.Strata", "4.0.0" },
-            { "AzraelGodKing.Stormproof", "2.0.0" },
-            { "AzraelGodKing.Nemesis", "2.0.0" },
-            { "azraelgodking.DeepColony", "2.0.0" },
-            { "azraelgodking.livingworld", "1.0.0" },
-            { "azraelgodking.DateNight", "2.0.0" },
-            { "AzraelGodKing.Niceties", "2.0.0" },
+            { "AzraelGodKing.Homesteader", "2.1.0" },
+            { "AzraelGodKing.Strata", "5.1.1" },
+            { "AzraelGodKing.Stormproof", "2.0.2" },
+            { "AzraelGodKing.Nemesis", "2.0.2" },
+            { "azraelgodking.DeepColony", "2.0.2" },
+            { "azraelgodking.livingworld", "1.0.2" },
+            { "azraelgodking.DateNight", "2.0.2" },
+            { "AzraelGodKing.Niceties", "2.0.2" },
         };
 
         internal static readonly SeriesMod[] Series =

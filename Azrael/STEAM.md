@@ -14,12 +14,12 @@ Thin series showcase:
 2. **Azrael storyteller** — **owned by Homesteader**. This package only injects the teller when Homesteader is absent (`PatchOperationFindMod` nomatch), so Homesteader + Azrael together never double-define `Azrael`.
 3. **Series hub** — Mod Options → Azrael. Loaded series mods + versions, live bridges, named conflicts. Copy report when asking for help.
 
-## Release checklist (1.0.0, first release)
+## Release checklist (1.0.1)
 
 Build and package:
 - [ ] Rebuild both DLLs right before uploading: `dotnet build Azrael/Source/Azrael.csproj -c Release` (1.6) and take the 1.7 DLL from CI (`Azrael/Source/Azrael.1.7.csproj` needs the .NET 10 SDK). `Assemblies/*.dll` are not in git, so an old local DLL ships if you skip this.
 - [ ] Workshop folder has `1.6/Assemblies/Azrael.dll`, `1.7/Assemblies/Azrael.dll` and `LoadFolders.xml`.
-- [ ] Player.log on each game version: `[Azrael] v1.0.0 loaded from ...; series-release-v1`.
+- [ ] Player.log on each game version: `[Azrael] v1.0.1 loaded from ...; series-cleanup-v1`.
 
 In game (full list: in-game test list in the project files):
 - [ ] Homesteader alone → Azrael appears in the storyteller list.
