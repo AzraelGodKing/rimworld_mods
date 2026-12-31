@@ -28,7 +28,7 @@ namespace Strata
             AzraelCommon.UpdateNews.TrySend(
                 ref lastAnnouncedVersion,
                 "AzraelGodKing.Strata",
-                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/site/src/data/changelogs/strata.md",
+                "https://github.com/AzraelGodKing/rimworld_mods/blob/main/docs/changelogs/strata.md",
                 "Strata_UpdateLetterLabel",
                 "Strata_UpdateLetterFallback",
                 "Strata_UpdateLetterFooter");

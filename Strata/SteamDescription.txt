@@ -1,6 +1,5 @@
 My Discord: https://discord.gg/Vwh2y7qMXv
-Site (no Discord): https://azraelgodking.github.io/rimworld_mods/strata.html
-Roadmap: https://azraelgodking.github.io/rimworld_mods/strata-roadmap.html
+Site (no Discord): https://www.azraelsmods.com/rimworld/strata
 Issues: https://github.com/AzraelGodKing/rimworld_mods/issues
 
 [h1]Strata[/h1]
