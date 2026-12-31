@@ -41,7 +41,6 @@ namespace Nemesis
             Map? home = SoftCompat.PreferHarassmentMap(map ?? Find.AnyPlayerHomeMap);
             if (roll == 0)
             {
-                // A real lead: a camp where the nemesis waits.
                 if (NemesisHuntSites.TryCreateCamp(data, real: true, home))
                     message = "Nemesis_Intel_Camp".Translate(data.lastKnownTileLabel ?? "—", cost);
                 else
@@ -65,7 +64,6 @@ namespace Nemesis
             }
             else if (NemesisHuntSites.TryCreateCamp(data, real: false, home))
             {
-                // A false lead looks exactly like a real one until a caravan gets there.
                 message = "Nemesis_Intel_Camp".Translate(data.lastKnownTileLabel ?? "—", cost);
             }
             else
