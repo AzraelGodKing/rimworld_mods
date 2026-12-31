@@ -6,6 +6,7 @@ Detailed notes for **NanoHive Reforged** only.
 
 - **Cleanup** — ticket id stripped from a comment.
 - **Cleanup** — dropped the narrating comment on `DoSettingsWindowContents`.
+- **Docs** — Full notes URL is azraelsmods.com.
 
 ## [2.0.1]
 

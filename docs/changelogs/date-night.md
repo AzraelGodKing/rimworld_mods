@@ -6,6 +6,7 @@ Detailed notes for **Date Night** only.
 
 - **Cleanup** — leaving the Lovin and Date slots on the same hour closes the shared date window once instead of twice (the second call did nothing). The destroyed-venue thought reads its DefOf field directly; the extra by-name lookup could never find anything the DefOf had not. Ticket ids stripped from comments. The update letter's "full notes" link points at `docs/changelogs/date-night.md`. No gameplay change.
 - **Cleanup** — empty `DateNightDebug` static constructor gone (`[DebugAction]` does not need `[StaticConstructorOnStartup]`). `Patch_MarriageProposal_Weight` now lives in `HarmonyPatches.cs`. Dropped narrating comments on settings and fleck defs.
+- **Docs** — Full notes URL is azraelsmods.com. COMPATIBILITY header is 2.0.2; Deep Colony row now says the breakup API exists but Deep Colony does not call it yet.
 
 ## [2.0.1]
 

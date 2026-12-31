@@ -2,6 +2,10 @@
 
 Detailed notes for **Stormproof** only.
 
+## [Unreleased]
+
+- **Docs** — Full notes URL is azraelsmods.com.
+
 ## [2.0.2]
 
 Player-facing version **2.0.2** (`About.xml` `modVersion`). Stamp `stormproof2-cleanup`. No save-format change.
