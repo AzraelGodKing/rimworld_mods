@@ -199,7 +199,10 @@ namespace Strata
                 {
                     break;
                 }
-                if (!raider.CanReach(firstStep, PathEndMode.Touch, Danger.Deadly))
+                // Big animals can't take stairs (StrataRamps); leave them with
+                // their lord instead of detaching them for a trip that fails.
+                if (!raider.CanReach(firstStep, PathEndMode.Touch, Danger.Deadly)
+                    || StrataRamps.TooBigFor(firstStep, raider))
                 {
                     continue;
                 }

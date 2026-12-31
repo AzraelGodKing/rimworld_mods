@@ -78,6 +78,9 @@
   <Strata_Settings_JoyRelayDesc>娱乐不足的殖民者前往有餐饮娱乐或娱乐建筑的其他楼层。</Strata_Settings_JoyRelayDesc>
   <Strata_Settings_CaravanPull>商队从下层取货</Strata_Settings_CaravanPull>
   <Strata_Settings_CaravanPullDesc>在地表组建商队时，殖民者会从相连地下楼层往上搬运高价值货物。</Strata_Settings_CaravanPullDesc>
+  <Strata_Settings_LargeAnimalsNeedRamps>大型动物需要坡道</Strata_Settings_LargeAnimalsNeedRamps>
+  <Strata_Settings_LargeAnimalsNeedRampsDesc>体型超过上限的动物不能使用楼梯或电梯，只能走坡道。没有坡道的楼层仍允许它们向地表方向返回，不会被困住。</Strata_Settings_LargeAnimalsNeedRampsDesc>
+  <Strata_Settings_RampBodySize>体型超过此值只能走坡道：{0}</Strata_Settings_RampBodySize>
   <Strata_Settings_CrossLevelRituals>跨层仪式</Strata_Settings_CrossLevelRituals>
   <Strata_Settings_CrossLevelRitualsDesc>仪式菜单列出所有相连楼层的殖民者；在别处的人会走到仪式地点并在抵达后加入。</Strata_Settings_CrossLevelRitualsDesc>
   <Strata_Settings_CrossLevelCaravans>跨层商队</Strata_Settings_CrossLevelCaravans>
@@ -503,6 +506,11 @@
   <Strata_Entering_GoDownstairs>正在下楼</Strata_Entering_GoDownstairs>
   <Strata_Enter_GoUpstairs>上楼</Strata_Enter_GoUpstairs>
   <Strata_Entering_GoUpstairs>正在上楼</Strata_Entering_GoUpstairs>
+  <Strata_Enter_RampDown>沿坡道下行</Strata_Enter_RampDown>
+  <Strata_Entering_RampDown>正在沿坡道下行</Strata_Entering_RampDown>
+  <Strata_Enter_RampUp>沿坡道上行</Strata_Enter_RampUp>
+  <Strata_Entering_RampUp>正在沿坡道上行</Strata_Entering_RampUp>
+  <Strata_Ramp_TooBigForStairs>体型太大无法走楼梯，需要坡道</Strata_Ramp_TooBigForStairs>
   <Strata_Enter_ElevatorDown>乘电梯下行</Strata_Enter_ElevatorDown>
   <Strata_Entering_ElevatorDown>正在乘电梯下行</Strata_Entering_ElevatorDown>
   <Strata_Enter_ElevatorUp>乘电梯上行</Strata_Enter_ElevatorUp>

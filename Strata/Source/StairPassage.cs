@@ -61,13 +61,18 @@ namespace Strata
     public static class StairPassage
     {
         // Whether this pawn must not step into the portal from its side.
-        // Raiders, visitors and anyone in a mental state ignore it, the way
-        // they ignore a forbidden door.
+        // Raiders, visitors and anyone in a mental state ignore the switch, the
+        // way they ignore a forbidden door. An animal too big for stairs is
+        // kept out whoever owns it (see StrataRamps).
         public static bool ClosedTo(Thing portal, Pawn pawn)
         {
             if (portal == null || pawn == null)
             {
                 return false;
+            }
+            if (StrataRamps.TooBigFor(portal, pawn))
+            {
+                return true;
             }
             CompStairPassage comp = portal.TryGetComp<CompStairPassage>();
             if (comp == null || !comp.ClosedToColony)
@@ -121,11 +126,15 @@ namespace Strata
             {
                 return;
             }
-            if (StairPassage.ClosedTo(clickedThing, context.FirstSelectedPawn))
+            Pawn pawn = context.FirstSelectedPawn;
+            if (StairPassage.ClosedTo(clickedThing, pawn))
             {
+                string reason = StrataRamps.TooBigFor(clickedThing, pawn)
+                    ? "Strata_Ramp_TooBigForStairs".Translate()
+                    : "Strata_StairPassage_Closed".Translate();
                 __result = new FloatMenuOption(
                     ((clickedThing as MapPortal)?.EnterString ?? clickedThing.LabelCap.ToString())
-                        + ": " + "Strata_StairPassage_Closed".Translate(),
+                        + ": " + reason,
                     null);
             }
         }

@@ -64,6 +64,8 @@ namespace Strata
         public bool crossLevelGatheringsEnabled = true;
         public bool crossLevelRefuelEnabled = true;
         public bool crossLevelCaravansEnabled = true;
+        public bool largeAnimalsNeedRamps = true;
+        public float rampBodySizeLimit = 2f;
         public bool mergedAbandonWarning = true;
         public bool showLinkedColonistsInWorkScheduleTabs = true;
         public bool nativeCavernLayoutEnabled = true;
@@ -181,6 +183,8 @@ namespace Strata
             Scribe_Values.Look(ref crossLevelGatheringsEnabled, "crossLevelGatheringsEnabled", defaultValue: true);
             Scribe_Values.Look(ref crossLevelRefuelEnabled, "crossLevelRefuelEnabled", defaultValue: true);
             Scribe_Values.Look(ref crossLevelCaravansEnabled, "crossLevelCaravansEnabled", defaultValue: true);
+            Scribe_Values.Look(ref largeAnimalsNeedRamps, "largeAnimalsNeedRamps", defaultValue: true);
+            Scribe_Values.Look(ref rampBodySizeLimit, "rampBodySizeLimit", 2f);
             Scribe_Values.Look(ref mergedAbandonWarning, "mergedAbandonWarning", defaultValue: true);
             Scribe_Values.Look(ref showLinkedColonistsInWorkScheduleTabs, "showLinkedColonistsInWorkScheduleTabs", defaultValue: true);
             Scribe_Values.Look(ref nativeCavernLayoutEnabled, "nativeCavernLayoutEnabled", defaultValue: true);
@@ -622,6 +626,13 @@ namespace Strata
             Check(listing, "Strata_Settings_JoyRelay", ref Settings.joyRelayEnabled, "Strata_Settings_JoyRelayDesc");
             Check(listing, "Strata_Settings_GenericScan", ref Settings.genericCrossFloorScan, "Strata_Settings_GenericScanDesc");
             Check(listing, "Strata_Settings_CaravanPull", ref Settings.caravanPullEnabled, "Strata_Settings_CaravanPullDesc");
+            Check(listing, "Strata_Settings_LargeAnimalsNeedRamps", ref Settings.largeAnimalsNeedRamps, "Strata_Settings_LargeAnimalsNeedRampsDesc");
+            if (Settings.largeAnimalsNeedRamps)
+            {
+                Settings.rampBodySizeLimit = Mathf.Round(Slider(listing,
+                    "Strata_Settings_RampBodySize".Translate(Settings.rampBodySizeLimit.ToString("0.0")),
+                    Settings.rampBodySizeLimit, 0.5f, 5f) * 10f) / 10f;
+            }
             Check(listing, "Strata_Settings_CrossLevelRituals", ref Settings.crossLevelRitualsEnabled, "Strata_Settings_CrossLevelRitualsDesc");
             Check(listing, "Strata_Settings_CrossLevelGatherings", ref Settings.crossLevelGatheringsEnabled, "Strata_Settings_CrossLevelGatheringsDesc");
             Check(listing, "Strata_Settings_CrossLevelRefuel", ref Settings.crossLevelRefuelEnabled, "Strata_Settings_CrossLevelRefuelDesc");

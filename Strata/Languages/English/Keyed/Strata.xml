@@ -78,6 +78,9 @@
   <Strata_Settings_JoyRelayDesc>Recreation-starved colonists walk to another level with food joy or recreation buildings.</Strata_Settings_JoyRelayDesc>
   <Strata_Settings_CaravanPull>Caravan pull from below</Strata_Settings_CaravanPull>
   <Strata_Settings_CaravanPullDesc>While forming a caravan on the surface, colonists haul high-value goods up from linked underground levels.</Strata_Settings_CaravanPullDesc>
+  <Strata_Settings_LargeAnimalsNeedRamps>Large animals need ramps</Strata_Settings_LargeAnimalsNeedRamps>
+  <Strata_Settings_LargeAnimalsNeedRampsDesc>Animals bigger than the size limit can't use stairwells or elevators, only ramps. A floor with no ramp still lets them climb back toward the surface, so nobody gets stranded.</Strata_Settings_LargeAnimalsNeedRampsDesc>
+  <Strata_Settings_RampBodySize>Ramp-only above body size: {0}</Strata_Settings_RampBodySize>
   <Strata_Settings_CrossLevelRituals>Cross-level rituals</Strata_Settings_CrossLevelRituals>
   <Strata_Settings_CrossLevelRitualsDesc>The ritual menu lists colonists from every linked level; those elsewhere walk to the ritual and join when they arrive.</Strata_Settings_CrossLevelRitualsDesc>
   <Strata_Settings_CrossLevelGatherings>Cross-level gatherings</Strata_Settings_CrossLevelGatherings>
@@ -513,6 +516,11 @@
   <Strata_Entering_GoDownstairs>going downstairs</Strata_Entering_GoDownstairs>
   <Strata_Enter_GoUpstairs>Go upstairs</Strata_Enter_GoUpstairs>
   <Strata_Entering_GoUpstairs>going upstairs</Strata_Entering_GoUpstairs>
+  <Strata_Enter_RampDown>Walk down the ramp</Strata_Enter_RampDown>
+  <Strata_Entering_RampDown>walking down the ramp</Strata_Entering_RampDown>
+  <Strata_Enter_RampUp>Walk up the ramp</Strata_Enter_RampUp>
+  <Strata_Entering_RampUp>walking up the ramp</Strata_Entering_RampUp>
+  <Strata_Ramp_TooBigForStairs>Too big for stairs, needs a ramp</Strata_Ramp_TooBigForStairs>
   <Strata_Enter_ElevatorDown>Take elevator down</Strata_Enter_ElevatorDown>
   <Strata_Entering_ElevatorDown>taking the elevator down</Strata_Entering_ElevatorDown>
   <Strata_Enter_ElevatorUp>Take elevator up</Strata_Enter_ElevatorUp>

@@ -39,7 +39,7 @@ namespace Strata
                 {
                     continue;
                 }
-                if (!portal.IsEnterable(out _))
+                if (!portal.IsEnterable(out _) || StrataRamps.TooBigFor(portal, pawn))
                 {
                     continue;
                 }
