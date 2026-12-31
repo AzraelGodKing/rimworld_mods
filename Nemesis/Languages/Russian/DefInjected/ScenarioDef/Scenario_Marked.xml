@@ -3,9 +3,11 @@
   <Nemesis_Marked.label>Меченые</Nemesis_Marked.label>
   <Nemesis_Marked.description>Трое выживших поднимают колонию, зная, что где-то снаружи у кого-то есть на них имя. Ждите насмешек, ложных следов и охотника, который крепнет после каждого побега.\n\nБлокирует рассказчика Azrael, если также загружен Homesteader.</Nemesis_Marked.description>
   <Nemesis_Marked.scenario.summary>Трое колонистов под личным антагонистом. Azrael при наличии Homesteader.</Nemesis_Marked.scenario.summary>
-  <Nemesis_Marked.scenario.parts.4.text>Вы больше не анонимны.
+  <!-- List items are addressed by their ScenPartDef handle, so the optional
+       Odyssey and Homesteader parts before it can't shift the index. -->
+  <Nemesis_Marked.scenario.parts.GameStartDialog.text>Вы больше не анонимны.
 
 Где-то за ободом именованный враг учит ваши привычки. Он будет зондировать. Он будет бежать. Он вернётся жёстче.
 
-Постройте колонию, способную пережить кровную обиду.</Nemesis_Marked.scenario.parts.4.text>
+Постройте колонию, способную пережить кровную обиду.</Nemesis_Marked.scenario.parts.GameStartDialog.text>
 </LanguageData>
