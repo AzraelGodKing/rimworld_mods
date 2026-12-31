@@ -83,7 +83,7 @@
         <writeTimeLeftToSpawn>true</writeTimeLeftToSpawn>
         <showMessageIfOwned>false</showMessageIfOwned>
         <saveKeysPrefix>rainwater</saveKeysPrefix>
-        <!-- Twice as fast in a downpour, stops in a drought (AZR-576). -->
+        <!-- Twice as fast in a downpour, stops in a drought. -->
         <rainBoost>1.5</rainBoost>
         <pauseInDrought>true</pauseInDrought>
       </li>
@@ -244,7 +244,7 @@
     <fillPercent>0.25</fillPercent>
     <rotatable>false</rotatable>
     <size>(1,1)</size>
-    <!-- Rare: the spawner is the only ticking comp (AZR-561). -->
+    <!-- Rare: the spawner is the only ticking comp. -->
     <tickerType>Rare</tickerType>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>

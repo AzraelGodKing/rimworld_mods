@@ -10,7 +10,7 @@ using Verse;
 namespace Homesteader
 {
     /// <summary>
-    /// The two private game fields Homesteader reads (AZR-543, AZR-695). Each is
+    /// The two private game fields Homesteader reads. Each is
     /// probed once at startup: a renamed field logs one clear message and the
     /// feature that needs it falls back, instead of silently doing nothing.
     /// RimWorld 1.7 (.NET 10) binds with [UnsafeAccessor]; 1.6 uses Harmony

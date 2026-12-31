@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Maypole festival (HS-A01, AZR-581). Loaded only with Ideology (LoadFolders.xml).
+  <!-- Maypole festival. Loaded only with Ideology (LoadFolders.xml).
        Without Ideology the yearly harvest festival letter, trader pull and feast still run. -->
 
   <RitualObligationTargetFilterDef>

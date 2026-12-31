@@ -160,7 +160,7 @@ namespace Homesteader
     }
 
     /// <summary>
-    /// Snapshot before PlantCollected destroys or resets the plant (AZR-526).
+    /// Snapshot before PlantCollected destroys or resets the plant.
     /// Harvest that despawns the plant leaves Map null / Growth reset in the postfix.
     /// </summary>
     public struct LandraceHarvestState
@@ -224,7 +224,7 @@ namespace Homesteader
     }
 
     /// <summary>
-    /// Landrace yield bonus and maple sap season in one postfix (AZR-561). Plants
+    /// Landrace yield bonus and maple sap season in one postfix. Plants
     /// with neither comp leave on the def flag check.
     /// </summary>
     [HarmonyPatch(typeof(Plant), nameof(Plant.YieldNow))]

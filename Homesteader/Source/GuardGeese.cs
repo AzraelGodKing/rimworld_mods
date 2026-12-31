@@ -7,7 +7,7 @@ using Verse.AI.Group;
 namespace Homesteader
 {
     /// <summary>
-    /// Guard geese (HS-A05, AZR-736). Tame geese, and goose nests while the colony keeps
+    /// Guard geese. Tame geese, and goose nests while the colony keeps
     /// a goose, honk when hostiles come near: one message per raid. Runs from the map
     /// tick only and uses no randomness, so Multiplayer clients agree on every alert.
     /// </summary>

@@ -8,8 +8,8 @@ using Verse;
 namespace Homesteader
 {
     /// <summary>
-    /// Every UI action that changes the game goes through one of these methods
-    /// (AZR-527). Multiplayer, when present, runs them on all clients; without it
+    /// Every UI action that changes the game goes through one of these methods.
+    /// Multiplayer, when present, runs them on all clients; without it
     /// they are plain calls. Parameters are only types Multiplayer can sync.
     /// </summary>
     public static class HomesteaderSync

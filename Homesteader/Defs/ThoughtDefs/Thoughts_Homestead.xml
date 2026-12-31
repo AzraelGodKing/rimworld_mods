@@ -106,7 +106,7 @@
     </stages>
   </ThoughtDef>
 
-  <!-- Situational: distinct preserves in this map's cellars and pantries (AZR-576). -->
+  <!-- Situational: distinct preserves in this map's cellars and pantries. -->
   <ThoughtDef>
     <defName>Homesteader_WellStockedLarder</defName>
     <workerClass>Homesteader.ThoughtWorker_WellStockedLarder</workerClass>

@@ -3,7 +3,7 @@ using RimWorld;
 
 namespace Homesteader
 {
-    /// <summary>Homesteader defs read on hot paths, bound once at startup (AZR-561).</summary>
+    /// <summary>Homesteader defs read on hot paths, bound once at startup.</summary>
     [DefOf]
     public static class HomesteaderDefOf
     {

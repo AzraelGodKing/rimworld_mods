@@ -48,7 +48,7 @@ namespace Homesteader
                 return false;
             }
 
-            // Silent lookup like every other def here (AZR-694): no dome, the rest still runs.
+            // Silent lookup like every other def here: no dome, the rest still runs.
             GameConditionDef? domeDef = DefDatabase<GameConditionDef>.GetNamedSilentFail("Homesteader_KatsHeatDome");
             if (domeDef != null)
             {
@@ -100,7 +100,7 @@ namespace Homesteader
 
         /// <summary>
         /// Take silver for Super Chat. Prefer orbital-trade launchables; fall back
-        /// to any map silver (stockpiles) so beacon-less colonies still pay (AZR-528).
+        /// to any map silver (stockpiles) so beacon-less colonies still pay.
         /// </summary>
         private static int TryTakeSilver(Map map, int amount)
         {
@@ -227,7 +227,7 @@ namespace Homesteader
                 forcedXenotype: xenotype);
 
             // A third-party race or xenotype can make generation throw. Kats then
-            // stays unspawned and the letter says she failed to appear (AZR-681).
+            // stays unspawned and the letter says she failed to appear.
             Pawn kats;
             try
             {

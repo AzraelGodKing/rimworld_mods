@@ -7,8 +7,8 @@ using Verse;
 namespace Homesteader
 {
     /// <summary>
-    /// Heat haze for the Kats heat dome and moving water in the stone fountain
-    /// (AZR-577). Drawn per frame for the map on screen and never ticks or uses
+    /// Heat haze for the Kats heat dome and moving water in the stone fountain.
+    /// Drawn per frame for the map on screen and never ticks or uses
     /// Rand, so Multiplayer is unaffected. Vanilla shaders only, so the same code
     /// runs on 1.6 and 1.7. Both effects turn off with the "Show effects" setting.
     /// </summary>
@@ -133,7 +133,7 @@ namespace Homesteader
         }
     }
 
-    /// <summary>Animated water on a fountain while it has water (AZR-577). Reusable by a waterwheel.</summary>
+    /// <summary>Animated water on a fountain while it has water. Reusable by a waterwheel.</summary>
     public class CompProperties_FountainWater : CompProperties
     {
         /// <summary>Widest ring, in cells.</summary>

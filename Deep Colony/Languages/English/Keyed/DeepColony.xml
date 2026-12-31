@@ -409,7 +409,6 @@
   <DC_TouchTier_FineWithTouch>fine with touch</DC_TouchTier_FineWithTouch>
   <DC_TouchTier_Intimate>intimate</DC_TouchTier_Intimate>
 
-  <!-- AZR-72 trauma triggers -->
   <DC_InspectKnownTriggers>Sets off: {0}</DC_InspectKnownTriggers>
   <DC_Trigger_Combat>combat</DC_Trigger_Combat>
   <DC_Trigger_Fire>fire</DC_Trigger_Fire>
@@ -419,11 +418,9 @@
   <DC_Trigger_Insects>insects</DC_Trigger_Insects>
   <DC_Trigger_Betrayal>betrayal</DC_Trigger_Betrayal>
 
-  <!-- AZR-65 Quiet Hours -->
   <DC_InspectNoisyBedroom>Noisy bedroom ({0}%) — rest will suffer</DC_InspectNoisyBedroom>
   <DC_InspectNoisySleep>Can't rest through the noise ({0}%)</DC_InspectNoisySleep>
 
-  <!-- AZR-71 chronicle -->
   <DC_ChronicleExport>Export chronicle</DC_ChronicleExport>
   <DC_ChronicleFounder>Founder name: {0}</DC_ChronicleFounder>
   <DC_ChroniclePeople>Living colonists ({0})</DC_ChroniclePeople>
@@ -434,14 +431,12 @@
   <DC_ChronicleExported>Colony chronicle copied and saved to {PATH}.</DC_ChronicleExported>
   <DC_ChronicleFooter>Written by Deep Colony.</DC_ChronicleFooter>
 
-  <!-- AZR-73 retrain -->
   <DC_RetrainFloat>Retrain {APPRENTICE}: {FROM} → {TO}</DC_RetrainFloat>
   <DC_RetrainStarted>{MENTOR} began retraining {APPRENTICE} from {FROM} toward {TO}.</DC_RetrainStarted>
   <DC_RetrainProgress>{APPRENTICE} retraining {FROM} → {TO} ({0}/{1} sessions).</DC_RetrainProgress>
   <DC_RetrainComplete>{MENTOR} finished retraining {APPRENTICE}: {FROM} became {TO}.</DC_RetrainComplete>
   <DC_InspectRetrain>Retraining {0} → {1} ({2}/{3})</DC_InspectRetrain>
 
-  <!-- AZR-97 divorce -->
   <DC_DivorceFloat>Divorce {PAWN}</DC_DivorceFloat>
   <DC_Divorced>{A} and {B} divorced.</DC_Divorced>
   <DC_DivorceDisabled>Family systems are off in mod settings.</DC_DivorceDisabled>
@@ -451,7 +446,6 @@
   <DC_Letter_DivorceLabel>Divorce in the colony</DC_Letter_DivorceLabel>
   <DC_Letter_DivorceBody>{A} and {B} dissolved their marriage. The Legacy tab keeps the note.</DC_Letter_DivorceBody>
 
-  <!-- AZR-70 estate -->
   <DC_WillHeirBtn>Heir: {0}</DC_WillHeirBtn>
   <DC_WillHeirNone>Heir: none</DC_WillHeirNone>
   <DC_InspectWillHeir>Will: {0}</DC_InspectWillHeir>

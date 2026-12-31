@@ -10,7 +10,7 @@ namespace Homesteader
     [StaticConstructorOnStartup]
     public static class HomesteaderHarmony
     {
-        // Def flags by ThingDef.index, built once after defs load (AZR-561). Hot
+        // Def flags by ThingDef.index, built once after defs load. Hot
         // patches check these before any comp lookup, so most things leave at once.
         private static bool[] rottable = new bool[0];
         private static bool[] landrace = new bool[0];

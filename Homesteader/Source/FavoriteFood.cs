@@ -29,7 +29,7 @@ namespace Homesteader
         private readonly HashSet<int> tastesReady = new HashSet<int>();
 
         // False on a pre-2.0 save: LoadedGame prunes tastes rolled for raiders,
-        // visitors and traders once (AZR-527).
+        // visitors and traders once.
         private bool tastesPruned;
         private bool pruneNonColonyOnLoad;
 
@@ -168,7 +168,7 @@ namespace Homesteader
         }
 
         /// <summary>
-        /// Read-only view for UI (AZR-527): never rolls, so opening the Tastes tab
+        /// Read-only view for UI: never rolls, so opening the Tastes tab
         /// cannot advance Rand. False when this pawn has no tastes yet.
         /// </summary>
         public bool TryPeekTastes(Pawn pawn, out List<ThingDef> favorites, out List<string> allergies, out List<string> discovered)
@@ -400,7 +400,7 @@ namespace Homesteader
 
             EnsureTastes(pawn);
             // Discovered allergies are a subset of the pawn's allergies, and most pawns
-            // have none: skip the matcher entirely then (AZR-561).
+            // have none: skip the matcher entirely then.
             HashSet<string> discovered = DiscoveredAllergySet(pawn.thingIDNumber);
             return discovered.Count > 0 && AllergyCatalog.MatchingFoodAllergyId(discovered, foodDef) != null;
         }
@@ -804,7 +804,7 @@ namespace Homesteader
                 return;
             }
 
-            // Re-read at most twice a second, not every frame (AZR-561).
+            // Re-read at most twice a second, not every frame.
             if (pawn != shownPawn || Time.frameCount - shownFrame > 30)
             {
                 shownKnown = comp.TryPeekTastes(pawn, out shownFavorites, out shownAllergies, out shownDiscovered);

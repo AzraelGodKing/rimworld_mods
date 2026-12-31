@@ -23,7 +23,7 @@ namespace Homesteader
         public ThingDef? stationDef;
         public List<Building_WorkTable> stations = new List<Building_WorkTable>();
 
-        /// <summary>Row text, built once per scan instead of every frame (AZR-561).</summary>
+        /// <summary>Row text, built once per scan instead of every frame.</summary>
         public string text = "";
     }
 
@@ -35,7 +35,7 @@ namespace Homesteader
     }
 
     /// <summary>
-    /// AZR-147 — reverse index: given map stock, which Homesteader recipes can run.
+    /// Reverse index: given map stock, which Homesteader recipes can run.
     /// Cached with the pantry snapshot; not per frame.
     /// </summary>
     internal static class PantryMakeUtility
@@ -169,7 +169,7 @@ namespace Homesteader
         }
 
         // Built once after defs load: which recipes the Make page lists, and each
-        // recipe's work tables (AllRecipeUsers walks every ThingDef) (AZR-561).
+        // recipe's work tables (AllRecipeUsers walks every ThingDef).
         private static List<RecipeDef>? homesteaderRecipes;
         private static readonly Dictionary<RecipeDef, ThingDef[]> usersByRecipe = new Dictionary<RecipeDef, ThingDef[]>();
 

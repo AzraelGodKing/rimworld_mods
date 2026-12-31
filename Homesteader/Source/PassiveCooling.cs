@@ -46,7 +46,7 @@ namespace Homesteader
             return "Homesteader_PassiveCoolStorage".Translate(Props.maxTemperature.ToStringTemperature());
         }
 
-        /// <summary>Selected cooler: outline every cooled cell on the map (AZR-577).</summary>
+        /// <summary>Selected cooler: outline every cooled cell on the map.</summary>
         public override void PostDrawExtraSelectionOverlays()
         {
             base.PostDrawExtraSelectionOverlays();
@@ -72,10 +72,10 @@ namespace Homesteader
         private const int FallbackRescanTicks = 250;
 
         // Coolers on this map, kept by the comp's spawn/despawn so a rebuild never
-        // scans every building (AZR-679).
+        // scans every building.
         private readonly HashSet<CompRootCellarCooling> coolers = new HashSet<CompRootCellarCooling>();
 
-        // Cooling ceiling per cell by CellIndices; NaN = not cooled (AZR-561).
+        // Cooling ceiling per cell by CellIndices; NaN = not cooled.
         private float[]? ceilings;
         private readonly List<int> cooledCells = new List<int>();
 
@@ -93,7 +93,7 @@ namespace Homesteader
 
         public bool HasAnyCooling => cooledCells.Count > 0;
 
-        // Cells for the selection overlay, made on first draw after each rebuild (AZR-577).
+        // Cells for the selection overlay, made on first draw after each rebuild.
         private readonly List<IntVec3> drawCells = new List<IntVec3>();
         private bool drawCellsStale = true;
 
@@ -315,7 +315,7 @@ namespace Homesteader
     {
         public static void Postfix(Thing __instance, ref float __result)
         {
-            // Def check first: pawns and buildings leave before any map lookup (AZR-561).
+            // Def check first: pawns and buildings leave before any map lookup.
             if (!HomesteaderHarmony.IsRottable(__instance.def) || !__instance.Spawned)
             {
                 return;

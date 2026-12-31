@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Homesteader
 {
-    /// <summary>Maple sap seasons, without the game's Season type (AZR-578).</summary>
+    /// <summary>Maple sap seasons, without the game's Season type.</summary>
     internal enum SapSeason
     {
         Spring,
@@ -15,7 +15,7 @@ namespace Homesteader
 
     /// <summary>
     /// Food allergy defName tokens by allergy id, matched by
-    /// <see cref="HomesteaderPure.NameMatchesAllergy"/> (AZR-528, AZR-578).
+    /// <see cref="HomesteaderPure.NameMatchesAllergy"/>.
     /// </summary>
     internal static class AllergyTokens
     {
@@ -32,15 +32,15 @@ namespace Homesteader
 
     /// <summary>
     /// Homesteader rules that need no game types, so Tests/Homesteader.Tests can run
-    /// them without RimWorld (AZR-578). The game code calls these; keep them free of
+    /// them without RimWorld. The game code calls these; keep them free of
     /// Verse, RimWorld and Unity.
     /// </summary>
     internal static class HomesteaderPure
     {
         /// <summary>
         /// Match an allergy token on word or camelCase boundaries, so "Egg" does not hit
-        /// Veggie* or Eggplant, "Nuts" does not hit Donuts, "Crab" does not hit Crabapple
-        /// (AZR-528). A trailing plural "s" still matches.
+        /// Veggie* or Eggplant, "Nuts" does not hit Donuts, "Crab" does not hit Crabapple.
+        /// A trailing plural "s" still matches.
         /// </summary>
         internal static bool DefNameContainsToken(string? defName, string? token)
         {

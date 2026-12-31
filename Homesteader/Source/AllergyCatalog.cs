@@ -291,12 +291,12 @@ namespace Homesteader
                 return null;
             }
 
-            // The food itself wins over its ingredients, as before (AZR-561).
+            // The food itself wins over its ingredients, as before.
             return FirstIdInMask(allergyIds, FoodMask(food.def)) ?? FirstIdInMask(allergyIds, foodMask);
         }
 
-        // Per-ThingDef food-allergen bits by def.index, computed on first use
-        // (AZR-561). Bit i is All[i]; ComputedBit marks a filled slot.
+        // Per-ThingDef food-allergen bits by def.index, computed on first use.
+        // Bit i is All[i]; ComputedBit marks a filled slot.
         private const int ComputedBit = 1 << 15;
         private static ushort[] defMasks = new ushort[0];
 

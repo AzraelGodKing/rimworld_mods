@@ -78,7 +78,7 @@ namespace Homesteader
         internal static int StageFor(int preserveKinds, bool seasonalFood) =>
             HomesteaderPure.FestivalStage(preserveKinds, seasonalFood);
 
-        /// <summary>Seasonal food (HS-A01): pumpkin pie or cider on the shelves lifts the festival a step.</summary>
+        /// <summary>Seasonal food: pumpkin pie or cider on the shelves lifts the festival a step.</summary>
         private static bool HasSeasonalFood(PantryReport pantry)
         {
             for (int i = 0; i < pantry.kinds.Count; i++)
@@ -94,7 +94,7 @@ namespace Homesteader
         }
 
         /// <summary>
-        /// Trade pull (HS-A01): word of the festival brings a trader caravan one to
+        /// Trade pull: word of the festival brings a trader caravan one to
         /// three days later, if one can reach the colony by then.
         /// </summary>
         private static bool QueueFestivalTrader(Map map)
@@ -117,7 +117,7 @@ namespace Homesteader
             sb.Append("Homesteader_HarvestFestivalLetterText".Translate(pantry.preserveKinds, stageLabel));
             if (pantry.preserveDefs.Count > 0)
             {
-                // Which preserves earned the festival (AZR-682).
+                // Which preserves earned the festival.
                 var names = new List<string>(pantry.preserveDefs.Count);
                 for (int i = 0; i < pantry.preserveDefs.Count; i++)
                 {
@@ -140,7 +140,7 @@ namespace Homesteader
             return sb.ToString();
         }
 
-        /// <summary>Abandoned or destroyed colonies drop out of the saved list (AZR-680).</summary>
+        /// <summary>Abandoned or destroyed colonies drop out of the saved list.</summary>
         private void PruneLostMaps()
         {
             if (lastFestivalYearByMap == null || lastFestivalYearByMap.Count == 0 || Find.Maps == null)
@@ -217,7 +217,7 @@ namespace Homesteader
 
             lastFestivalYearByMap[map.uniqueID] = year;
 
-            // This map's own pantry only, counted now (AZR-581).
+            // This map's own pantry only, counted now.
             PantryReport pantry = PantryUtility.RefreshMap(map);
             int kinds = pantry.preserveKinds;
             bool feast = HasSeasonalFood(pantry);
@@ -232,7 +232,7 @@ namespace Homesteader
 
             bool traderQueued = QueueFestivalTrader(map);
 
-            // The letter's own "Jump to location" button targets the maypole (AZR-697).
+            // The letter's own "Jump to location" button targets the maypole.
             Find.LetterStack.ReceiveLetter(
                 "Homesteader_HarvestFestivalLetterLabel".Translate(),
                 LetterText(pantry, thought.stages[stage].label, feast, traderQueued),

@@ -42,7 +42,7 @@ namespace Homesteader
             }
 
             // BFS through love partners, only stepping via polyarmory pawns (polycule members).
-            // Reused buffers: bed checks run often and always on the main thread (AZR-561).
+            // Reused buffers: bed checks run often and always on the main thread.
             HashSet<Pawn> visited = Visited;
             Queue<Pawn> queue = Queue;
             visited.Clear();
