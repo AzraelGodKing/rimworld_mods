@@ -1,16 +1,16 @@
 # Date Night compatibility
 
-This page lists what Date Night 2.0.0 works with, how each integration works, and what happens when the other mod or DLC is missing. Date Night 2.0.0 ships one package for both RimWorld 1.6 and 1.7, with no 1.6 freeze.
+This page lists what Date Night 2.0.2 works with, how each integration works, and what happens when the other mod or DLC is missing. Date Night 2.0.2 ships one package for both RimWorld 1.6 and 1.7, with no 1.6 freeze.
 
 "Fail-open" means that if the other mod is missing, out of date, or fails to bind, Date Night keeps running as if that mod were not there. Date Night has no hard dependency except Harmony.
 
-**Last tested in game:** no row has been tested on 2.0.0 yet. Each status will change from "Untested" to the date it was checked, on 1.6 and on 1.7 separately.
+**Last tested in game:** no row has been tested on 2.0.2 yet. Each status will change from "Untested" to the date it was checked, on 1.6 and on 1.7 separately.
 
 ## Sister mods
 
 | Mod | 1.6 | 1.7 | Integration point | Fail-open behaviour | Last tested |
 |---|---|---|---|---|---|
-| Deep Colony | Untested | Untested | Deep Colony detects Date Night by its package ID and gives lovers a faster confidant bond. Date Night 2.0.0 adds the public `DateNight.DateNightApi` (see below), so Deep Colony can report breakups as they happen instead of waiting for Date Night's 2,500-tick check. | Without Deep Colony, breakups are still found by the 2,500-tick check. | Not yet |
+| Deep Colony | Untested | Untested | Deep Colony detects Date Night by its package ID and gives lovers a faster confidant bond. `DateNight.DateNightApi` exists (see below); Deep Colony does not call it yet, so breakups still wait for Date Night's 2,500-tick check. | Without Deep Colony, breakups are still found by the 2,500-tick check. | Not yet |
 | Homesteader | Untested | Untested | Matched by soft defName. The harvest maypole (`Homesteader_HarvestMaypole`) is the first choice for dance dates. The checkers table counts as a recreation venue because it is a joy building. | Without Homesteader, the dance venue is the lowest-id gather spot. | Not yet |
 | Niceties | Untested | Untested | Niceties assigns the beds in rooms it has marked as shared (`Niceties.CompSharedRoom`, found by reflection). Date Night's Lovin-window bed claim never reassigns a bed in those rooms, so each bed has only one owner. | Without Niceties, the bed claim works as before. | Not yet |
 
