@@ -6,9 +6,9 @@ using Verse;
 namespace Homesteader
 {
     /// <summary>
-    /// Vanilla spawner plus weather and bloom (AZR-576): rain catches fill faster in
-    /// rain and stop during a drought (HS-A13, HS-S02); beehives idle with nothing in
-    /// bloom nearby (HS-A08). Runs the vanilla countdown more or less often, so the
+    /// Vanilla spawner plus weather and bloom: rain catches fill faster in
+    /// rain and stop during a drought; beehives idle with nothing in
+    /// bloom nearby. Runs the vanilla countdown more or less often, so the
     /// saved countdown (by saveKeysPrefix) is unchanged and old saves keep progress.
     /// </summary>
     public class CompProperties_HomesteaderSpawner : CompProperties_Spawner

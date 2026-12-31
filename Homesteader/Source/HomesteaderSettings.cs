@@ -9,7 +9,7 @@ namespace Homesteader
     /// <summary>
     /// Settings that change the simulation. Each save keeps its own copy
     /// (<see cref="GameComponent_HomesteaderGameplay"/>), so every Multiplayer client
-    /// runs the host's values (AZR-527). Mod settings hold the defaults for new games
+    /// runs the host's values. Mod settings hold the defaults for new games
     /// under the same keys as 1.x, so existing settings files keep their values.
     /// </summary>
     public sealed class HomesteaderGameplaySettings : IExposable
@@ -29,16 +29,16 @@ namespace Homesteader
         /// <summary>When false, Homesteader_KatsEffect never fires (baseChance forced to 0).</summary>
         public bool enableKatsEffect = true;
 
-        /// <summary>Well-stocked larder mood from distinct preserves on the map (HS-A02).</summary>
+        /// <summary>Well-stocked larder mood from distinct preserves on the map.</summary>
         public bool larderMood = true;
 
-        /// <summary>Rain barrels and cisterns fill faster in rain and stop in a drought (HS-A13).</summary>
+        /// <summary>Rain barrels and cisterns fill faster in rain and stop in a drought.</summary>
         public bool rainAwareWater = true;
 
-        /// <summary>Beehives need flowering plants nearby (HS-A08).</summary>
+        /// <summary>Beehives need flowering plants nearby.</summary>
         public bool beesNeedBloom = true;
 
-        /// <summary>Tame geese and goose nests warn of hostiles nearby (HS-A05).</summary>
+        /// <summary>Tame geese and goose nests warn of hostiles nearby.</summary>
         public bool guardGeese = true;
 
         public void ExposeData()
@@ -95,13 +95,13 @@ namespace Homesteader
         /// <summary>When false, root cellar / icehouse / springhouse omit the passive-cooling inspect line.</summary>
         public bool showCoolingInspect = true;
 
-        /// <summary>Selected root cellar, icehouse or springhouse outlines the cooled cells (AZR-577).</summary>
+        /// <summary>Selected root cellar, icehouse or springhouse outlines the cooled cells.</summary>
         public bool showCoolingOverlay = true;
 
-        /// <summary>Heat-dome shimmer and fountain water (AZR-577). Draw-only.</summary>
+        /// <summary>Heat-dome shimmer and fountain water. Draw-only.</summary>
         public bool showEffects = true;
 
-        /// <summary>Pantry stock list order, kept between sessions (AZR-696).</summary>
+        /// <summary>Pantry stock list order, kept between sessions.</summary>
         public int pantrySortMode = 0;
 
         /// <summary>Defaults for new games and for a pre-2.0 save's first load.</summary>

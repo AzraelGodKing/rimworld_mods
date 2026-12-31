@@ -18,7 +18,7 @@
     <fillPercent>0.35</fillPercent>
     <rotatable>false</rotatable>
     <size>(1,1)</size>
-    <!-- Rare: the spawner is the only ticking comp (AZR-561). -->
+    <!-- Rare: the spawner is the only ticking comp. -->
     <tickerType>Rare</tickerType>
     <statBases>
       <MaxHitPoints>90</MaxHitPoints>
@@ -40,7 +40,7 @@
         <writeTimeLeftToSpawn>true</writeTimeLeftToSpawn>
         <showMessageIfOwned>true</showMessageIfOwned>
         <saveKeysPrefix>honey</saveKeysPrefix>
-        <!-- Bees idle with fewer than four flowering plants nearby (AZR-576). -->
+        <!-- Bees idle with fewer than four flowering plants nearby. -->
         <bloomPlantsNeeded>4</bloomPlantsNeeded>
       </li>
       <li Class="Homesteader.CompProperties_HomesteaderSpawner">

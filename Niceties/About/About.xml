@@ -13,7 +13,7 @@
     <li>z4k97b.altarsinthroneroom</li>
     <li>RelaxedOtter.WearWhatYouWant</li>
     <li>louze.hiddencryptosleep</li>
-    <!-- AZR-295: original Melee Hunting (melee.hunting) is discontinued/removed from Workshop;
+    <!-- Original Melee Hunting (melee.hunting) is discontinued/removed from Workshop;
          Hunters Use Melee! (Continued) is the maintained counterpart that overlaps melee hunting. -->
     <li>Mlie.HuntersUseMelee</li>
     <li>dhultgren.smarterconstruction</li>
@@ -31,7 +31,7 @@
     <li>Ludeon.RimWorld</li>
     <li>Ludeon.RimWorld.Royalty</li>
     <li>Ludeon.RimWorld.Ideology</li>
-    <!-- Soft: Replace Stuff frames participate in leave-a-way-out (AZR-201). -->
+    <!-- Soft: Replace Stuff frames participate in leave-a-way-out. -->
     <li>Memegoddess.ReplaceStuff</li>
   </loadAfter>
   <description>Small colony comforts vanilla never shipped. Each nicety is its own toggle: well-kept apparel, throne-room altars, any outfit cut, hidden cryptosleep, melee hunting, shared bedrooms, and leave a way out.

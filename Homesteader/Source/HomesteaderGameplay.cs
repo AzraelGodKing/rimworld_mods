@@ -7,7 +7,7 @@ using Verse;
 namespace Homesteader
 {
     /// <summary>
-    /// The save's own gameplay settings (AZR-527, AZR-544). A new game copies the
+    /// The save's own gameplay settings. A new game copies the
     /// mod-settings defaults; a pre-2.0 save copies them on its first 2.0 load.
     /// Only changed through <see cref="HomesteaderSync.SetGameplay"/>, which
     /// Multiplayer runs on every client.
@@ -155,7 +155,7 @@ namespace Homesteader
 
     /// <summary>
     /// Static caches keyed by map id or tick survive loading a different save,
-    /// where map ids repeat and the tick can go backwards (AZR-527). The game
+    /// where map ids repeat and the tick can go backwards. The game
     /// component constructor runs once per new or loaded game and clears them.
     /// </summary>
     internal static class HomesteaderCaches

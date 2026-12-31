@@ -5,7 +5,7 @@ using Verse;
 namespace Homesteader
 {
     /// <summary>
-    /// Well-stocked larder (HS-A02, AZR-576): colonists feel better when their own
+    /// Well-stocked larder: colonists feel better when their own
     /// map's cellars and pantries hold 3, 6 or 9 distinct preserves.
     /// </summary>
     public class ThoughtWorker_WellStockedLarder : ThoughtWorker

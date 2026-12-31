@@ -38,7 +38,7 @@ namespace Homesteader
         }
 
         /// <summary>
-        /// Startup only (AZR-541, AZR-577): defs are swapped before any map exists, so
+        /// Startup only: defs are swapped before any map exists, so
         /// nothing spawned needs a graphic rebuild. Toggling the setting takes effect
         /// on the next start.
         /// </summary>

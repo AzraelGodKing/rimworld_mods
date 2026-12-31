@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Date Night effects (AZR-558). Thrown like the vanilla heart; textures in Textures/DateNight/Effects. -->
+  <!-- Date Night effects. Thrown like the vanilla heart; textures in Textures/DateNight/Effects. -->
 
   <FleckDef>
     <defName>DateNight_RoseHeart</defName>

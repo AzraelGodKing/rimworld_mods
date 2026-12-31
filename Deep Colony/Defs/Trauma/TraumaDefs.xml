@@ -109,7 +109,7 @@
     <triggerMessage>is stuck in a toxic relationship</triggerMessage>
   </DeepColony.TraumaDef>
 
-  <!-- AZR-630: the Nemesis killed someone they cared about. -->
+  <!-- The Nemesis killed someone they cared about. -->
   <DeepColony.TraumaDef MayRequire="AzraelGodKing.Nemesis">
     <defName>DC_Trauma_Hunted</defName>
     <label>hunted</label>

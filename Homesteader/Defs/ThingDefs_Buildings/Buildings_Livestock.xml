@@ -18,7 +18,7 @@
     <fillPercent>0.45</fillPercent>
     <rotatable>false</rotatable>
     <size>(2,2)</size>
-    <!-- Rare: the spawner is the only ticking comp (AZR-561). -->
+    <!-- Rare: the spawner is the only ticking comp. -->
     <tickerType>Rare</tickerType>
     <statBases>
       <MaxHitPoints>140</MaxHitPoints>
@@ -55,7 +55,7 @@
     </researchPrerequisites>
   </ThingDef>
 
-  <!-- ============ Dairy shed (HS-A07, AZR-735) ============ -->
+  <!-- ============ Dairy shed ============ -->
   <!-- A new def: the removed Homesteader_GoatPen stays removed. -->
   <ThingDef ParentName="BuildingBase">
     <defName>Homesteader_DairyShed</defName>
@@ -109,7 +109,7 @@
     </researchPrerequisites>
   </ThingDef>
 
-  <!-- ============ Goose nest (HS-A05, AZR-736) ============ -->
+  <!-- ============ Goose nest ============ -->
   <!-- Geese sleep here; while the colony keeps a goose, the nest also raises the farmyard alarm. -->
   <ThingDef ParentName="AnimalBedFurnitureBase">
     <defName>Homesteader_GooseNest</defName>

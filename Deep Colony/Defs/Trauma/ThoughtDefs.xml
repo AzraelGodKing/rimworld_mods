@@ -775,7 +775,6 @@
     </stages>
   </ThoughtDef>
 
-  <!-- AZR-97 / AZR-70 / AZR-65 -->
   <ThoughtDef>
     <defName>DC_Thought_ParentsDivorced</defName>
     <label>parents divorced</label>
@@ -851,7 +850,7 @@
     </stages>
   </ThoughtDef>
 
-  <!-- AZR-630: Nemesis kill. {0} is the nemesis. -->
+  <!-- Nemesis kill. {0} is the nemesis. -->
   <ThoughtDef ParentName="DC_TraumaThoughtBase" MayRequire="AzraelGodKing.Nemesis">
     <defName>DC_Thought_Hunted</defName>
     <label>hunted</label>

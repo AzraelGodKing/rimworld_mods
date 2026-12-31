@@ -24,7 +24,7 @@ namespace Homesteader
             public int count;
             public float rotProgress;
 
-            /// <summary>Row text, built once per scan instead of every frame (AZR-561).</summary>
+            /// <summary>Row text, built once per scan instead of every frame.</summary>
             public string label;
         }
     }
@@ -108,7 +108,7 @@ namespace Homesteader
         private static readonly Dictionary<int, PantryReport> byMap = new Dictionary<int, PantryReport>();
         private static readonly PantryReport Empty = new PantryReport();
 
-        /// <summary>One map's pantry as of the last refresh (AZR-576, AZR-581).</summary>
+        /// <summary>One map's pantry as of the last refresh.</summary>
         internal static PantryReport ForMap(Map map)
         {
             return byMap.TryGetValue(map.uniqueID, out PantryReport? report) ? report : Empty;
@@ -187,7 +187,7 @@ namespace Homesteader
                 string label = kv.Key.LabelCap + "  ×" + kv.Value;
                 if (landrace > 0.001f)
                 {
-                    // The hidden seed-line bonus, made visible in the stock list (AZR-698).
+                    // The hidden seed-line bonus, made visible in the stock list.
                     label += "  " + "Homesteader_PantryLandrace".Translate((landrace * 100f).ToString("F0"));
                 }
 
