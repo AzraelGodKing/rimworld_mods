@@ -10,12 +10,8 @@ namespace DeepColony
     /// Dev-mode debug actions for Deep Colony. Auto-discovered by RimWorld's debug system
     /// and added to the debug palette under the "Deep Colony" category.
     /// </summary>
-    [StaticConstructorOnStartup]
     public static class DebugActions_DeepColony
     {
-        // Needed so the class is picked up — the [DebugAction] methods must live in a loaded assembly.
-        static DebugActions_DeepColony() { }
-
         [DebugAction("Deep Colony", "Sync perks to skill levels",
             actionType = DebugActionType.ToolMapForPawns,
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
