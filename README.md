@@ -124,6 +124,27 @@ A wall-mounted nanite port that repairs your buildings, items and colonists' gea
 - Site: [azraelsmods.com/rimworld/nanohive-reforged](https://azraelsmods.com/rimworld/nanohive-reforged)
 - [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/NanoHiveReforged.zip)
 
+### Wave Survival Reforged
+
+A combat run: random events are off, raids arrive on a timer and grow each wave, and supply pods land at your trade beacon every day. A rebuild of Wave Survival [Game Mode] by Justin C. RimWorld 1.6 / 1.7 (no Harmony needed).
+
+- Site: [azraelsmods.com/rimworld/wave-survival-reforged](https://azraelsmods.com/rimworld/wave-survival-reforged)
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3821001515) · [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/WaveSurvivalReforged.zip)
+
+### Living World
+
+Off-map faction life: other settlements drift, flip ownership, feud, and make news — without a second storyteller dumping threat. Personal antagonists stay in Nemesis; player goodwill stays in Deep Colony. RimWorld 1.6 / 1.7 (requires [Harmony](https://github.com/pardeike/HarmonyRimWorld)).
+
+- Site: [azraelsmods.com/rimworld/living-world](https://azraelsmods.com/rimworld/living-world)
+- [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/LivingWorld.zip)
+
+### Azrael
+
+Series showcase: The Deep Homestead scenario and Hub health in Mod Options. Canonical Azrael storyteller still ships with Homesteader. RimWorld 1.6 / 1.7 (requires [Harmony](https://github.com/pardeike/HarmonyRimWorld)).
+
+- Site: [azraelsmods.com/rimworld/azrael](https://azraelsmods.com/rimworld/azrael)
+- [Download zip](https://github.com/AzraelGodKing/rimworld_mods/releases/latest/download/Azrael.zip)
+
 ## Installation
 
 A raw git clone has **no** compiled DLLs (they are gitignored). Prefer a packaged zip:
