@@ -1,6 +1,6 @@
 # Homesteader compatibility
 
-Homesteader 2.0.0 runs on RimWorld 1.6 and 1.7 from one def set. Every row below is
+Homesteader 2.1.0 runs on RimWorld 1.6 and 1.7 from one def set. Every row below is
 soft: nothing is required except Harmony, and each link turns itself off when the other
 mod is missing. "Untested" means the code is in place but nobody has played it on that
 version yet.
