@@ -5,6 +5,7 @@ Detailed notes for **Niceties** only.
 ## [Unreleased]
 
 - **Cleanup** — ticket ids stripped from comments. The update letter's "full notes" link points at `docs/changelogs/niceties.md`. No gameplay change.
+- **Docs** — Full notes URL is azraelsmods.com.
 
 ## [2.0.1]
 
