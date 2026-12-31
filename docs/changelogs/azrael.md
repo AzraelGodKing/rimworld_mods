@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - **Cleanup** — ticket ids stripped from source comments. The update letter's "full notes" link points at `docs/changelogs/azrael.md` (the old site path is gone). No gameplay change.
+- **Docs** — hub `TestedWith` floors match current shipped `About.xml` versions. `mod.json` zip, Steam checklist, and ROADMAP sentence match 1.0.1 / `series-cleanup-v1`.
 
 ## [1.0.1]
 
