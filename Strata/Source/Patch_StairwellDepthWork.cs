@@ -35,7 +35,7 @@ namespace Strata
                 return;
             }
             string name = thing.def?.defName;
-            if (name != "Strata_StairsDown" && name != "Strata_DigDownShaft")
+            if (name != "Strata_StairsDown" && name != "Strata_DigDownShaft" && name != "Strata_RampDown")
             {
                 return;
             }

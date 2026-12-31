@@ -71,6 +71,9 @@
   <Strata_Settings_JoyRelayDesc>Колонисты без отдыха идут на другой уровень с едой для радости или зданиями отдыха.</Strata_Settings_JoyRelayDesc>
   <Strata_Settings_CaravanPull>Подъём товаров каравана снизу</Strata_Settings_CaravanPull>
   <Strata_Settings_CaravanPullDesc>При формировании каравана на поверхности колонисты поднимают ценные товары с связанных подземных уровней.</Strata_Settings_CaravanPullDesc>
+  <Strata_Settings_LargeAnimalsNeedRamps>Крупным животным нужны пандусы</Strata_Settings_LargeAnimalsNeedRamps>
+  <Strata_Settings_LargeAnimalsNeedRampsDesc>Животные крупнее заданного размера не могут пользоваться лестницами и лифтами, только пандусами. С уровня без пандуса они всё равно могут подняться к поверхности, так что никто не застрянет.</Strata_Settings_LargeAnimalsNeedRampsDesc>
+  <Strata_Settings_RampBodySize>Только пандусы при размере тела больше: {0}</Strata_Settings_RampBodySize>
   <Strata_Settings_CrossLevelRituals>Ритуалы между уровнями</Strata_Settings_CrossLevelRituals>
   <Strata_Settings_CrossLevelRitualsDesc>Меню ритуала показывает колонистов со всех связанных уровней; остальные идут к ритуалу и присоединяются по прибытии.</Strata_Settings_CrossLevelRitualsDesc>
   <Strata_Settings_CrossLevelCaravans>Караваны, пересекающие уровни</Strata_Settings_CrossLevelCaravans>
@@ -488,6 +491,11 @@
   <Strata_Entering_GoDownstairs>спускается вниз</Strata_Entering_GoDownstairs>
   <Strata_Enter_GoUpstairs>Подняться наверх</Strata_Enter_GoUpstairs>
   <Strata_Entering_GoUpstairs>поднимается наверх</Strata_Entering_GoUpstairs>
+  <Strata_Enter_RampDown>Спуститься по пандусу</Strata_Enter_RampDown>
+  <Strata_Entering_RampDown>спускается по пандусу</Strata_Entering_RampDown>
+  <Strata_Enter_RampUp>Подняться по пандусу</Strata_Enter_RampUp>
+  <Strata_Entering_RampUp>поднимается по пандусу</Strata_Entering_RampUp>
+  <Strata_Ramp_TooBigForStairs>Слишком крупное для лестницы, нужен пандус</Strata_Ramp_TooBigForStairs>
   <Strata_Enter_ElevatorDown>Спуститься на лифте</Strata_Enter_ElevatorDown>
   <Strata_Entering_ElevatorDown>спускается на лифте</Strata_Entering_ElevatorDown>
   <Strata_Enter_ElevatorUp>Подняться на лифте</Strata_Enter_ElevatorUp>

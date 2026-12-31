@@ -1,12 +1,11 @@
-5.1.1
-[h1]Strata — 5.1.1[/h1]
-[b]Fixed[/b]
+5.2.0
+[h1]Strata — 5.2.0[/h1]
+[b]New[/b]
 [list]
-[*] Goods a loading dock sends to another level are no longer hauled straight back. They get the same 15000-tick guard as goods carried by stair haulers.
-[*] Pick Up And Haul support now works with the RimWorld 1.7 versions of Pick Up And Haul.
-[*] Vehicle Framework vehicles can drive on roof decks again with the current Vehicle Framework.
+[*] Excavated ramp (Structure tab, needs Digging down). A long two-wide slope that opens or joins the level below just like an excavated stairwell, with the same power tie, seal and one-way switch. It takes more digging than stairs.
+[*] Large animals need ramps (new setting, on by default). Animals bigger than the size limit (body size 2.0 by default, so muffalo, elephants and thrumbos but not horses or dogs) can't use stairwells or elevators, only ramps. A floor with no ramp still lets them climb back toward the surface, so animals already below in an older save are never stranded.
 [/list]
-[b]Changed[/b]
+[b]Removed[/b]
 [list]
-[*] On low-end PCs (under 2 GB video memory, 8 GB RAM or 4 CPU threads), the 1.7 depth effects (screen-edge darkening, water caustics, heat shimmer) start off. This is checked once; turning them back on in Mod options sticks.
+[*] The "Auto-tag known burners" setting. It did nothing: the same burners were already tagged another way.
 [/list]

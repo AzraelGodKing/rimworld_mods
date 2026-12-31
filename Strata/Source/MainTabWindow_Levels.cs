@@ -488,6 +488,8 @@ namespace Strata
                     || thing.def.defName == "Strata_StairsUp"
                     || thing.def.defName == "Strata_ElevatorUp"
                     || thing.def.defName == "Strata_DigDownShaft"
+                    || thing.def.defName == "Strata_RampDown"
+                    || thing.def.defName == "Strata_RampUp"
                     || thing.def.defName == "Strata_StairsBuildUp"
                     || thing.def.defName == "Strata_BuildUpLanding"
                     || thing.def.defName == "Strata_ElevatorBuildUp"

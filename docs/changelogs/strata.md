@@ -1,13 +1,21 @@
 # Changelog
 
 Player-facing release notes for Strata (Steam Workshop style).
-**Version:** `5.1.1` in `About.xml` `modVersion`. Player.log: `[Strata] v5.1.1 loaded from ... (modified ...); survshift-feeds-v1.` via `ModVersionLog.Write`.
+**Version:** `5.2.0` in `About.xml` `modVersion`. Player.log: `[Strata] v5.2.0 loaded from ... (modified ...); ramps-v1.` via `ModVersionLog.Write`.
 
-**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `dock-bounce-v1` in `StrataBuildInfo.BuildStamp`.
+**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `ramps-v1` in `StrataBuildInfo.BuildStamp`.
 
 ## [Unreleased]
 
-### Removed
+## [5.2.0]
+
+Player-facing version **5.2.0**. Stamp `ramps-v1`. No save changes. New defs `Strata_RampDown` / `Strata_RampUp`; new setting keys `largeAnimalsNeedRamps` (default true) and `rampBodySizeLimit` (default 2.0).
+
+### Added
+- **Excavated ramp** (`Strata_RampDown`, 2x3, `Building_RampDown : Building_StairsDown`): opens or joins the level below like an excavated stairwell (same `GeneratePocketMapInt` sibling join, research gate, deep-level work offset, power tie, seal, one-way switch, heat exchange). Path cost 20 vs 42 for stairs, 18000 work, 90 wood + 45 steel. Its bottom is `Strata_RampUp` (`Building_RampUp : Building_StairsUp`). Placeholder art in `Textures/Strata/Buildings/Ramp`.
+- **Large animals need ramps** setting (Commuting tab, with a body size slider). `StrataRamps.TooBigFor` is checked inside `StairPassage.ClosedTo`, so every place that already honours the one-way switch (relay first-step choice via `PortalInAllowedArea`, drafted pathing, the Enter float menu, the `JobDriver_EnterPortal` fail check) also keeps big animals off stairs and elevators. Applies to all animals whoever owns them. Escape rule: a landing (`PocketMapExit`) on a floor with no ramp stays open to big animals, so pre-ramp saves never strand them.
+
+### Removed (5.2.0)
 - **Auto-tag known burners** setting: XML `Patches/Exhaust_Strata.xml` already tagged the same six vanilla/DLC defs the C# allowlist skipped, so the toggle did nothing and its "Off never scans other mods" text was wrong. Exhaust tagging is XML-only; the C# auto-patch class is gone. Old settings files still load (`autoTagExhaust` is read and ignored).
 - Dead `CompCanaryCage.IsContained` (same as the base cage method, no callers) and the duplicate canary `PostExposeData` body. Canary saves still read `strataCagedBird`, the canary-only fields, and the legacy `strataCagedCanary` key.
 - `StrataOffThreadWork` husk (flag + startup log after the job was removed). The atmosphere flag lives on settings; the verbose startup line is in `StrataBuildInfo`.

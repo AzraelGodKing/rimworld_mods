@@ -215,6 +215,104 @@ Colonists will use the stairwell on their own to work, eat, and sleep across lev
     </building>
   </ThingDef>
 
+  <!-- ============ Excavated ramp (down) ============ -->
+  <!-- A long two-wide stairwell that big animals can walk. Opens or joins the
+       level below exactly like an excavated stairwell. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Strata_RampDown</defName>
+    <label>excavated ramp</label>
+    <description>A long, gentle slope cut down into the rock, wide enough for a muffalo or a pack train. It works like an excavated stairwell: it opens a new underground level, or joins the one already below, and colonists use it on their own. Wire it into each level's grid to pool power, and seal it like any stairwell.
+
+Ramps are the only way large animals can change level (see the "Large animals need ramps" setting). It takes more digging than stairs. It cannot be deconstructed while anyone is still below.</description>
+    <thingClass>Strata.Building_RampDown</thingClass>
+    <graphicData>
+      <texPath>Strata/Buildings/Ramp/RampTop</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,3)</drawSize>
+    </graphicData>
+    <size>(2,3)</size>
+    <uiIconScale>0.85</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <statBases>
+      <WorkToBuild>18000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>90</WoodLog>
+      <Steel>45</Steel>
+    </costList>
+    <portal>
+      <pocketMapGenerator>Strata_UndergroundLevel</pocketMapGenerator>
+      <exitDef>Strata_RampUp</exitDef>
+      <pocketMapSize>200</pocketMapSize>
+    </portal>
+    <designationCategory>Structure</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <placeWorkers>
+      <li>Strata.PlaceWorker_LevelExcavation</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Strata.CompPowerShaft</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="Strata.CompProperties_StairwellControl"/>
+    </comps>
+    <researchPrerequisites>
+      <li>Strata_DiggingDown</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <!-- Bottom of a ramp, spawned on the level below. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Strata_RampUp</defName>
+    <label>ramp up</label>
+    <description>The bottom of an excavated ramp, a long slope back up to the level above. Big animals can walk it. Wire your local grid into it so power can pool with the level above. It cannot be deconstructed; it is the way home.</description>
+    <thingClass>Strata.Building_RampUp</thingClass>
+    <graphicData>
+      <texPath>Strata/Buildings/Ramp/RampBottom</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,3)</drawSize>
+    </graphicData>
+    <size>(2,3)</size>
+    <uiIconScale>0.85</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Strata.CompPowerShaft</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+    </comps>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
   <!-- ============ Stairwell up (spawned at the bottom of the stairs) ============ -->
   <ThingDef ParentName="Strata_ColonyStairsUpGraphic">
     <defName>Strata_StairsUp</defName>
