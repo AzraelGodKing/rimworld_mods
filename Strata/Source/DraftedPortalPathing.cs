@@ -675,7 +675,7 @@ namespace Strata
                     continue;
                 }
 
-                IntVec3 midArrive = exit.GetDestinationLocation();
+                IntVec3 midArrive = LevelGraph.LandingCell(exit, mid);
                 if (!midArrive.IsValid || !midArrive.InBounds(mid))
                 {
                     continue;
@@ -709,7 +709,7 @@ namespace Strata
                         continue;
                     }
 
-                    IntVec3 backArrive = ret.GetDestinationLocation();
+                    IntVec3 backArrive = LevelGraph.LandingCell(ret, map);
                     if (!backArrive.IsValid || !backArrive.InBounds(map))
                     {
                         continue;

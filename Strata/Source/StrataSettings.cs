@@ -108,6 +108,8 @@ namespace Strata
         public bool compactRoofDecks = false;
         // Other mods' portal maps as linked floors for relays. Default off.
         public bool foreignPortalLevelsEnabled = false;
+        // VQE Ancients vault ramps under a player home as linked floors.
+        public bool vqeVaultLevelsEnabled = true;
         public KeyCode viewLevelUpKey = KeyCode.PageUp;
         public KeyCode viewLevelDownKey = KeyCode.PageDown;
 
@@ -216,6 +218,7 @@ namespace Strata
             Scribe_Values.Look(ref askBelowLevelSize, "askBelowLevelSize", defaultValue: false);
             Scribe_Values.Look(ref compactRoofDecks, "compactRoofDecks", defaultValue: false);
             Scribe_Values.Look(ref foreignPortalLevelsEnabled, "foreignPortalLevelsEnabled", defaultValue: false);
+            Scribe_Values.Look(ref vqeVaultLevelsEnabled, "vqeVaultLevelsEnabled", defaultValue: true);
             Scribe_Values.Look(ref viewLevelUpKey, "viewLevelUpKey", KeyCode.PageUp);
             Scribe_Values.Look(ref viewLevelDownKey, "viewLevelDownKey", KeyCode.PageDown);
 
@@ -318,8 +321,10 @@ namespace Strata
         public override void WriteSettings()
         {
             bool wasForeignPortals = Settings.foreignPortalLevelsEnabled;
+            bool wasVqeVaults = Settings.vqeVaultLevelsEnabled;
             base.WriteSettings();
-            if (wasForeignPortals != Settings.foreignPortalLevelsEnabled)
+            if (wasForeignPortals != Settings.foreignPortalLevelsEnabled
+                || wasVqeVaults != Settings.vqeVaultLevelsEnabled)
             {
                 LevelGraph.InvalidateCache();
             }
@@ -640,6 +645,10 @@ namespace Strata
             Check(listing, "Strata_Settings_CrossLevelCaravans", ref Settings.crossLevelCaravansEnabled, "Strata_Settings_CrossLevelCaravansDesc");
             Check(listing, "Strata_Settings_CageSustainHunger", ref Settings.cageSustainHunger, "Strata_Settings_CageSustainHungerDesc");
             Check(listing, "Strata_Settings_ForeignPortals", ref Settings.foreignPortalLevelsEnabled, "Strata_Settings_ForeignPortalsDesc");
+            if (VqeVaultLinks.Loaded)
+            {
+                Check(listing, "Strata_Settings_VqeVaults", ref Settings.vqeVaultLevelsEnabled, "Strata_Settings_VqeVaultsDesc");
+            }
         }
 
         private void DrawAtmosphereTab(Listing_Standard listing)
