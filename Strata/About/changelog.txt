@@ -1,11 +1,11 @@
-5.2.0
-[h1]Strata — 5.2.0[/h1]
+5.3.0
+[h1]Strata — 5.3.0[/h1]
 [b]New[/b]
 [list]
-[*] Excavated ramp (Structure tab, needs Digging down). A long two-wide slope that opens or joins the level below just like an excavated stairwell, with the same power tie, seal and one-way switch. It takes more digging than stairs.
-[*] Large animals need ramps (new setting, on by default). Animals bigger than the size limit (body size 2.0 by default, so muffalo, elephants and thrumbos but not horses or dogs) can't use stairwells or elevators, only ramps. A floor with no ramp still lets them climb back toward the surface, so animals already below in an older save are never stranded.
+[*] Vanilla Quests Expanded - Ancients: a vault ramp on your home map now links its vault like a Strata stairwell. Work, hauling, building, food, rest, medical and other relays cross it both ways, and power crosses it once a conduit touches the ramp on each side. Vaults already in a save link as soon as you load. Vaults at quest sites stay separate maps. New setting "Ancient vaults count as levels" (on).
 [/list]
-[b]Removed[/b]
+[b]Fixed[/b]
 [list]
-[*] The "Auto-tag known burners" setting. It did nothing: the same burners were already tagged another way.
+[*] Seamless Pockets no longer steers colonists on Strata's stairs, elevators and linked vaults at the same time as Strata does. The two fighting over the same pawns could leave colonists starving or breaking between floors. Seamless Pockets still handles every other portal.
+[*] VQE's vault ramps throw an error in the base game's arrival code, which ended the colonist's trip early and dropped their queued jobs. Strata now catches that error for vault ramps only, so a colonist relayed through a vault keeps their errand.
 [/list]

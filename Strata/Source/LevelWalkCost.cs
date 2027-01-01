@@ -48,7 +48,7 @@ namespace Strata
         private static float Measure(MapPortal from, MapPortal to)
         {
             Map map = to.Map;
-            IntVec3 start = from.GetDestinationLocation();
+            IntVec3 start = LevelGraph.LandingCell(from, map);
             if (!start.IsValid || !start.InBounds(map))
             {
                 start = from.Position;

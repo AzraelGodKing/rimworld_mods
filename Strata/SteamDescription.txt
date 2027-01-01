@@ -84,6 +84,9 @@ Research living below for shoring, gas airlocks, ore hoists, fungus farms, sump 
 [h2]Gravship stacks (Odyssey)[/h2]
 Ship-only stairwells open A+/B+ pockets that travel on launch and reattach on landing. Soft-compatible with Vanilla Gravship Expanded — Chapter 1. Colony dig/tower stairs cannot sit on substructure — use gravship shafts on the ship.
 
+[h2]Other mods' levels[/h2]
+[b]Vanilla Quests Expanded - Ancients:[/b] a vault ramp on your home map links its vault as a level (relays both ways, power through the ramp). [b]Seamless Pockets:[/b] leaves Strata's stairs, elevators and linked vaults to Strata and keeps every other portal.
+
 [h2]Events that know which way is up[/h2]
 Sky threats stay upstairs. Below: infestations, cave-ins, gas pockets, firestorms, deep sieges, cave breakthroughs, rich ore, burrowing raiders. World sites (collapsed mine, sealed vault, geothermal vent, sunken ruins) and optional ancient surface stairheads. Seal a stairwell to contain gas or bugs — and your own colonists.
 

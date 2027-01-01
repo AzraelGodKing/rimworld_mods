@@ -212,6 +212,13 @@ namespace Strata
             }
         }
 
+        // No partner to tie to: back to base load, no transfer.
+        internal void HoldIdle()
+        {
+            lastTransferWatts = 0f;
+            PowerOutput = -BaseLoad;
+        }
+
         private void Idle(CompPowerShaft bottom)
         {
             lastTransferWatts = 0f;
@@ -547,6 +554,10 @@ namespace Strata
             if (parent is Building_ShaftConduit conduit)
             {
                 return conduit.LinkedPowerShaft();
+            }
+            if (parent is MapPortal vaultRamp && VqeVaultLinks.CountsAsLevel(vaultRamp))
+            {
+                return VqeVaultLinks.Partner(vaultRamp)?.TryGetComp<CompPowerShaft>();
             }
             return null;
         }

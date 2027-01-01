@@ -580,7 +580,7 @@ namespace Strata
             Map other;
             try
             {
-                other = required.GetOtherMap();
+                other = LevelGraph.OtherMapSafe(required);
             }
             catch
             {
@@ -589,7 +589,7 @@ namespace Strata
 
             if (other == destMap)
             {
-                IntVec3 arrival = required.GetDestinationLocation();
+                IntVec3 arrival = LevelGraph.LandingCell(required, destMap);
                 if (!arrival.IsValid || !arrival.InBounds(destMap)
                     || !destMap.reachability.CanReach(
                         arrival, storeCell, PathEndMode.Touch,

@@ -75,7 +75,8 @@ namespace Strata
             anyLinkEpoch = graphEpoch;
         }
 
-        // Only Strata shafts count as level links by default. Foreign portals
+        // Only Strata shafts and VQE vault ramps under a player home
+        // (VqeVaultLinks) count as level links by default. Foreign portals
         // (Anomaly undercaves, Deep And Deeper caves, other pocket-map mods)
         // would otherwise pull relays/alerts into maps that are not base floors
         // — opt back in via mod settings for cross-mod relay coverage.
@@ -88,6 +89,11 @@ namespace Strata
             if (CompStrataShaftLinkInjector.IsStrataPortalDef(portal.def))
             {
                 return true;
+            }
+            if (VqeVaultLinks.IsVaultPortal(portal))
+            {
+                // Vaults follow their own setting, not the foreign-portal one.
+                return VqeVaultLinks.CountsAsLevel(portal);
             }
             return StrataMod.Settings != null && StrataMod.Settings.foreignPortalLevelsEnabled;
         }
@@ -163,7 +169,7 @@ namespace Strata
                         map = OtherMapSafe(last),
                         firstStep = component[route.firstPortal],
                         depth = route.hops,
-                        arrivalCell = last.GetDestinationLocation(),
+                        arrivalCell = LandingCell(last, OtherMapSafe(last)),
                         travelCost = route.cost,
                     });
                 }
@@ -201,7 +207,7 @@ namespace Strata
 
             float result = -1f;
             List<MapPortal> component = ComponentPortals(other);
-            IntVec3 arrival = portal.GetDestinationLocation();
+            IntVec3 arrival = LandingCell(portal, other);
             if (component.Count > 0 && arrival.IsValid)
             {
                 List<LevelPathSearch.Route> routes = LevelPathSearch.FromCell(
@@ -427,7 +433,7 @@ namespace Strata
                 }
                 if (prefer && other == target)
                 {
-                    IntVec3 arrival = portal.GetDestinationLocation();
+                    IntVec3 arrival = LandingCell(portal, target);
                     if (!arrival.IsValid || !arrival.InBounds(target))
                     {
                         continue;
@@ -573,11 +579,32 @@ namespace Strata
 
         // The linked map on the far side of a portal, without ever triggering
         // pocket map generation.
+        // Where a pawn stands after taking 'portal' onto 'other'. Vanilla moves
+        // the pawn to the nearest standable cell when the landing itself is
+        // solid (VQE's 7x5 vault ramps), so reach checks must start there too.
+        internal static IntVec3 LandingCell(MapPortal portal, Map other)
+        {
+            IntVec3 cell = portal.GetDestinationLocation();
+            if (other == null || !cell.IsValid || !cell.InBounds(other) || cell.Walkable(other)
+                || Current.ProgramState != ProgramState.Playing)
+            {
+                return cell;
+            }
+            IntVec3 near = CellFinder.StandableCellNear(cell, other, 5f);
+            return near.IsValid ? near : cell;
+        }
+
         public static Map OtherMapSafe(MapPortal portal)
         {
             if (portal == null || !portal.Spawned)
             {
                 return null;
+            }
+            // VQE keeps its vault link in its own fields, and its GetOtherMap
+            // can create or delete a vault.
+            if (VqeVaultLinks.IsVaultPortal(portal))
+            {
+                return VqeVaultLinks.OtherMap(portal);
             }
             if (portal is PocketMapExit exit)
             {
