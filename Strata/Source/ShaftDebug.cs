@@ -383,13 +383,15 @@ namespace Strata
                 }
                 if (floor.mapPawns.FreeColonistsSpawnedCount == 0 && link.arrivalCell.IsValid)
                 {
-                    FloodFillerFog.FloodUnfog(CellFinder.StandableCellNear(link.arrivalCell, floor, 3f), floor);
+                    IntVec3 start = CellFinder.StandableCellNear(link.arrivalCell, floor, 3f);
+                    FloodFillerFog.FloodUnfog(start, floor);
                     // Far side of the open ground, so raiders have room to arrive away from them.
-                    IntVec3 home = GenRadial.RadialCellsAround(link.arrivalCell, 30f, true)
+                    IntVec3 home = GenRadial.RadialCellsAround(start, 30f, true)
                         .Where(c => c.InBounds(floor) && c.Standable(floor) && !c.Fogged(floor)
-                            && floor.reachability.CanReach(link.arrivalCell, c, PathEndMode.OnCell, TraverseMode.PassDoors))
-                        .DefaultIfEmpty(link.arrivalCell)
+                            && floor.reachability.CanReach(start, c, PathEndMode.OnCell, TraverseMode.PassDoors))
+                        .DefaultIfEmpty(start)
                         .Last();
+                    r.Info($"colonist placed {home.DistanceTo(start):F1} cells from the stairs");
                     Pawn settler = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
                     GenSpawn.Spawn(settler, home, floor);
                     r.Info($"put a colonist on the empty {floor} so raiders have someone to reach");

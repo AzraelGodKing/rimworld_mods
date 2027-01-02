@@ -258,6 +258,12 @@ namespace Strata
         public static ThingDef ExtensionDef(MapPortal car, int step)
         {
             Map map = car.Map;
+            // The car already goes that way itself, even before its level is open.
+            bool goesDown = car is Building_ElevatorDown || car is Building_ElevatorBuildUpLanding;
+            if (goesDown == step < 0)
+            {
+                return null;
+            }
             if (NextCar(map, car.Position, StrataDepth.Altitude(map) + step, null, null) != null)
             {
                 return null;
