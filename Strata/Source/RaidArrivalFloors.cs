@@ -34,7 +34,9 @@ namespace Strata
 
         private const float FallbackDistanceFromColonists = 10f;
 
-        private const int SpotTries = 400;
+        private const int MaxSearchCells = 40000;
+
+        private const int MaxSearchRoots = 16;
 
         public static RaidArrivalFloors Setting =>
             StrataMod.Settings?.raidArrivalFloors ?? RaidArrivalFloors.SurfaceOnly;
@@ -139,39 +141,69 @@ namespace Strata
         }
 
         // Deck: a walkable cell on the deck's edge. Underground: a walkable cell
-        // beside bare rock. Either way away from colonists and able to reach them.
+        // beside bare rock. Either way away from colonists and reachable from
+        // them: the search walks out from the colony's own floor space, so a
+        // small deck or dug-out area isn't lost in a whole-map random pick.
         private static bool TryFindSpot(Map map, bool deck, out IntVec3 spot)
         {
-            if (TryFindSpot(map, deck, MinDistanceFromColonists, out spot))
-            {
-                return true;
-            }
-            return TryFindSpot(map, deck, FallbackDistanceFromColonists, out spot);
-        }
-
-        private static bool TryFindSpot(Map map, bool deck, float minDistance, out IntVec3 spot)
-        {
+            spot = IntVec3.Invalid;
             IReadOnlyList<Pawn> colonists = map.mapPawns.FreeColonistsSpawned;
-            float minSq = minDistance * minDistance;
-            return CellFinderLoose.TryGetRandomCellWith(cell =>
+            var extraRoots = new List<IntVec3>();
+            for (int i = 0; i < colonists.Count; i++)
             {
-                if (!cell.Standable(map) || cell.GetEdifice(map) != null || cell.InNoBuildEdgeArea(map))
+                extraRoots.Add(colonists[i].Position);
+            }
+            List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+            for (int i = 0; i < buildings.Count && extraRoots.Count < MaxSearchRoots; i++)
+            {
+                IntVec3 c = buildings[i].InteractionCell;
+                if (c.InBounds(map) && c.Walkable(map))
                 {
-                    return false;
+                    extraRoots.Add(c);
                 }
-                if (deck ? !BesideOpenSky(map, cell) : !BesideRock(map, cell))
+            }
+            if (extraRoots.Count == 0)
+            {
+                return false;
+            }
+            IntVec3 root = extraRoots[0];
+            extraRoots.RemoveAt(0);
+
+            float bestSq = MinDistanceFromColonists * MinDistanceFromColonists;
+            float fallbackSq = FallbackDistanceFromColonists * FallbackDistanceFromColonists;
+            var far = new List<IntVec3>();
+            var near = new List<IntVec3>();
+            map.floodFiller.FloodFill(root, c => c.Walkable(map) && c.GetDoor(map) == null, c =>
+            {
+                if (!c.Standable(map) || c.GetEdifice(map) != null || c.InNoBuildEdgeArea(map) || c.Fogged(map))
                 {
-                    return false;
+                    return;
                 }
+                if (deck ? !BesideOpenSky(map, c) : !BesideRock(map, c))
+                {
+                    return;
+                }
+                float closest = float.MaxValue;
                 for (int i = 0; i < colonists.Count; i++)
                 {
-                    if (colonists[i].Position.DistanceToSquared(cell) < minSq)
-                    {
-                        return false;
-                    }
+                    closest = Mathf.Min(closest, colonists[i].Position.DistanceToSquared(c));
                 }
-                return map.reachability.CanReachColony(cell);
-            }, map, SpotTries, out spot);
+                if (closest >= bestSq)
+                {
+                    far.Add(c);
+                }
+                else if (closest >= fallbackSq)
+                {
+                    near.Add(c);
+                }
+            }, MaxSearchCells, false, extraRoots);
+            List<IntVec3> pool = far.Count > 0 ? far : near;
+            if (pool.Count == 0)
+            {
+                return false;
+            }
+            spot = pool.RandomElement();
+            return true;
         }
 
         private static bool BesideOpenSky(Map map, IntVec3 cell)

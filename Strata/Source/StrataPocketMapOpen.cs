@@ -71,6 +71,25 @@ namespace Strata
             return false;
         }
 
+        // Opens the level at once, rock fill included, for dev-mode checks that
+        // need the finished level in the same frame.
+        internal static Map OpenNow(MapPortal portal)
+        {
+            if (portal == null || !portal.Spawned)
+            {
+                return null;
+            }
+            if (!portal.PocketMapExists && !IsGenerating(portal))
+            {
+                int id = portal.thingIDNumber;
+                generatingPortalIds.Add(id);
+                foreach (object _ in OpenRoutine(portal, id))
+                {
+                }
+            }
+            return portal.PocketMapExists ? portal.PocketMap : LevelGraph.OtherMapSafe(portal);
+        }
+
         private static IEnumerable OpenRoutine(MapPortal portal, int id)
         {
             try

@@ -87,7 +87,7 @@ namespace Strata
             }
             var stairs = (Building_GrandStairsDown)GenSpawn.Spawn(ThingMaker.MakeThing(down), cell, map, Rot4.North);
             stairs.SetFaction(Faction.OfPlayer);
-            grandBelow = stairs.GetOtherMap();
+            grandBelow = StrataPocketMapOpen.OpenNow(stairs);
             var landing = stairs.exit as Building_GrandStairsUp;
             r.Check("grand stairwell opens or joins the level below", grandBelow != null && grandBelow != map);
             r.Check("grand landing spawned below", landing != null && landing.Spawned && landing.Map == grandBelow);
@@ -141,7 +141,7 @@ namespace Strata
             }
             var top = (Building_ElevatorDown)GenSpawn.Spawn(ThingMaker.MakeThing(carDef), cell, map, Rot4.North);
             top.SetFaction(Faction.OfPlayer);
-            Map b1 = top.GetOtherMap();
+            Map b1 = StrataPocketMapOpen.OpenNow(top);
             var b1Landing = top.exit as Building_ElevatorUp;
             r.Check("elevator opens or joins B1", b1 != null && b1Landing != null && b1Landing.Spawned);
             if (b1Landing == null || !b1Landing.Spawned)
@@ -157,7 +157,7 @@ namespace Strata
             }
             var b1Car = (Building_ElevatorDown)GenSpawn.Spawn(ThingMaker.MakeThing(carDef), b1CarCell, b1, Rot4.North);
             b1Car.SetFaction(Faction.OfPlayer);
-            Map b2 = b1Car.GetOtherMap();
+            Map b2 = StrataPocketMapOpen.OpenNow(b1Car);
             var b2Landing = b1Car.exit as Building_ElevatorUp;
             r.Check("second car opens or joins B2", b2 != null && b2 != b1 && b2Landing != null && b2Landing.Spawned);
             if (b2Landing == null || !b2Landing.Spawned)
@@ -207,7 +207,7 @@ namespace Strata
             }
             var tower = (Building_StairsBuildUp)GenSpawn.Spawn(ThingMaker.MakeThing(towerDef), cell, map, Rot4.North);
             tower.SetFaction(Faction.OfPlayer);
-            Map sky = tower.GetOtherMap();
+            Map sky = StrataPocketMapOpen.OpenNow(tower);
             r.Check("tower opens or joins a roof deck", sky != null && StrataMapUtility.IsUpperLevel(sky));
             if (sky == null)
             {
@@ -381,7 +381,8 @@ namespace Strata
                 {
                     continue;
                 }
-                if (floor.mapPawns.FreeColonistsSpawnedCount == 0 && link.arrivalCell.IsValid)
+                if (floor.mapPawns.FreeColonistsSpawnedCount == 0 && floor.listerBuildings.allBuildingsColonist.Count == 0
+                    && link.arrivalCell.IsValid)
                 {
                     IntVec3 start = CellFinder.StandableCellNear(link.arrivalCell, floor, 3f);
                     FloodFillerFog.FloodUnfog(start, floor);
@@ -395,6 +396,10 @@ namespace Strata
                     Pawn settler = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
                     GenSpawn.Spawn(settler, home, floor);
                     r.Info($"put a colonist on the empty {floor} so raiders have someone to reach");
+                }
+                else
+                {
+                    r.Info($"{floor}: {floor.mapPawns.FreeColonistsSpawnedCount} colonists, {floor.listerBuildings.allBuildingsColonist.Count} colony buildings");
                 }
                 int before = floor.mapPawns.SpawnedPawnsInFaction(enemy).Count;
                 StrataRaidArrival.ForcedFloorForTest = floor;
