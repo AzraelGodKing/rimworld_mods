@@ -158,6 +158,16 @@ namespace Strata
             return intent.purpose == RelayPurpose.Work ? intent.intendedWorkDefName : null;
         }
 
+        // The floor this pawn's stair trip is heading for, -1 when it has none.
+        public static int DestMapId(Pawn pawn)
+        {
+            if (pawn != null && intents.TryGetValue(pawn.thingIDNumber, out Intent intent))
+            {
+                return intent.destMapId;
+            }
+            return -1;
+        }
+
         public static int DepartureMapId(Pawn pawn)
         {
             if (pawn != null && departureMap.TryGetValue(pawn.thingIDNumber, out int mapId))

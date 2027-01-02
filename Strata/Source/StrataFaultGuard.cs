@@ -36,6 +36,7 @@ namespace Strata
             StorageCompat,
             VehicleFrameworkCompat,
             SisterModBridges,
+            PortalRides,
         }
 
         private const int TripThreshold = 8;

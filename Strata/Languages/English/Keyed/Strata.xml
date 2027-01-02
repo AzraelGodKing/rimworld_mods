@@ -658,4 +658,19 @@
   <Strata_AirMakerNoAirTank>Idle: no air tank with space on this power net.</Strata_AirMakerNoAirTank>
   <Strata_AirMakerNoOxygenTank>Idle: no oxygen tank with space on this power net.</Strata_AirMakerNoOxygenTank>
   <Strata_MaskCharge>Oxygen left: {0}</Strata_MaskCharge>
+  <Strata_ElevatorRideTo>Ride to...</Strata_ElevatorRideTo>
+  <Strata_ElevatorRideToDesc>Send the selected colonists up or down this elevator shaft to another floor in one ride. Elevators built beside each other's landings form one shaft, and riders stay in the car past the floors in between.</Strata_ElevatorRideToDesc>
+  <Strata_ShaftExtendDown>Extend shaft down</Strata_ShaftExtendDown>
+  <Strata_ShaftExtendUp>Extend shaft up</Strata_ShaftExtendUp>
+  <Strata_ShaftExtendDesc>Place a new {0} beside this one so the shaft reaches one more floor. Colonists heading further along the shaft ride straight through.</Strata_ShaftExtendDesc>
+  <Strata_ShaftExtend_NoRoom>No free cell beside this elevator to build the next car. Clear a spot next to it.</Strata_ShaftExtend_NoRoom>
+  <Strata_ShaftExtend_NeedsResearch>Needs the research for the {0} first.</Strata_ShaftExtend_NeedsResearch>
+  <Strata_Settings_RaidArrival>Raids arrive on</Strata_Settings_RaidArrival>
+  <Strata_Settings_RaidArrivalDesc>Which floors of a multi-floor colony an ordinary enemy raid can come in on. Quest raids and raids another mod has already placed are never moved.</Strata_Settings_RaidArrivalDesc>
+  <Strata_Settings_RaidArrivalSurface>The surface only</Strata_Settings_RaidArrivalSurface>
+  <Strata_Settings_RaidArrivalSurfaceDesc>Raids come in on the surface, the way they always have.</Strata_Settings_RaidArrivalSurfaceDesc>
+  <Strata_Settings_RaidArrivalDecks>The surface or a roof deck</Strata_Settings_RaidArrivalDecks>
+  <Strata_Settings_RaidArrivalDecksDesc>A raid can come in on a roof deck people live on: by drop pod, or climbing up the edge for factions without pods. The surface is twice as likely as any one deck.</Strata_Settings_RaidArrivalDecksDesc>
+  <Strata_Settings_RaidArrivalAny>Any floor</Strata_Settings_RaidArrivalAny>
+  <Strata_Settings_RaidArrivalAnyDesc>As above, and raiders can also break through the rock into an underground level people live on. The surface is twice as likely as any one other floor.</Strata_Settings_RaidArrivalAnyDesc>
 </LanguageData>

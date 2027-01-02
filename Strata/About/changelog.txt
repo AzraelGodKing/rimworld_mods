@@ -1,11 +1,12 @@
-5.3.0
-[h1]Strata — 5.3.0[/h1]
+5.4.0
+[h1]Strata — 5.4.0[/h1]
 [b]New[/b]
 [list]
-[*] Vanilla Quests Expanded - Ancients: a vault ramp on your home map now links its vault like a Strata stairwell. Work, hauling, building, food, rest, medical and other relays cross it both ways, and power crosses it once a conduit touches the ramp on each side. Vaults already in a save link as soon as you load. Vaults at quest sites stay separate maps. New setting "Ancient vaults count as levels" (on).
+[*] Grand stairwell and grand tower stairwell (Structure tab). A wide 3x3 two-lane staircase that opens or joins the level below or above like the normal one. Crossing takes half as long, and people coming off the far end spread out around the landing instead of piling onto one spot.
+[*] Elevator shafts. Elevators built beside each other's landings now work as one shaft: a colonist heading for a floor further along rides straight there in one trip instead of changing cars on every level. Each extra floor adds a little ride time. New "Ride to..." button on elevators sends the selected colonists to any floor the shaft reaches, and "Extend shaft down / up" places the next car in the right spot.
+[*] New setting "Raids arrive on" (Threats tab): the surface only (default, as before), the surface or a roof deck people live on, or any floor. Raiders reach a deck by drop pod or by climbing its edge, and an underground level by breaking through the rock. Quest raids are never moved.
 [/list]
-[b]Fixed[/b]
+[b]Changed[/b]
 [list]
-[*] Seamless Pockets no longer steers colonists on Strata's stairs, elevators and linked vaults at the same time as Strata does. The two fighting over the same pawns could leave colonists starving or breaking between floors. Seamless Pockets still handles every other portal.
-[*] VQE's vault ramps throw an error in the base game's arrival code, which ended the colonist's trip early and dropped their queued jobs. Strata now catches that error for vault ramps only, so a colonist relayed through a vault keeps their errand.
+[*] Shooting between a roof deck and the floor below now needs a real opening in the line of fire: the shot has to pass through open sky where it crosses the deck, and walls on either floor block it. Cover on the target's floor now counts, and shots come onto that floor at the opening, so anything in the way can catch them.
 [/list]

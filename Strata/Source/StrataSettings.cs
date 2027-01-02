@@ -90,6 +90,7 @@ namespace Strata
         public bool combinedLevelResources = false;
         public bool crossLevelCombatEnabled = true;
         public bool crossLevelAutoEngage = true;
+        public RaidArrivalFloors raidArrivalFloors = RaidArrivalFloors.SurfaceOnly;
         public bool gravshipLifeSupportEnabled = true;
         // Default off: new digs/towers stop at ±2 from the stack root. Existing floors keep working.
         public bool unlimitedLevelsEnabled = false;
@@ -209,6 +210,7 @@ namespace Strata
             Scribe_Values.Look(ref combinedLevelResources, "combinedLevelResources", defaultValue: false);
             Scribe_Values.Look(ref crossLevelCombatEnabled, "crossLevelCombatEnabled", defaultValue: true);
             Scribe_Values.Look(ref crossLevelAutoEngage, "crossLevelAutoEngage", defaultValue: true);
+            Scribe_Values.Look(ref raidArrivalFloors, "raidArrivalFloors", RaidArrivalFloors.SurfaceOnly);
             Scribe_Values.Look(ref gravshipLifeSupportEnabled, "gravshipLifeSupportEnabled", defaultValue: true);
             Scribe_Values.Look(ref unlimitedLevelsEnabled, "unlimitedLevelsEnabled", defaultValue: false);
             Scribe_Values.Look(ref magmaLayerEnabled, "magmaLayerEnabled", defaultValue: true);
@@ -685,6 +687,7 @@ namespace Strata
         private void DrawThreatsTab(Listing_Standard listing)
         {
             Check(listing, "Strata_Settings_RaidPursuit", ref Settings.raidPursuitEnabled, "Strata_Settings_RaidPursuitDesc");
+            DrawRaidArrivalSelector(listing);
             Check(listing, "Strata_Settings_B1Infestations", ref Settings.b1InfestationsEnabled, "Strata_Settings_B1InfestationsDesc");
             Check(listing, "Strata_Settings_NoiseInfestation", ref Settings.noiseInfestationEnabled, "Strata_Settings_NoiseInfestationDesc");
             if (Settings.noiseInfestationEnabled)
@@ -817,6 +820,24 @@ namespace Strata
                 Find.WindowStack.Add(new FloatMenu(options));
             }
             listing.Gap(2f);
+        }
+
+        private static void DrawRaidArrivalSelector(Listing_Standard listing)
+        {
+            listing.Label("Strata_Settings_RaidArrival".Translate(), tooltip: "Strata_Settings_RaidArrivalDesc".Translate());
+            RaidArrivalRadio(listing, RaidArrivalFloors.SurfaceOnly, "Strata_Settings_RaidArrivalSurface");
+            RaidArrivalRadio(listing, RaidArrivalFloors.SurfaceAndDecks, "Strata_Settings_RaidArrivalDecks");
+            RaidArrivalRadio(listing, RaidArrivalFloors.AnyFloor, "Strata_Settings_RaidArrivalAny");
+            listing.Gap(4f);
+        }
+
+        private static void RaidArrivalRadio(Listing_Standard listing, RaidArrivalFloors value, string key)
+        {
+            if (listing.RadioButton(("  " + key.Translate()), Settings.raidArrivalFloors == value,
+                    tooltip: (key + "Desc").Translate()))
+            {
+                Settings.raidArrivalFloors = value;
+            }
         }
 
         private static void DrawAtmosphereQualitySelector(Listing_Standard listing)

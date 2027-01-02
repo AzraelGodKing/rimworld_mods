@@ -652,4 +652,19 @@
   <Strata_AirMakerNoAirTank>闲置：此电网上没有还有空间的空气罐。</Strata_AirMakerNoAirTank>
   <Strata_AirMakerNoOxygenTank>闲置：此电网上没有还有空间的氧气罐。</Strata_AirMakerNoOxygenTank>
   <Strata_MaskCharge>剩余氧气：{0}</Strata_MaskCharge>
+  <Strata_ElevatorRideTo>乘坐至……</Strata_ElevatorRideTo>
+  <Strata_ElevatorRideToDesc>让选中的殖民者一次乘坐这个电梯井到达另一层。彼此紧挨着对方落点建造的电梯组成一个电梯井，乘客会直接经过中间的楼层。</Strata_ElevatorRideToDesc>
+  <Strata_ShaftExtendDown>向下延伸电梯井</Strata_ShaftExtendDown>
+  <Strata_ShaftExtendUp>向上延伸电梯井</Strata_ShaftExtendUp>
+  <Strata_ShaftExtendDesc>在旁边放置一个{0}，让电梯井多通一层。要去更远楼层的殖民者会直接乘坐到底。</Strata_ShaftExtendDesc>
+  <Strata_ShaftExtend_NoRoom>电梯旁没有空位来建造下一节。请在旁边清出一个位置。</Strata_ShaftExtend_NoRoom>
+  <Strata_ShaftExtend_NeedsResearch>需要先完成{0}的研究。</Strata_ShaftExtend_NeedsResearch>
+  <Strata_Settings_RaidArrival>袭击到达的楼层</Strata_Settings_RaidArrival>
+  <Strata_Settings_RaidArrivalDesc>普通敌人袭击可以从多层殖民地的哪些楼层进入。任务袭击和已被其他模组安排好的袭击不会被移动。</Strata_Settings_RaidArrivalDesc>
+  <Strata_Settings_RaidArrivalSurface>仅地表</Strata_Settings_RaidArrivalSurface>
+  <Strata_Settings_RaidArrivalSurfaceDesc>袭击照旧从地表进入。</Strata_Settings_RaidArrivalSurfaceDesc>
+  <Strata_Settings_RaidArrivalDecks>地表或屋顶平台</Strata_Settings_RaidArrivalDecks>
+  <Strata_Settings_RaidArrivalDecksDesc>袭击可能从有人居住的屋顶平台进入：乘空投舱，没有空投舱的派系则沿边缘爬上来。地表的几率是任一平台的两倍。</Strata_Settings_RaidArrivalDecksDesc>
+  <Strata_Settings_RaidArrivalAny>任意楼层</Strata_Settings_RaidArrivalAny>
+  <Strata_Settings_RaidArrivalAnyDesc>同上，袭击者还可能凿穿岩石进入有人居住的地下层。地表的几率是任一其他楼层的两倍。</Strata_Settings_RaidArrivalAnyDesc>
 </LanguageData>

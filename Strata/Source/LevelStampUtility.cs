@@ -18,6 +18,8 @@ namespace Strata
             "Strata_StairsBuildUp", "Strata_BuildUpLanding",
             "Strata_DigDownShaft",
             "Strata_RampDown", "Strata_RampUp",
+            "Strata_GrandStairsDown", "Strata_GrandStairsUp",
+            "Strata_GrandStairsBuildUp", "Strata_GrandBuildUpLanding",
             "Strata_AncientColonyStairsDown",
             "Strata_GravshipStairsDown", "Strata_GravshipStairsUp",
             "Strata_GravshipStairsBuildUp", "Strata_GravshipBuildUpLanding",

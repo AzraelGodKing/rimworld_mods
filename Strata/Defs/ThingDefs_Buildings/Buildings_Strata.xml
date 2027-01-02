@@ -313,6 +313,200 @@ Ramps are the only way large animals can change level (see the "Large animals ne
     </building>
   </ThingDef>
 
+  <!-- ============ Grand stairwell (down) ============ -->
+  <!-- A 3x3 two-lane stairwell. Opens or joins the level below like an
+       excavated stairwell; pawns take it faster and fan out on arrival. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Strata_GrandStairsDown</defName>
+    <label>grand stairwell</label>
+    <description>A wide, two-lane staircase carved down into the rock. It works like an excavated stairwell: it opens a new underground level, or joins the one already below, and colonists use it on their own. Wire it into each level's grid to pool power, and seal it like any stairwell.
+
+Nobody waits on anybody here: crossing takes half as long as on a normal stairwell, and people coming off the far end spread out around the landing instead of piling onto one spot. It takes more digging than a normal stairwell. It cannot be deconstructed while anyone is still below.</description>
+    <thingClass>Strata.Building_GrandStairsDown</thingClass>
+    <graphicData>
+      <texPath>Strata/Buildings/GrandStairsTop/GrandStairsTop</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <uiIconScale>0.85</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <statBases>
+      <WorkToBuild>20000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>100</WoodLog>
+      <Steel>60</Steel>
+    </costList>
+    <portal>
+      <pocketMapGenerator>Strata_UndergroundLevel</pocketMapGenerator>
+      <exitDef>Strata_GrandStairsUp</exitDef>
+      <pocketMapSize>200</pocketMapSize>
+    </portal>
+    <designationCategory>Structure</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <placeWorkers>
+      <li>Strata.PlaceWorker_LevelExcavation</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Strata.CompPowerShaft</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="Strata.CompProperties_StairwellControl"/>
+    </comps>
+    <researchPrerequisites>
+      <li>Strata_DiggingDown</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <!-- Bottom of a grand stairwell, spawned on the level below. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Strata_GrandStairsUp</defName>
+    <label>grand stairwell up</label>
+    <description>The bottom landing of a grand stairwell, a wide two-lane staircase back up to the level above. Wire your local grid into it so power can pool with the level above. It cannot be deconstructed; it is the way home.</description>
+    <thingClass>Strata.Building_GrandStairsUp</thingClass>
+    <graphicData>
+      <texPath>Strata/Buildings/GrandStairsBottom/GrandStairsBottom</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <uiIconScale>0.85</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Strata.CompPowerShaft</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+    </comps>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <!-- ============ Grand tower stairwell (up) ============ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Strata_GrandStairsBuildUp</defName>
+    <label>grand tower stairwell</label>
+    <description>A wide, two-lane stair tower that opens a new outdoor floor above this map, or joins the one already there, just like a tower stairwell. The upper map is a roof deck: you can only walk and build where this floor is roofed, plus a plaza around the shaft. Requires building up research.
+
+Nobody waits on anybody here: crossing takes half as long as on a normal stairwell, and people coming off the far end spread out around the landing. It cannot be deconstructed while anyone is still above.</description>
+    <thingClass>Strata.Building_GrandStairsBuildUp</thingClass>
+    <graphicData>
+      <texPath>Strata/Buildings/GrandStairsBottom/GrandStairsBottom</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <uiIconScale>0.85</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <statBases>
+      <WorkToBuild>20000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>130</WoodLog>
+      <Steel>70</Steel>
+    </costList>
+    <portal>
+      <pocketMapGenerator>Strata_UpperLevel</pocketMapGenerator>
+      <exitDef>Strata_GrandBuildUpLanding</exitDef>
+      <pocketMapSize>200</pocketMapSize>
+    </portal>
+    <designationCategory>Structure</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <placeWorkers>
+      <li>Strata.PlaceWorker_LevelBuildUp</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Strata.CompPowerShaft</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="Strata.CompProperties_StairwellControl"/>
+    </comps>
+    <researchPrerequisites>
+      <li>Strata_BuildingUp</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <!-- Top of a grand tower stairwell, spawned on the floor above. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Strata_GrandBuildUpLanding</defName>
+    <label>grand tower landing</label>
+    <description>The upper landing of a grand tower stairwell, a wide two-lane staircase back down to the floor below. Wire this floor into it so power can pool with the level beneath. It cannot be deconstructed; it is the way down.</description>
+    <thingClass>Strata.Building_GrandBuildUpLanding</thingClass>
+    <graphicData>
+      <texPath>Strata/Buildings/GrandStairsTop/GrandStairsTop</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <uiIconScale>0.85</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>Strata.CompPowerShaft</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+    </comps>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
   <!-- ============ Stairwell up (spawned at the bottom of the stairs) ============ -->
   <ThingDef ParentName="Strata_ColonyStairsUpGraphic">
     <defName>Strata_StairsUp</defName>

@@ -17,9 +17,17 @@ namespace Strata
         {
             public Map targetMap;
             public float distance;
+            // Where the round comes onto the target's floor: the open-sky cell it
+            // passes through, in the target map's coordinates. Invalid for arc fire.
+            public IntVec3 entryCell;
         }
 
         public const float GapHeight = 4f;
+
+        // Heights above a floor: a standing shooter's eye, and the middle of a target.
+        private const float ShooterHeight = 1.5f;
+
+        private const float TargetHeight = 0.6f;
 
         internal static readonly Dictionary<int, Thing> PendingTargets = new Dictionary<int, Thing>();
 
@@ -232,35 +240,46 @@ namespace Strata
             return t != null && t.defName == UpperDeckUtility.OpenSkyDefName;
         }
 
-        private static bool ExposedToGap(Map skyMap, IntVec3 col)
+        // The open-sky cell where the straight line from shooter to target passes
+        // the deck, in sky-map coordinates. A shot only goes between floors
+        // through a real opening: if the line meets solid deck there, it is
+        // blocked. A shooter leans over the edge it stands at, and a target
+        // standing on the deck is hit from just past the deck's edge.
+        private static bool TryFindOpening(Map skyMap, IntVec3 skyShooter, IntVec3 skyTarget, bool shootingDown,
+            out IntVec3 opening)
         {
-            if (IsOpenSky(skyMap, col)) return true;
-            for (int i = 0; i < 4; i++)
+            opening = IntVec3.Invalid;
+            float from = shootingDown ? GapHeight + ShooterHeight : ShooterHeight;
+            float to = shootingDown ? TargetHeight : GapHeight + TargetHeight;
+            float t = Mathf.Abs(from - GapHeight) / Mathf.Abs(from - to);
+            IntVec3 cell = Vector3.Lerp(skyShooter.ToVector3Shifted(), skyTarget.ToVector3Shifted(), t).ToIntVec3();
+            if (cell == skyShooter)
             {
-                IntVec3 n = col + GenAdj.CardinalDirections[i];
-                if (IsOpenSky(skyMap, n)) return true;
+                cell = NextCellAlong(skyShooter, skyTarget);
             }
-            return false;
+            else if (cell == skyTarget)
+            {
+                cell = NextCellAlong(skyTarget, skyShooter);
+            }
+            if (!IsOpenSky(skyMap, cell))
+            {
+                return false;
+            }
+            opening = cell;
+            return true;
         }
 
-        private static bool HasApertureTowards(Map skyMap, IntVec3 from, IntVec3 to)
+        // The first cell after 'from' on the line to 'to', or 'to' when they touch.
+        private static IntVec3 NextCellAlong(IntVec3 from, IntVec3 to)
         {
-            if (IsOpenSky(skyMap, from)) return true;
-            for (int i = 0; i < 4; i++)
-            {
-                IntVec3 n = from + GenAdj.CardinalDirections[i];
-                if (IsOpenSky(skyMap, n)) return true;
-            }
-
-            IntVec3 delta = to - from;
-            int limit = Mathf.Max(1, (int)(delta.LengthHorizontal * 0.5f));
-            int nSeen = 0;
             foreach (IntVec3 c in GenSight.PointsOnLineOfSight(from, to))
             {
-                if (++nSeen > limit) break;
-                if (IsOpenSky(skyMap, c)) return true;
+                if (c != from)
+                {
+                    return c;
+                }
             }
-            return false;
+            return to;
         }
 
         public static Verb GetRangedVerb(Pawn p)
@@ -313,22 +332,23 @@ namespace Strata
             IntVec3 skyTarget = ToSkyCell(targetMap, skyMap, targetPos);
             if (!skyTarget.InBounds(skyMap) || !skyShooter.InBounds(skyMap)) return false;
 
-            if (shooterMap == skyMap)
+            bool shootingDown = shooterMap == skyMap;
+            if (!TryFindOpening(skyMap, skyShooter, skyTarget, shootingDown, out IntVec3 opening)) return false;
+            Map surfaceMap = shootingDown ? targetMap : shooterMap;
+            IntVec3 openingBelow = StrataLevelCoords.Translate(opening, skyMap, surfaceMap);
+            if (!openingBelow.InBounds(surfaceMap) || surfaceMap.roofGrid.Roofed(openingBelow)) return false;
+
+            // Above the deck the line runs over the upper floor, below it over the
+            // lower one: walls on either stretch block it.
+            if (shootingDown)
             {
-                // Shooting down: target column must be open sky; shooter needs an aperture.
-                if (!IsOpenSky(skyMap, skyTarget)) return false;
-                if (!HasApertureTowards(skyMap, skyShooter, skyTarget)) return false;
+                if (!GenSight.LineOfSight(skyShooter, opening, skyMap, skipFirstCell: true)) return false;
+                if (!GenSight.LineOfSight(openingBelow, targetPos, surfaceMap)) return false;
             }
             else
             {
-                // Shooting up: shooter outdoors, target exposed at open sky.
-                if (shooterMap.roofGrid.Roofed(sCol)) return false;
-                if (!ExposedToGap(skyMap, skyTarget)) return false;
-            }
-
-            if (!GenSight.LineOfSight(skyShooter, skyTarget, skyMap, skipFirstCell: true))
-            {
-                return false;
+                if (!GenSight.LineOfSight(sCol, openingBelow, surfaceMap, skipFirstCell: true)) return false;
+                if (!GenSight.LineOfSight(opening, skyTarget, skyMap)) return false;
             }
 
             IntVec3 delta = skyTarget - skyShooter;
@@ -338,7 +358,12 @@ namespace Strata
             float min = verb.verbProps.minRange;
             if (min > 0f && dist < min) return false;
 
-            shot = new GapShot { targetMap = targetMap, distance = dist };
+            shot = new GapShot
+            {
+                targetMap = targetMap,
+                distance = dist,
+                entryCell = shootingDown ? openingBelow : opening,
+            };
             return true;
         }
 
@@ -377,17 +402,23 @@ namespace Strata
                 if (projDef == null) return false;
 
                 Map targetMap = shot.targetMap;
-                IntVec3 delta = StrataLevelCoords.Translate(shooter.Position, shooter.Map, targetMap) - target.Position;
-                Vector3 away = delta.ToVector3();
-                away.y = 0f;
-                away = away.sqrMagnitude > 0.001f ? away.normalized : Vector3.forward;
-                float back = Mathf.Min(2f, Mathf.Max(1f, shot.distance - 1f));
-                Vector3 launchPos = target.DrawPos + away * back;
-                IntVec3 spawnCell = launchPos.ToIntVec3();
-                if (!spawnCell.InBounds(targetMap))
+                // The round comes onto the target's floor at the opening it fell or
+                // rose through, so cover and anything in the way on that floor count.
+                IntVec3 spawnCell = shot.entryCell;
+                Vector3 launchPos = spawnCell.ToVector3Shifted();
+                if (!spawnCell.InBounds(targetMap) || spawnCell == target.Position)
                 {
-                    spawnCell = target.Position;
-                    launchPos = target.DrawPos;
+                    IntVec3 delta = StrataLevelCoords.Translate(shooter.Position, shooter.Map, targetMap) - target.Position;
+                    Vector3 away = delta.ToVector3();
+                    away.y = 0f;
+                    away = away.sqrMagnitude > 0.001f ? away.normalized : Vector3.forward;
+                    launchPos = target.DrawPos + away;
+                    spawnCell = launchPos.ToIntVec3();
+                    if (!spawnCell.InBounds(targetMap))
+                    {
+                        spawnCell = target.Position;
+                        launchPos = target.DrawPos;
+                    }
                 }
 
                 if (StrataCombatExtendedSoftCompat.IsLaunchVerb(verb))
@@ -406,7 +437,15 @@ namespace Strata
                 bool hit = Rand.Chance(hitChance);
                 Thing equipment = verb.EquipmentSource;
 
-                if (hit)
+                Thing cover = hit ? CoverToHitInstead(target, spawnCell, targetMap) : null;
+
+                if (cover != null)
+                {
+                    projectile.Launch(shooter, launchPos, cover, target,
+                        ProjectileHitFlags.NonTargetWorld | ProjectileHitFlags.NonTargetPawns,
+                        preventFriendlyFire: false, equipment, cover.def);
+                }
+                else if (hit)
                 {
                     ProjectileHitFlags flags = ProjectileHitFlags.IntendedTarget;
                     if (!target.def.destroyable || target.def.Fillage == FillCategory.Full)
@@ -433,6 +472,23 @@ namespace Strata
                 Log.WarningOnce("[Strata] Cross-level fire failed: " + e.Message, 0x5B71005);
                 return false;
             }
+        }
+
+        // Vanilla's cover roll, seen from where the round comes onto the target's
+        // floor: the cover it hits instead, or null when the shot gets past.
+        private static Thing CoverToHitInstead(Thing target, IntVec3 from, Map map)
+        {
+            if (!target.def.CanBenefitFromCover)
+            {
+                return null;
+            }
+            float block = CoverUtility.CalculateOverallBlockChance(target, from, map);
+            if (block <= 0f || !Rand.Chance(block))
+            {
+                return null;
+            }
+            List<CoverInfo> covers = CoverUtility.CalculateCoverGiverSet(target, from, map);
+            return covers.TryRandomElementByWeight(c => c.BlockChance, out CoverInfo picked) ? picked.Thing : null;
         }
 
         public static IntVec3 FindFiringCell(Pawn shooter, Thing target, Verb verb)
