@@ -41,7 +41,9 @@ namespace Strata
         }
 
         // A free cell on the ring around the far landing, preferring the one
-        // with the fewest pawns on it. Falls back to the vanilla spot.
+        // with the fewest pawns on it. Falls back to the vanilla spot. A level
+        // nobody has visited yet is still fogged around its landing, so a
+        // fogged pick is revealed the way a pawn walking there would.
         public static IntVec3 SpreadArrivalCell(Map destMap, IntVec3 landingCell)
         {
             if (destMap == null || !landingCell.IsValid || !landingCell.InBounds(destMap))
@@ -57,7 +59,7 @@ namespace Strata
             int fewest = int.MaxValue;
             foreach (IntVec3 cell in landing.OccupiedRect().ExpandedBy(1).EdgeCells)
             {
-                if (!cell.InBounds(destMap) || !cell.Standable(destMap) || cell.Fogged(destMap))
+                if (!cell.InBounds(destMap) || !cell.Standable(destMap))
                 {
                     continue;
                 }
@@ -82,6 +84,10 @@ namespace Strata
             }
             IntVec3 picked = tmpCells.Count > 0 ? tmpCells.RandomElement() : landingCell;
             tmpCells.Clear();
+            if (picked != landingCell && picked.Fogged(destMap))
+            {
+                FloodFillerFog.FloodUnfog(picked, destMap);
+            }
             return picked;
         }
     }

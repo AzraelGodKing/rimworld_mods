@@ -21,6 +21,7 @@ namespace Strata
         private static Pawn shaftRider;
         private static Map grandBelow;
         private static Map shaftTarget;
+        private static bool godModeBefore;
 
         private sealed class Report
         {
@@ -56,6 +57,11 @@ namespace Strata
         {
             Map map = Find.CurrentMap;
             var r = new Report("Shafts test");
+            // New floors need Digging down / Building up; god mode skips that
+            // so the test runs on a fresh colony. "Shafts test: report" turns it off again.
+            godModeBefore = DebugSettings.godMode;
+            DebugSettings.godMode = true;
+            r.Info("god mode on until \"Shafts test: report\"");
             GrandStairsChecks(map, r);
             ElevatorShaftChecks(map, r);
             OpeningChecks(map, r);
@@ -168,6 +174,7 @@ namespace Strata
                 floors.Any(f => f.floor == b1) && floors.Any(f => f.floor == map));
 
             // Riding up needs no power, so it can run without wiring anything.
+            FloodFillerFog.FloodUnfog(CellFinder.StandableCellNear(b2Landing.Position, b2, 3f), b2);
             shaftRider = SpawnAnimal("Cat", b2Landing.Position, b2);
             shaftTarget = map;
             if (shaftRider == null)
@@ -335,6 +342,7 @@ namespace Strata
         private static void ShaftsReport()
         {
             var r = new Report("Shafts test report");
+            DebugSettings.godMode = godModeBefore;
             int below = grandRiders.Count(p => p != null && p.MapHeld == grandBelow);
             foreach (Pawn p in grandRiders)
             {
@@ -372,6 +380,19 @@ namespace Strata
                 if (link.depth != 1)
                 {
                     continue;
+                }
+                if (floor.mapPawns.FreeColonistsSpawnedCount == 0 && link.arrivalCell.IsValid)
+                {
+                    FloodFillerFog.FloodUnfog(CellFinder.StandableCellNear(link.arrivalCell, floor, 3f), floor);
+                    // Far side of the open ground, so raiders have room to arrive away from them.
+                    IntVec3 home = GenRadial.RadialCellsAround(link.arrivalCell, 30f, true)
+                        .Where(c => c.InBounds(floor) && c.Standable(floor) && !c.Fogged(floor)
+                            && floor.reachability.CanReach(link.arrivalCell, c, PathEndMode.OnCell, TraverseMode.PassDoors))
+                        .DefaultIfEmpty(link.arrivalCell)
+                        .Last();
+                    Pawn settler = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+                    GenSpawn.Spawn(settler, home, floor);
+                    r.Info($"put a colonist on the empty {floor} so raiders have someone to reach");
                 }
                 int before = floor.mapPawns.SpawnedPawnsInFaction(enemy).Count;
                 StrataRaidArrival.ForcedFloorForTest = floor;
