@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Raiders coming in on a roof deck or an underground level (the "Raids
+       arrive on" setting). Never picked by the storyteller on its own. -->
+  <PawnsArrivalModeDef>
+    <defName>Strata_OtherFloorArrival</defName>
+    <workerClass>Strata.PawnsArrivalModeWorker_StrataOtherFloor</workerClass>
+    <textEnemy>A group of {0} from {1} has broken in on another floor of your colony. Watch the stairs.</textEnemy>
+    <textFriendly>A group of friendly {0} from {1} has come in on another floor of your colony.</textFriendly>
+    <textWillArrive>{0_pawnsPluralDef} will come in on another floor of your colony.</textWillArrive>
+  </PawnsArrivalModeDef>
+
+</Defs>

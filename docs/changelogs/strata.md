@@ -1,11 +1,23 @@
 # Changelog
 
 Player-facing release notes for Strata (Steam Workshop style).
-**Version:** `5.2.0` in `About.xml` `modVersion`. Player.log: `[Strata] v5.2.0 loaded from ... (modified ...); ramps-v1.` via `ModVersionLog.Write`.
+**Version:** `5.4.0` in `About.xml` `modVersion`. Player.log: `[Strata] v5.4.0 loaded from ... (modified ...); grand-stairs-v1.` via `ModVersionLog.Write`.
 
-**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `ramps-v1` in `StrataBuildInfo.BuildStamp`.
+**Build stamp:** each DLL logs the stamp as extra text after the path. Current stamp is `grand-stairs-v1` in `StrataBuildInfo.BuildStamp`.
 
 ## [Unreleased]
+
+## [5.4.0]
+
+Player-facing version **5.4.0**. Stamp `grand-stairs-v1`. No save changes. New defs `Strata_GrandStairsDown` / `Strata_GrandStairsUp` / `Strata_GrandStairsBuildUp` / `Strata_GrandBuildUpLanding` and `PawnsArrivalModeDef` `Strata_OtherFloorArrival`; new setting key `raidArrivalFloors` (default `SurfaceOnly`). Ideas taken from As above, So below 2 (described, not copied).
+
+### Added
+- **Grand stairwells** (`GrandStairs.cs`, 3x3, art in `Textures/Strata/Buildings/GrandStairsTop|Bottom`, made from the colony stair art with a second lane). Subclasses of the stairwell, tower stairwell and both landings, so opening, joining, power tie, seal, one-way switch, heat exchange and relays are unchanged. `Patch_EnterPortalRide` (postfix on `JobDriver_EnterPortal.MakeNewToils`) cuts the 90-tick enter wait to 45 and, in the arrival toil, lands the pawn on the least crowded free cell of the ring around the far landing (`StrataGrandStairs.SpreadArrivalCell`) instead of the first standable cell vanilla picks, which every arrival shared. Path cost 14.
+- **Elevator shafts** (`StrataExpressElevator.cs`): colony elevators within 3.9 cells of the previous car's landing form a shaft. `PlanRide` follows the shaft from the boarded car toward the rider's floor (the `PortalRelayChain` trip's `DestMapId`, or a "Ride to..." order kept for 5000 ticks), one altitude step per car, stopping at any car that is unpowered, sealed, closed to the pawn, or whose floor can't reach the destination. The same patch stretches the wait to 90 + 25 per extra floor and spawns the pawn at the last car's landing, running that car's `OnEntered` (relay, dock, pursuit notifications). No express ride while carrying loading-dock goods. Gravship shafts are excluded. New `CompElevatorControls` gizmos: "Ride to..." (float menu of every floor the shaft reaches) and "Extend shaft down/up" (blueprint for the next car on the nearest free cell beside this one; research-gated).
+- **Raids arrive on** setting (`RaidArrivalFloors.cs`, Threats tab). Prefix on `IncidentWorker_Raid.TryGenerateRaidInfo` for `IncidentWorker_RaidEnemy` only, skipped when arrival mode, strategy, spawn centre or quest is already set. Draws a floor from the surface (weight 2) and each linked deck (and, on Any floor, underground level) that has a colonist or 8+ colony buildings and a valid spot: a deck-edge cell beside open sky, or an underground cell beside natural rock, 18 cells (else 10) from colonists and able to reach the colony. The raid is still generated for the surface (pocket maps are off the world grid); the chosen floor waits in a `ConditionalWeakTable` keyed on the parms, and `Arrive` moves `parms.target` to it so the letter and lord belong to that floor. It uses `ImmediateAttack` and `Strata_OtherFloorArrival` (drop pods on decks for Industrial+ factions, otherwise spawn at the spot, with rubble and a collapse sound underground). Raid pursuit takes it from there.
+
+### Changed
+- **Cross-level fire needs a real opening** (`StrataCrossLevelCombat.CanFireFrom`). The old test only asked for open sky next to either end or in the first half of the line. Now the straight line from a shooter's eye (1.5 above its floor) to the target's middle (0.6) must cross the deck (4 up) over an open-sky cell that is unroofed below; a shooter may lean over the edge it stands at. Sight is checked on the upper map above the deck and on the lower map below it. Shooting up no longer needs the shooter's own cell unroofed; the line decides. `GapShot.entryCell` is where the round comes onto the target's floor: `Fire` spawns the projectile there (not 1-2 cells from the target) and rolls vanilla cover from that cell (`CoverUtility`), hitting the cover instead like `Verb_LaunchProjectile` does. Arc fire is unchanged.
 
 ## [5.2.0]
 

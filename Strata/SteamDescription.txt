@@ -36,7 +36,8 @@ With Natural gases on, every cell of your levels and home map has its own oxygen
 [*] Research [b]digging down[/b], build an excavated stairwell, open a full-size rock level under your map
 [*] Deeper floors need [b]deep excavation[/b]; extra shafts join the same level
 [*] Thick rock roof — no drop pods, mortars, or weather from the sky
-[*] Elevators: compact 1×1 cars (power to descend; ride up even if power fails)
+[*] Elevators: compact 1×1 cars (power to descend; ride up even if power fails). Build each car beside the last one's landing and they form one shaft: riders go straight to their floor, and [b]Ride to...[/b] sends anyone to any floor on it
+[*] Grand stairwells: wide 3×3 two-lane stairs, twice as quick, and arrivals spread out instead of piling up
 [/list]
 
 [h2]Build up[/h2]
@@ -60,7 +61,7 @@ Other multi-level mods leave each floor an island. Strata’s job relay treats t
 No micromanagement: you designate, they commute.
 
 [h2]Cross-level combat[/h2]
-Pawns, turrets, and mortars can fire through open shafts and sky holes. Auto-engage keeps decks and underfloors in the fight without hopping maps by hand.
+Pawns, turrets, and mortars can fire through open sky between a roof deck and the floor below, but only when the line of fire really passes through the opening. Cover on the far floor counts. Auto-engage keeps decks and underfloors in the fight without hopping maps by hand.
 
 [h2]Heat, smoke, and air[/h2]
 [list]
@@ -88,7 +89,7 @@ Ship-only stairwells open A+/B+ pockets that travel on launch and reattach on la
 [b]Vanilla Quests Expanded - Ancients:[/b] a vault ramp on your home map links its vault as a level (relays both ways, power through the ramp). [b]Seamless Pockets:[/b] leaves Strata's stairs, elevators and linked vaults to Strata and keeps every other portal.
 
 [h2]Events that know which way is up[/h2]
-Sky threats stay upstairs. Below: infestations, cave-ins, gas pockets, firestorms, deep sieges, cave breakthroughs, rich ore, burrowing raiders. World sites (collapsed mine, sealed vault, geothermal vent, sunken ruins) and optional ancient surface stairheads. Seal a stairwell to contain gas or bugs — and your own colonists.
+Optionally, raids can come in on a lived-in roof deck or even break through the rock into a basement. Sky threats stay upstairs. Below: infestations, cave-ins, gas pockets, firestorms, deep sieges, cave breakthroughs, rich ore, burrowing raiders. World sites (collapsed mine, sealed vault, geothermal vent, sunken ruins) and optional ancient surface stairheads. Seal a stairwell to contain gas or bugs — and your own colonists.
 
 [h2]Performance[/h2]
 Every level is a full map. By default it matches your map size, so on large maps (300×300+) each opened floor costs real FPS. Lightweight ticking and the vacant-level and background throttles help, and in mod options you can open new B levels at 75% or 50% and size new roof decks to the roofs below. Default level cap ±2 (Unlimited off).

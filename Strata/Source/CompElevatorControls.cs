@@ -89,6 +89,68 @@ namespace Strata
                     }
                 },
             };
+
+            if (!StrataExpressElevator.IsShaftCar(portal) || portal.Faction != Faction.OfPlayer)
+            {
+                yield break;
+            }
+
+            List<(Map floor, MapPortal board)> floors = StrataExpressElevator.ShaftFloors(portal);
+            if (floors.Count > 1)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "Strata_ElevatorRideTo".Translate(),
+                    defaultDesc = "Strata_ElevatorRideToDesc".Translate(),
+                    icon = ContentFinder<Texture2D>.Get("UI/Commands/LaunchReport", reportFailure: false)
+                        ?? BaseContent.BadTex,
+                    action = () => ShowRideMenu(portal),
+                };
+            }
+
+            foreach (int step in new[] { -1, 1 })
+            {
+                ThingDef next = StrataExpressElevator.ExtensionDef(portal, step);
+                if (next == null)
+                {
+                    continue;
+                }
+                var extend = new Command_Action
+                {
+                    defaultLabel = (step < 0 ? "Strata_ShaftExtendDown" : "Strata_ShaftExtendUp").Translate(),
+                    defaultDesc = "Strata_ShaftExtendDesc".Translate(next.LabelCap),
+                    icon = next.uiIcon,
+                    action = () =>
+                    {
+                        if (!StrataExpressElevator.TryPlaceExtension(portal, next, out string message))
+                        {
+                            Messages.Message(message, portal, MessageTypeDefOf.RejectInput, historical: false);
+                        }
+                    },
+                };
+                if (!next.IsResearchFinished)
+                {
+                    extend.Disable("Strata_ShaftExtend_NeedsResearch".Translate(next.LabelCap));
+                }
+                yield return extend;
+            }
+        }
+
+        private static void ShowRideMenu(MapPortal portal)
+        {
+            List<(Map floor, MapPortal board)> floors = StrataExpressElevator.ShaftFloors(portal);
+            var options = new List<FloatMenuOption>();
+            for (int i = 0; i < floors.Count; i++)
+            {
+                (Map floor, MapPortal board) = floors[i];
+                options.Add(new FloatMenuOption(
+                    StrataModderApi.LevelLabel(floor),
+                    () => StrataExpressElevator.OrderRide(board, floor)));
+            }
+            if (options.Count > 0)
+            {
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
         }
 
         private static void CallSelected(MapPortal portal)

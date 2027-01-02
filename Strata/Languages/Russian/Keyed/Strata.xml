@@ -651,4 +651,19 @@
   <Strata_AirMakerNoAirTank>Простаивает: в этой электросети нет бака для воздуха со свободным местом.</Strata_AirMakerNoAirTank>
   <Strata_AirMakerNoOxygenTank>Простаивает: в этой электросети нет кислородного бака со свободным местом.</Strata_AirMakerNoOxygenTank>
   <Strata_MaskCharge>Осталось кислорода: {0}</Strata_MaskCharge>
+  <Strata_ElevatorRideTo>Поехать на...</Strata_ElevatorRideTo>
+  <Strata_ElevatorRideToDesc>Отправить выбранных колонистов вверх или вниз по этой шахте лифта на другой этаж за одну поездку. Лифты, построенные рядом с площадками друг друга, образуют одну шахту, и пассажиры проезжают промежуточные этажи не выходя.</Strata_ElevatorRideToDesc>
+  <Strata_ShaftExtendDown>Продлить шахту вниз</Strata_ShaftExtendDown>
+  <Strata_ShaftExtendUp>Продлить шахту вверх</Strata_ShaftExtendUp>
+  <Strata_ShaftExtendDesc>Поставить рядом {0}, чтобы шахта доходила ещё на один этаж. Колонисты, которым дальше по шахте, проезжают насквозь.</Strata_ShaftExtendDesc>
+  <Strata_ShaftExtend_NoRoom>Рядом с лифтом нет свободной клетки для следующей кабины. Освободите место рядом.</Strata_ShaftExtend_NoRoom>
+  <Strata_ShaftExtend_NeedsResearch>Сначала нужно исследование для: {0}.</Strata_ShaftExtend_NeedsResearch>
+  <Strata_Settings_RaidArrival>Рейды приходят на</Strata_Settings_RaidArrival>
+  <Strata_Settings_RaidArrivalDesc>На какие этажи многоэтажной колонии может прийти обычный вражеский рейд. Рейды из заданий и рейды, которые уже разместил другой мод, не переносятся.</Strata_Settings_RaidArrivalDesc>
+  <Strata_Settings_RaidArrivalSurface>Только поверхность</Strata_Settings_RaidArrivalSurface>
+  <Strata_Settings_RaidArrivalSurfaceDesc>Рейды приходят на поверхность, как и раньше.</Strata_Settings_RaidArrivalSurfaceDesc>
+  <Strata_Settings_RaidArrivalDecks>Поверхность или крышу</Strata_Settings_RaidArrivalDecks>
+  <Strata_Settings_RaidArrivalDecksDesc>Рейд может прийти на обжитую крышу: в десантных капсулах или забравшись по краю, если у фракции нет капсул. Поверхность вдвое вероятнее любой отдельной крыши.</Strata_Settings_RaidArrivalDecksDesc>
+  <Strata_Settings_RaidArrivalAny>Любой этаж</Strata_Settings_RaidArrivalAny>
+  <Strata_Settings_RaidArrivalAnyDesc>То же, и налётчики могут пробиться сквозь скалу на обжитый подземный уровень. Поверхность вдвое вероятнее любого другого этажа.</Strata_Settings_RaidArrivalAnyDesc>
 </LanguageData>
