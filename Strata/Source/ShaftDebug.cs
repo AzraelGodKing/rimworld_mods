@@ -359,7 +359,7 @@ namespace Strata
         [DebugAction(Cat, "Shafts test: raids", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void RaidsTest()
         {
-            Map surface = Find.CurrentMap;
+            Map surface = Find.AnyPlayerHomeMap ?? Find.CurrentMap;
             var r = new Report("Shafts test: raids");
             Faction enemy = Find.FactionManager.RandomEnemyFaction(allowHidden: false, allowDefeated: false,
                 allowNonHumanlike: false);
