@@ -60,6 +60,13 @@ namespace Strata
             return VanillaEnterDelay + TicksPerExtraFloor * Mathf.Max(0, floors - 1);
         }
 
+        internal static void SetManualTarget(Pawn pawn, Map floor, int expiresTick)
+        {
+            manualTargets[pawn.thingIDNumber] = new ManualTarget { mapId = floor.uniqueID, expiresTick = expiresTick };
+        }
+
+        internal static int ManualTargetExpiry => Find.TickManager.TicksGame + ManualTargetTicks;
+
         internal static void ClearManualTarget(Pawn pawn)
         {
             if (pawn != null)
@@ -222,7 +229,7 @@ namespace Strata
         public static void OrderRide(MapPortal board, Map floor)
         {
             int ordered = 0;
-            int expires = Find.TickManager.TicksGame + ManualTargetTicks;
+            int expires = ManualTargetExpiry;
             List<Pawn> selected = Find.Selector.SelectedPawns;
             for (int i = 0; i < selected.Count; i++)
             {
@@ -235,7 +242,7 @@ namespace Strata
                 {
                     continue;
                 }
-                manualTargets[pawn.thingIDNumber] = new ManualTarget { mapId = floor.uniqueID, expiresTick = expires };
+                SetManualTarget(pawn, floor, expires);
                 Job job = JobMaker.MakeJob(JobDefOf.EnterPortal, board);
                 pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
                 ordered++;

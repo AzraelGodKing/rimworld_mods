@@ -41,7 +41,8 @@ namespace Strata
 
         internal static void TryRedirect(IncidentWorker_Raid worker, IncidentParms parms)
         {
-            if (Setting == RaidArrivalFloors.SurfaceOnly || worker is not IncidentWorker_RaidEnemy)
+            if ((Setting == RaidArrivalFloors.SurfaceOnly && ForcedFloorForTest == null)
+                || worker is not IncidentWorker_RaidEnemy)
             {
                 return;
             }
@@ -85,9 +86,19 @@ namespace Strata
         private static PawnsArrivalModeDef ArrivalDef =>
             DefDatabase<PawnsArrivalModeDef>.GetNamedSilentFail("Strata_OtherFloorArrival");
 
+        // Dev test hook (ShaftDebug): the next raid's floor, used once.
+        internal static Map ForcedFloorForTest;
+
         private static Map PickFloor(Map surface, out IntVec3 spot)
         {
             spot = IntVec3.Invalid;
+            Map forced = ForcedFloorForTest;
+            ForcedFloorForTest = null;
+            if (forced != null)
+            {
+                bool forcedDeck = StrataMapUtility.IsUpperLevel(forced);
+                return TryFindSpot(forced, forcedDeck, out spot) ? forced : null;
+            }
             var floors = new List<(Map map, IntVec3 spot)>();
             for (int i = 0; i < SurfaceWeight; i++)
             {
